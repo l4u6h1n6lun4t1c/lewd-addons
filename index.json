@@ -1,0 +1,143 @@
+{
+ "schema": 1,
+ "addons": [
+  {
+   "id": "croatia.base",
+   "name": "LEWD Croatia Pack",
+   "pack": "LEWD Croatia Pack",
+   "version": "2.1",
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_vhs-2s.ltx"
+   }
+  },
+  {
+   "id": "lewd.camo",
+   "name": "LEWD CAMO",
+   "pack": "LEWD CAMO",
+   "version": "2026.6.15",
+   "detect": {
+    "file": "gamedata/scripts/lewd_skins_weapons.script"
+   }
+  },
+  {
+   "id": "lewd_ass.core",
+   "name": "LEWD ASS core",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_truelaser_groups.ltx"
+   },
+   "requires": []
+  },
+  {
+   "id": "lewd_ass.scopes_base",
+   "name": "LEWD ASS scopes - base selection",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_sights.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.scopes_all",
+   "name": "LEWD ASS scopes - all-in",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_zzzzzz_lewd_sights_groups.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.scopes_base",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.bipods",
+   "name": "LEWD ASS bipods",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_scripted_bipod.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.lights",
+   "name": "LEWD ASS lights",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_truelaser.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.muzzle",
+   "name": "LEWD ASS muzzle devices",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_muzzle_devices.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.pistol_optics",
+   "name": "LEWD ASS pistol optics",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_sights_zz_pistol_optics.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.underbarrel",
+   "name": "LEWD ASS underbarrel shotgun",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_ub_shotgun.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  }
+ ],
+ "plugin": {
+  "version": "0.5.0",
+  "sha256": "3839855146f1c7459413e22bfb726973fdf111202fc275b8fa1b64ed171472df",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.0/lewd_addon_manager.py"
+ }
+}
