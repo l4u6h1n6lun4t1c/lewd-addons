@@ -299,6 +299,8 @@ class Updates(Base):
                 self.plugin.display()
                 line = shown[-1].findChild(lam.QLabel, "links")
                 self.assertEqual(line and line.text().split("&nbsp;", 1)[1], want)
+                self.assertEqual(shown[-1].findChild(lam.QLabel, "version").text(), "Version " + lam.__version__)
+                self.assertIn(lam.__version__, shown[-1].windowTitle())
         self.assertEqual(self.told, [])
 
     def addon(self, version, text):
