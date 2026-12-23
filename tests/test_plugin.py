@@ -253,6 +253,10 @@ class Updates(Base):
         self.assertEqual(scan(), "2.0")
         (self.root / "mods/LEWD Gun/gamedata/a.ltx").write_text("old")
         self.assertEqual(scan(), "0")
+        inst = lam.scan_mods(self.root / "mods", m, self.plugin._active())
+        dlg = lam.AddonDialog(None, m, inst, preselect=["gun"])
+        self.assertEqual(dlg.tree.topLevelItem(0).child(0).text(2), "different version")
+        self.assertEqual(dlg.picked(), [])  # it can be the player's own edit
 
     def install_over(self, name, extra=()):
         self.by_hand(name, "old")

@@ -135,20 +135,6 @@
    ]
   },
   {
-   "id": "lewd.april2026",
-   "name": "LEWD 2026 April Foolz",
-   "pack": "LEWD weapons",
-   "version": "2026.4.14",
-   "mod_name": "LEWD 2026 April Foolz",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.april2026-2026.4.14.zip",
-   "sha256": "586f8255e47da95370362b6f11dc2eceb645a7a5efea126e0aef7c7dfa594b03",
-   "size": 450113148,
-   "detect": {
-    "file": "gamedata/configs/items/weapons/w_lewd_m134.ltx",
-    "sha256": "94d71ff264703d720928de6b1900a8982636b4b0122c5cd51cf8d71c91df81c2"
-   }
-  },
-  {
    "id": "lewd.deagle50",
    "name": "LEWD 50BMG Deagle",
    "pack": "LEWD weapons",
@@ -401,34 +387,6 @@
    "after": "lewd.stg44"
   },
   {
-   "id": "lewd.ufamas",
-   "name": "LEWD UFAMAS",
-   "pack": "LEWD weapons",
-   "version": "2025.4.1",
-   "mod_name": "LEWD UFAMAS",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ufamas-2025.4.1.zip",
-   "sha256": "9dc79f79f77d1b85415a40e6611a00eb98b24c47059286cd2a7c70e26c2ea815",
-   "size": 84651881,
-   "detect": {
-    "file": "gamedata/configs/items/weapons/w_ufamas.ltx",
-    "sha256": "9a66ce7b5bb89f25e09c72a6c67f0cfcdaf61656c9974439725e88f9b90a92b1"
-   }
-  },
-  {
-   "id": "lewd.goldenballs",
-   "name": "LEWD Lunatic's Golden Balls",
-   "pack": "LEWD weapons",
-   "version": "2024.4.2",
-   "mod_name": "Lunaticsgoldenballs",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.goldenballs-2024.4.2.zip",
-   "sha256": "d5e1b84a41b2d70a4e292189d2a47a3512fa2d31334d4b13734ee318dee5777e",
-   "size": 74564795,
-   "detect": {
-    "file": "gamedata/configs/items/weapons/w_lewd_gb.ltx",
-    "sha256": "6c5d919d99b438f1c592daf32dfd92ad9de2b7075c371d4b677df19bb19f3941"
-   }
-  },
-  {
    "id": "lewd.doom",
    "name": "LEWDOOM",
    "pack": "LEWDicrous mods",
@@ -442,11 +400,54 @@
     "file": "gamedata/scripts/lewd_bfg_impact.script",
     "sha256": "da6d2fbad4c4a68c34452a08f665946bb1753a3dfcce9f9f35d990ca7a43a14f"
    }
+  },
+  {
+   "id": "lewd.april2026",
+   "name": "LEWD 2026 April Foolz",
+   "pack": "LEWDicrous mods",
+   "version": "2026.4.14",
+   "mod_name": "LEWD 2026 April Foolz",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.april2026-2026.4.14.zip",
+   "sha256": "586f8255e47da95370362b6f11dc2eceb645a7a5efea126e0aef7c7dfa594b03",
+   "size": 450113148,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_m134.ltx",
+    "sha256": "94d71ff264703d720928de6b1900a8982636b4b0122c5cd51cf8d71c91df81c2"
+   }
+  },
+  {
+   "id": "lewd.goldenballs",
+   "name": "LEWD Lunatic's Golden Balls",
+   "pack": "LEWDicrous mods",
+   "version": "2024.4.2",
+   "mod_name": "Lunaticsgoldenballs",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.goldenballs-2024.4.2.zip",
+   "sha256": "d5e1b84a41b2d70a4e292189d2a47a3512fa2d31334d4b13734ee318dee5777e",
+   "size": 74564795,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_gb.ltx",
+    "sha256": "6c5d919d99b438f1c592daf32dfd92ad9de2b7075c371d4b677df19bb19f3941"
+   }
+  },
+  {
+   "id": "lewd.ufamas",
+   "name": "LEWD UFAMAS",
+   "pack": "LEWDicrous mods",
+   "version": "2025.4.1",
+   "mod_name": "LEWD UFAMAS",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ufamas-2025.4.1.zip",
+   "sha256": "9dc79f79f77d1b85415a40e6611a00eb98b24c47059286cd2a7c70e26c2ea815",
+   "size": 84651881,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_ufamas.ltx",
+    "sha256": "9a66ce7b5bb89f25e09c72a6c67f0cfcdaf61656c9974439725e88f9b90a92b1"
+   }
   }
  ],
  "plugin": {
-  "version": "0.5.0",
-  "sha256": "ab30b9ffbc2b1b99b1ba14ad45554ffa3551bdda4a8d1bfd844d9c6da7e04073",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.0/lewd_addon_manager.py"
+  "version": "0.5.1",
+  "sha256": "b149e7abddfefe46c7424207254c7be0caa934003230afc7d07b141145a33d23",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.1/lewd_addon_manager.py",
+  "news": "Mods you installed by hand in a different version are no longer ticked for replacement."
  }
 }
