@@ -291,6 +291,18 @@ class Updates(Base):
             self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST), good)
         self.assertEqual(asked, [lam.FRESH_MANIFEST, lam.FRESH_MANIFEST, lam.DEFAULT_MANIFEST, lam.DEFAULT_MANIFEST])
 
+    def test_known_older_copy_by_hand(self):
+        new = self.addon("2.0", "new")
+        new["detect"]["known"] = {sha(b"old"): "1.0"}
+        self.manifest(addons=[new])
+        self.by_hand("LEWD Gun from ModDB", "old")
+        shown = []
+        with mock.patch.object(lam.AddonDialog, "exec", lambda dlg: shown.append(dlg)):
+            self.mo2.ui_cb(None)  # MO2 starts: the player is told about it, ticked in advance
+            wait(lambda: shown)
+        self.assertEqual(shown[0].picked(), ["gun"])
+        self.assertEqual(shown[0].tree.topLevelItem(0).child(0).text(2), "1.0")
+
     def test_downloads(self):
         gun = dict(self.addon("1.0", "a"), moddb_downloads=12000)
         self.manifest(addons=[gun, dict(gun, id="gun.icons", moddb_downloads=0), dict(gun, id="new", moddb_downloads=0)])

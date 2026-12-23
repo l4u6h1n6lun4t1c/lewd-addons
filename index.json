@@ -475,10 +475,10 @@
   }
  ],
  "plugin": {
-  "version": "0.7.0",
-  "sha256": "b9038be45d3ccc565719879183860169b327b0d7557fcc9a2b62e2cc2ae72db0",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.7.0/lewd_addon_manager.py",
-  "news": "New: a download counter for every mod (ModDB and GitHub together)."
+  "version": "0.7.1",
+  "sha256": "ba3f415c93ad697c0e60beea5fddac80babd90c7e41fc72f9d8b6f1d02e566be",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.7.1/lewd_addon_manager.py",
+  "news": "Mods you installed by hand from ModDB get update notices too."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",

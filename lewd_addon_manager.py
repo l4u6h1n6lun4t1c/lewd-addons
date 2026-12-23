@@ -24,7 +24,8 @@ Manifest (index.json):
      "replaces": ["old.mod"],                             (optional: ids of older mods to untick when this is installed;
                                                            give each its own entry with "detect")
      "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json; with the
-                "sha256" of that file in the newest version, a mod with another version of it is shown as "different version")
+                "sha256" of that file in the newest version, a mod with another version of it is shown as "different version";
+                "known": {"sha256 of that file in an older release": "its version"} makes those copies normal updates)
     }, ...]
 }
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
@@ -53,7 +54,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 # the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
 FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
@@ -215,7 +216,8 @@ def scan_mods(mods_dir, manifest, active=None):
                 f = rule.get("file")
                 if f and (d / f).is_file() and aid not in [h[0] for h in hits]:
                     if rule.get("sha256"):  # installed by hand: the same file as in the newest version, or an older one
-                        ver = newest if file_sha256(d / f) == rule["sha256"].lower() else "0"
+                        digest = file_sha256(d / f)
+                        ver = newest if digest == rule["sha256"].lower() else rule.get("known", {}).get(digest, "0")
                     else:
                         ver = read_meta_version(d) or "0"
                     hits.append((aid, ver))
