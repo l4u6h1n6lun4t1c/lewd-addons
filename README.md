@@ -16,6 +16,11 @@ The Addon Manager fetches the ones you pick from this page. Each one is installe
 the mod it belongs to, and already ticked. You install the plugin **once**; every LEWD mod after that uses it, and it
 updates itself.
 
+## Questions, bugs, news
+
+- Discord thread on the [GAMMA server](https://discord.com/channels/912320241713958912/1166966226367545414)
+- Discord thread on the [Anomaly server](https://discord.com/channels/456765861953536020/1167491027192516670)
+
 ## Install (one time)
 
 1. Download **LEWD_Addon_Manager.zip** from the [latest release](../../releases/latest).
@@ -89,6 +94,9 @@ top level releases the LEWD Modded Exes to everybody.
 in the load order. The old mod needs its own entry with a `detect` file. Nothing is deleted. Give `detect` the `sha256` of
 that file in the newest version, so copies installed by hand from ModDB are recognised as current or as a
 different version. A different version is offered but never ticked in advance, because it can be the player's own edit.
+
+The picture at the top of the window is `art/banner.jpg` (1640x320). To change it, replace the file, run
+`python tools/build_plugin.py` and push both files to `main`. Players see it at their next look, without a plugin update.
 
 ### Release a new plugin version
 
