@@ -248,6 +248,17 @@ class Updates(Base):
             self.assertEqual(len(pics()), 0)
         self.assertEqual(self.told, [])
 
+    def test_links(self):
+        shown = []
+        with mock.patch.object(lam.AddonDialog, "exec", lambda dlg: shown.append(dlg)):
+            for links, want in (([{"name": "A & B", "url": "https://x.y/1"}, {"name": "bad", "url": "file:///c:/x.exe"}],
+                                 '<a href="https://x.y/1">A &amp; B</a>'), ([], None), ([{"name": "no url"}], None)):
+                self.manifest(links=links)
+                self.plugin.display()
+                line = shown[-1].findChild(lam.QLabel, "links")
+                self.assertEqual(line and line.text().split("&nbsp;", 1)[1], want)
+        self.assertEqual(self.told, [])
+
     def addon(self, version, text):
         z = self.root / ("m-%s.zip" % version)
         with zipfile.ZipFile(z, "w") as f:

@@ -28,6 +28,9 @@ By hand instead: copy lewd_addon_manager.py into the "plugins" folder next to Mo
 To remove it: delete plugins\\lewd_addon_manager.py. The mods you installed with it stay.
 
 Source, help and all downloads: %s
+Questions and bugs, on Discord:
+  GAMMA server:   https://discord.com/channels/912320241713958912/1166966226367545414
+  Anomaly server: https://discord.com/channels/456765861953536020/1167491027192516670
 """
 
 

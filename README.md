@@ -16,6 +16,11 @@ The Addon Manager fetches the ones you pick from this page. Each one is installe
 the mod it belongs to, and already ticked. You install the plugin **once**; every LEWD mod after that uses it, and it
 updates itself.
 
+## Questions, bugs, news
+
+- Discord thread on the [GAMMA server](https://discord.com/channels/912320241713958912/1166966226367545414)
+- Discord thread on the [Anomaly server](https://discord.com/channels/456765861953536020/1167491027192516670)
+
 ## Install (one time)
 
 1. Download **LEWD_Addon_Manager.zip** from the [latest release](../../releases/latest).

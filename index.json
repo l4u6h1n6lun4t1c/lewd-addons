@@ -446,12 +446,22 @@
  ],
  "plugin": {
   "version": "0.6.0",
-  "sha256": "3d76bc4d415fd303f4c67a5b7d6b75a2f177644caeca58332f30417e159744d1",
+  "sha256": "3c45097309d611ee5fba6c3ae3a71caa5254d22963d5bf364992022678df302d",
   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.0/lewd_addon_manager.py",
-  "news": "The LEWD Addons window has a banner now."
+  "news": "The LEWD Addons window has a banner and links to my Discord threads now."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
   "sha256": "e59310a4b22400ea2b861e36495d13d7c60564ebaaed95cd3ace9d4697f0c1e8"
- }
+ },
+ "links": [
+  {
+   "name": "Discord thread (GAMMA)",
+   "url": "https://discord.com/channels/912320241713958912/1166966226367545414"
+  },
+  {
+   "name": "Discord thread (Anomaly)",
+   "url": "https://discord.com/channels/456765861953536020/1167491027192516670"
+  }
+ ]
 }

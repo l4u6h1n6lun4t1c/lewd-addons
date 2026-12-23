@@ -30,6 +30,7 @@ Manifest (index.json):
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
 also tells players who have the mod about a newer "version" and opens that page.
 "banner": {"url": "...jpg", "sha256": "..."} is the picture at the top of the window, 1640x320 pixels.
+"links": [{"name": "Discord (GAMMA)", "url": "https://..."}, ...] is the row of links under the list.
 "exes": {"url": "...lewd-exes.json"} at the top level turns on the LEWD Modded Exes offer for everybody. Without it only
 testers and people who set exes_manifest_url themselves see the exes.
 
@@ -39,6 +40,7 @@ lewd-exes.json {version, zip, files: {relative path: sha256}}. The plugin instal
 previous build as bin_lewd.prev for rollback, and starts bin_lewd/X.exe whenever MO2 is about to start bin/X.exe.
 """
 import hashlib
+import html
 import json
 import os
 import re
@@ -314,6 +316,15 @@ def fetch_banner(manifest, folder):
         return dest if dest.is_file() else download(b["url"], dest, b["sha256"])
     except Exception:
         return None
+
+
+def links_html(manifest):
+    """The manifest's "links" (Discord threads and so on) as one line of HTML; "" if there are none."""
+    try:
+        return " &nbsp;|&nbsp; ".join('<a href="%s">%s</a>' % (html.escape(x["url"]), html.escape(x["name"]))
+                                      for x in manifest.get("links", []) if x["url"].startswith("https://"))
+    except Exception:  # like the banner, never a reason not to open the window
+        return ""
 
 
 def file_sha256(path):
@@ -661,6 +672,14 @@ if mobase is not None:
                 it.setCheckState(0, Qt.CheckState.Checked if tick else Qt.CheckState.Unchecked)
             self.tree.itemDoubleClicked.connect(self._open_page)
             lay.addWidget(self.tree)
+            links = links_html(manifest)
+            if links:
+                line = QLabel("Questions, bugs, news: &nbsp;" + links)
+                line.setObjectName("links")
+                line.setTextFormat(Qt.TextFormat.RichText)
+                line.setWordWrap(True)
+                line.setOpenExternalLinks(True)
+                lay.addWidget(line)
             bb = QDialogButtonBox()
             help_btn = bb.addButton("What is this?", QDialogButtonBox.ButtonRole.HelpRole)
             help_btn.setToolTip("What the LEWD Addon Manager does and when it shows up")
