@@ -105,4 +105,6 @@ The picture at the top of the window is `art/banner.jpg` (1640x320). To change i
    (`python -m unittest discover -s tests`, needs PyQt6).
 2. Publish the files in `dist/` as release `addon-manager-<version>`, marked as latest. Releases that hold mods or addons
    must not be marked as latest, or the download link above breaks.
+   Name mod files `<id>-<version>.zip`: the download counter adds up every version of an id. ModDB downloads are typed in
+   by hand as `"moddb_downloads"` in the addon's entry.
 3. Then push `index.json` to `main`. Everybody with the plugin is offered the update.

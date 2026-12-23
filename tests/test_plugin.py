@@ -105,6 +105,7 @@ class Base(unittest.TestCase):
         self.mo2.cfg = {k: d for k, _, d in self.plugin.settings()}
         self.asked, self.told, self.answer = [], [], YES
         lam._token.clear()
+        lam._counts[:] = [time.time(), {}]  # no network
         lam._tester[0] = False
         for name, fn in (("question", lambda _p, _t, text, *a: (self.asked.append(text), self.answer)[1]),
                          ("information", lambda _p, _t, text, *a: self.told.append(text)),
@@ -289,6 +290,33 @@ class Updates(Base):
             self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST, fresh=True), good)
             self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST), good)
         self.assertEqual(asked, [lam.FRESH_MANIFEST, lam.FRESH_MANIFEST, lam.DEFAULT_MANIFEST, lam.DEFAULT_MANIFEST])
+
+    def test_downloads(self):
+        gun = dict(self.addon("1.0", "a"), moddb_downloads=12000)
+        self.manifest(addons=[gun, dict(gun, id="gun.icons", moddb_downloads=0), dict(gun, id="new", moddb_downloads=0)])
+        rels = [{"assets": [{"name": "gun-1.0.zip", "download_count": 300}, {"name": "index.json", "download_count": 9}]},
+                {"assets": [{"name": "gun-0.9.zip", "download_count": 45}, {"name": "gun.icons-1.0.zip",
+                                                                         "download_count": 7}]}]
+        answers, shown = [io.BytesIO(json.dumps(rels).encode()), OSError("rate limit")], []
+        real = lam.urllib.request.urlopen
+
+        def urlopen(req, timeout=0):
+            if req.full_url != lam.RELEASES:
+                return real(req, timeout=timeout)
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+
+        with mock.patch.object(lam.urllib.request, "urlopen", urlopen), \
+                mock.patch.object(lam.AddonDialog, "exec", lambda dlg: shown.append([
+                    it.text(4) for _, it in dlg._rows()])):
+            for _ in range(3):  # read, remembered, then too old but GitHub refuses
+                if len(shown) != 1:
+                    lam._counts[0] = 0
+                self.plugin.display()
+        self.assertEqual(shown, [["12,345", "7", ""]] * 3)
+        self.assertEqual(answers, [])
 
     def test_links(self):
         shown = []

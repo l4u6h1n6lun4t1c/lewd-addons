@@ -30,6 +30,7 @@ Manifest (index.json):
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
 also tells players who have the mod about a newer "version" and opens that page.
 "banner": {"url": "...jpg", "sha256": "..."} is the picture at the top of the window, 1640x320 pixels.
+"moddb_downloads": 1234 in an addon's entry (typed in by hand from its ModDB page) is added to its GitHub downloads.
 "links": [{"name": "Discord (GAMMA)", "url": "https://..."}, ...] is the row of links under the list.
 "exes": {"url": "...lewd-exes.json"} at the top level turns on the LEWD Modded Exes offer for everybody. Without it only
 testers and people who set exes_manifest_url themselves see the exes.
@@ -52,10 +53,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.6.2"
+__version__ = "0.7.0"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 # the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
 FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
+RELEASES = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/releases?per_page=100"  # has the download counts
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
 BANNER_WIDTH = 820  # on screen; the picture has twice as many pixels
@@ -328,6 +330,28 @@ def fetch_banner(manifest, folder):
         return dest if dest.is_file() else download(b["url"], dest, b["sha256"])
     except Exception:
         return None
+
+
+_counts = [0.0, {}]  # when they were read, {addon id: downloads}
+
+
+def github_downloads(fresh=False, max_age=600):
+    """{addon id: downloads over all its versions}; files are named <id>-<version>.zip. Never an error: only decoration."""
+    if fresh or time.time() - _counts[0] > max_age:
+        _counts[0] = time.time()  # also after a failure: don't ask again right away
+        try:
+            req = urllib.request.Request(RELEASES, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                rels = json.loads(r.read().decode("utf-8"))
+            counts = {}
+            for x in (a for rel in rels for a in rel.get("assets", [])):
+                if x["name"].endswith(".zip") and "-" in x["name"]:
+                    aid = x["name"].rsplit("-", 1)[0]
+                    counts[aid] = counts.get(aid, 0) + int(x["download_count"])
+            _counts[1] = counts
+        except Exception:
+            pass
+    return _counts[1]
 
 
 def links_html(manifest):
@@ -654,9 +678,11 @@ if mobase is not None:
             lab.setWordWrap(True)
             lay.addWidget(lab)
             self.tree = QTreeWidget()
-            self.tree.setHeaderLabels(["Addon", "Size", "Installed", "Available", "Notes"])
+            self.tree.setHeaderLabels(["Addon", "Size", "Installed", "Available", "Downloads", "Notes"])
             self.tree.setToolTip("Hover an addon for its description. Tick it to install or update.")
-            self.tree.setColumnWidth(0, 330)
+            for col, width in enumerate((300, 75, 105, 80, 80)):
+                self.tree.setColumnWidth(col, width)
+            counts = github_downloads()
             packs = {}
             pages = {a["id"]: a["page"] for a in page_updates(manifest, installed)}
             for a in manifest.get("addons", []):
@@ -677,9 +703,15 @@ if mobase is not None:
                 if on_page:
                     state = "update: double-click to open its page"
                 size = "" if on_page else human(a.get("size", 0))
-                it = QTreeWidgetItem(pack, [a.get("name", a["id"]), size, hv, a["version"], state])
+                it = QTreeWidgetItem(pack, [a.get("name", a["id"]), size, hv, a["version"], "", state])
+                here, moddb = counts.get(a["id"], 0), a.get("moddb_downloads") or 0
+                if here or moddb:
+                    it.setText(4, "{:,}".format(here + moddb))
+                    it.setTextAlignment(4, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                    it.setToolTip(4, "{:,} on ModDB, {:,} on GitHub".format(moddb, here) if moddb else
+                                  "{:,} on GitHub".format(here))
                 it.setToolTip(0, a.get("description", ""))
-                it.setToolTip(4, a.get("description", ""))
+                it.setToolTip(5, a.get("description", ""))
                 if on_page:
                     it.setData(0, Qt.ItemDataRole.UserRole + 1, a["page"])
                     continue
@@ -845,6 +877,7 @@ if mobase is not None:
             if public is None and staging is None:
                 raise err
             self._manifest = merge_manifests(public, staging)
+            github_downloads(fresh)  # here, because at start this runs in the background
             self._banner = fetch_banner(self._manifest, Path(self._org.downloadsPath()) / "LEWD addons") or (
                 self._banner if fresh else None)
             return self._manifest
