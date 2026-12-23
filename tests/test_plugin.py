@@ -303,6 +303,28 @@ class Updates(Base):
         self.assertEqual(shown[0].picked(), ["gun"])
         self.assertEqual(shown[0].tree.topLevelItem(0).child(0).text(2), "1.0")
 
+    def test_new_mods_are_marked(self):
+        day = lam.datetime.date
+        for days, new in ((-1, True), (0, True), (13, True), (14, False)):  # -1: the player's clock is behind
+            self.assertEqual(lam.is_new({"added": "2026-12-23"}, None,
+                                        day(2026, 12, 23) + lam.datetime.timedelta(days)), new)
+        self.assertFalse(lam.is_new({}, None))
+        self.assertFalse(lam.is_new({"added": "soon"}, None))
+        today = day.today().isoformat()
+        entry = {"version": "1", "url": "x", "pack": "P"}
+        m = {"addons": [dict(entry, id="old", name="Old"), dict(entry, id="new", name="A & B", added=today),
+                        dict(entry, id="have", name="Have", added=today)]}
+        dlg = lam.AddonDialog(None, m, {"have": {"mod": "H", "version": "1", "active": True}})
+        rows = {aid: it for (aid, _), it in dlg._rows()}
+        self.assertEqual({k: not it.icon(0).isNull() for k, it in rows.items()},
+                         {"old": False, "new": True, "have": False})
+        self.assertEqual(rows["new"].checkState(0), lam.Qt.CheckState.Unchecked)
+        self.assertIn("A &amp; B", dlg.news.text())
+        self.assertNotIn("Have", dlg.news.text())
+        dlg.news.linkActivated.emit("new")
+        self.assertIs(dlg.tree.currentItem(), rows["new"])
+        self.assertTrue(lam.AddonDialog(None, {"addons": m["addons"][:1]}, {}).news.isHidden())
+
     def test_downloads(self):
         gun = dict(self.addon("1.0", "a"), moddb_downloads=12000)
         self.manifest(addons=[gun, dict(gun, id="gun.icons", moddb_downloads=0), dict(gun, id="new", moddb_downloads=0)])

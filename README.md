@@ -96,6 +96,9 @@ in the load order. The old mod needs its own entry with a `detect` file. Nothing
 that file in the newest version, so copies installed by hand from ModDB are recognised as current or as a
 different version. A different version is offered but never ticked in advance, because it can be the player's own edit.
 
+`"added": "YYYY-MM-DD"` marks an entry as NEW in the window for two weeks, for players who do not have it yet. Set it once,
+when the mod joins the list.
+
 The picture at the top of the window is `art/banner.jpg` (1640x320). To change it, replace the file, run
 `python tools/build_plugin.py` and push both files to `main`. Players see it at their next look, without a plugin update.
 

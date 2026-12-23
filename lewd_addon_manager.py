@@ -41,6 +41,7 @@ lewd-exes.json {version, zip, files: {relative path: sha256}}. The plugin instal
 (never into bin/), the release's db/ gamedata into the mod "Modded Exes - LEWD" at the lowest priority, keeps the
 previous build as bin_lewd.prev for rollback, and starts bin_lewd/X.exe whenever MO2 is about to start bin/X.exe.
 """
+import datetime
 import hashlib
 import html
 import json
@@ -54,13 +55,15 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 # the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
 FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
 RELEASES = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/releases?per_page=100"  # has the download counts
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
+NEW_DAYS = 14  # how long a mod counts as new after its "added" date
+NEW_COLOR = "#e88b1a"  # readable on light and dark themes
 BANNER_WIDTH = 820  # on screen; the picture has twice as many pixels
 EXES_BIN = "bin_lewd"
 EXES_DB = "lewd_db"  # inside bin_lewd: the gamedata that belongs to that build
@@ -582,6 +585,15 @@ def other_version(addon, have):
     return bool(have) and vtuple(have["version"]) == (0,) and bool((addon.get("detect") or {}).get("sha256"))
 
 
+def is_new(addon, have, today=None):
+    """Just added to the list ("added": "YYYY-MM-DD") and the player does not have it yet."""
+    try:
+        added = datetime.date.fromisoformat(addon.get("added") or "")
+    except (TypeError, ValueError):
+        return False
+    return not have and ((today or datetime.date.today()) - added).days < NEW_DAYS
+
+
 def page_updates(manifest, installed):
     """Installed LEWD mods with a newer version that is published on a web page (no direct download)."""
     out = []
@@ -616,6 +628,7 @@ collection). Close the window and it stays quiet about that version.</li>
 </ul>
 <p><b>Good to know</b></p>
 <ul>
+<li>Mods that were added in the last two weeks are marked NEW until you have them.</li>
 <li>Requirements are added on their own (for example a camo pack needs its gun mod).</li>
 <li>Every download is checked (SHA-256) before it is installed. Files land in MO2's downloads folder under
 "LEWD addons", so you can reinstall without downloading again.</li>
@@ -649,14 +662,33 @@ use several MO2 profiles, tick it in each one where you want the LEWD exe.</li>
 
 try:
     import mobase
-    from PyQt6.QtCore import Qt, QTimer, QUrl
-    from PyQt6.QtGui import QDesktopServices, QIcon, QPixmap
-    from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QMessageBox,
-                                 QProgressDialog, QTreeWidget, QTreeWidgetItem, QVBoxLayout)
+    from PyQt6.QtCore import QRectF, QSize, Qt, QTimer, QUrl
+    from PyQt6.QtGui import QColor, QDesktopServices, QFont, QIcon, QPainter, QPixmap
+    from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QDialog, QDialogButtonBox, QHBoxLayout, QLabel,
+                                 QMessageBox, QProgressDialog, QTreeWidget, QTreeWidgetItem, QVBoxLayout)
 except ImportError:  # running the core tests outside MO2
     mobase = None
 
 if mobase is not None:
+
+    def new_badge(ratio):
+        """The word NEW on an orange tag. A picture, because MO2 themes override text colours."""
+        pix = QPixmap(int(36 * ratio), int(16 * ratio))
+        pix.setDevicePixelRatio(ratio)
+        pix.fill(Qt.GlobalColor.transparent)
+        p = QPainter(pix)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(NEW_COLOR))
+        p.drawRoundedRect(QRectF(0, 0, 36, 16), 4, 4)
+        font = QFont()
+        font.setPixelSize(11)
+        font.setBold(True)
+        p.setFont(font)
+        p.setPen(QColor("#171912"))
+        p.drawText(QRectF(0, 0, 36, 16), Qt.AlignmentFlag.AlignCenter, "NEW")
+        p.end()
+        return QIcon(pix)
 
     class AddonDialog(QDialog):
         REFRESH = 2  # exec() result, next to Accepted and Rejected
@@ -679,7 +711,14 @@ if mobase is not None:
             lab = QLabel(intro or "Tick the addons to install or update. Requirements are added automatically.")
             lab.setWordWrap(True)
             lay.addWidget(lab)
+            self.news = QLabel()  # says what is new even when its row is further down the list
+            self.news.setTextFormat(Qt.TextFormat.RichText)
+            self.news.setWordWrap(True)
+            self.news.linkActivated.connect(self._show_row)
+            lay.addWidget(self.news)
             self.tree = QTreeWidget()
+            self.tree.setIconSize(QSize(36, 16))
+            badge, fresh = new_badge(self.devicePixelRatioF()), []
             self.tree.setHeaderLabels(["Addon", "Size", "Installed", "Available", "Downloads", "Notes"])
             self.tree.setToolTip("Hover an addon for its description. Tick it to install or update.")
             for col, width in enumerate((300, 75, 105, 80, 80)):
@@ -714,12 +753,28 @@ if mobase is not None:
                                   "{:,} on GitHub".format(here))
                 it.setToolTip(0, a.get("description", ""))
                 it.setToolTip(5, a.get("description", ""))
+                if is_new(a, have):
+                    fresh.append(a)
+                    it.setIcon(0, badge)
+                    bold = it.font(0)
+                    bold.setBold(True)
+                    it.setFont(0, bold)
+                    tint = QColor(NEW_COLOR)
+                    tint.setAlpha(50)
+                    for col in range(self.tree.columnCount()):
+                        it.setBackground(col, tint)
+                    if not state:
+                        it.setText(5, "just added")
                 if on_page:
                     it.setData(0, Qt.ItemDataRole.UserRole + 1, a["page"])
                     continue
                 it.setData(0, Qt.ItemDataRole.UserRole, a["id"])
                 tick = (a["id"] in preselect and not other_version(a, have)) or state == "update"
                 it.setCheckState(0, Qt.CheckState.Checked if tick else Qt.CheckState.Unchecked)
+            self.news.setText("<b style='color:%s'>NEW:</b> &nbsp;%s" % (NEW_COLOR, " &nbsp;&middot;&nbsp; ".join(
+                '<a href="%s" style="color:%s">%s</a>' % (html.escape(a["id"]), NEW_COLOR,
+                                                          html.escape(a.get("name", a["id"]))) for a in fresh)))
+            self.news.setVisible(bool(fresh))
             self.tree.itemDoubleClicked.connect(self._open_page)
             lay.addWidget(self.tree)
             row = QHBoxLayout()
@@ -757,6 +812,12 @@ if mobase is not None:
             bb.accepted.connect(self.accept)
             bb.rejected.connect(self.reject)
             lay.addWidget(bb)
+
+        def _show_row(self, aid):
+            for (rid, _version), it in self._rows():
+                if rid == aid:
+                    self.tree.setCurrentItem(it)
+                    self.tree.scrollToItem(it, QAbstractItemView.ScrollHint.PositionAtCenter)
 
         def _open_page(self, item, _column):
             url = item.data(0, Qt.ItemDataRole.UserRole + 1)
