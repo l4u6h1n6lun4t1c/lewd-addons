@@ -445,10 +445,10 @@
   }
  ],
  "plugin": {
-  "version": "0.6.1",
-  "sha256": "5777a69c23ea1d3c81e94a04dfa68cfa8534ed13bc25d384c3ebf8043813ad74",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.1/lewd_addon_manager.py",
-  "news": "New Refresh button: looks online again for new mods and versions."
+  "version": "0.6.2",
+  "sha256": "3f92460e5ee5c2e16fb8fa63c144b7314c3a8ff275720d63f85ab69909ed86f8",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.2/lewd_addon_manager.py",
+  "news": "The window shows the plugin's version now. Please include it when you report a problem."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",

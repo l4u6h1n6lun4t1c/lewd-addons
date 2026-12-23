@@ -52,7 +52,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 # the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
 FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
@@ -625,8 +625,8 @@ try:
     import mobase
     from PyQt6.QtCore import Qt, QTimer, QUrl
     from PyQt6.QtGui import QDesktopServices, QIcon, QPixmap
-    from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QLabel, QMessageBox, QProgressDialog,
-                                 QTreeWidget, QTreeWidgetItem, QVBoxLayout)
+    from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QMessageBox,
+                                 QProgressDialog, QTreeWidget, QTreeWidgetItem, QVBoxLayout)
 except ImportError:  # running the core tests outside MO2
     mobase = None
 
@@ -638,7 +638,7 @@ if mobase is not None:
         def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None, banner=None,
                      refresh=False):
             super().__init__(parent)
-            self.setWindowTitle("LEWD Addons")
+            self.setWindowTitle("LEWD Addons - version %s" % __version__)
             self.resize(820, 520)
             lay = QVBoxLayout(self)
             pix = QPixmap(str(banner)) if banner else QPixmap()
@@ -688,6 +688,7 @@ if mobase is not None:
                 it.setCheckState(0, Qt.CheckState.Checked if tick else Qt.CheckState.Unchecked)
             self.tree.itemDoubleClicked.connect(self._open_page)
             lay.addWidget(self.tree)
+            row = QHBoxLayout()
             links = links_html(manifest)
             if links:
                 line = QLabel("Questions, bugs, news: &nbsp;" + links)
@@ -695,7 +696,13 @@ if mobase is not None:
                 line.setTextFormat(Qt.TextFormat.RichText)
                 line.setWordWrap(True)
                 line.setOpenExternalLinks(True)
-                lay.addWidget(line)
+                row.addWidget(line, 1)
+            ver = QLabel("Version " + __version__)
+            ver.setObjectName("version")
+            ver.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            ver.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)  # to copy into a bug report
+            row.addWidget(ver)
+            lay.addLayout(row)
             bb = QDialogButtonBox()
             help_btn = bb.addButton("What is this?", QDialogButtonBox.ButtonRole.HelpRole)
             help_btn.setToolTip("What the LEWD Addon Manager does and when it shows up")
