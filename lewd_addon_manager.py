@@ -24,7 +24,7 @@ Manifest (index.json):
      "replaces": ["old.mod"],                             (optional: ids of older mods to untick when this is installed;
                                                            give each its own entry with "detect")
      "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json; with the
-                "sha256" of that file in the newest version, a mod with another version of it counts as older)
+                "sha256" of that file in the newest version, a mod with another version of it is shown as "different version")
     }, ...]
 }
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
@@ -49,7 +49,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
@@ -516,6 +516,11 @@ def exes_redirect(game_dir, path):
         return None
 
 
+def other_version(addon, have):
+    """True for a copy installed by hand that is not the newest version: older, or changed by the player."""
+    return bool(have) and vtuple(have["version"]) == (0,) and bool((addon.get("detect") or {}).get("sha256"))
+
+
 def page_updates(manifest, installed):
     """Installed LEWD mods with a newer version that is published on a web page (no direct download)."""
     out = []
@@ -603,9 +608,9 @@ if mobase is not None:
                     pack.setExpanded(True)
                 have = installed.get(a["id"])
                 hv = have["version"] if have else ""
-                if vtuple(hv) == (0,) and have and (a.get("detect") or {}).get("sha256"):
-                    hv = "older"
                 state = "" if not have else ("up to date" if vtuple(hv) >= vtuple(a["version"]) else "update")
+                if other_version(a, have):  # never ticked in advance: it can be the player's own edit
+                    hv, state = "different version", "tick to replace your copy"
                 if a.get("test"):
                     state = (state + ", " if state else "") + "TEST BUILD"
                 if on_page:
@@ -618,7 +623,7 @@ if mobase is not None:
                     it.setData(0, Qt.ItemDataRole.UserRole + 1, a["page"])
                     continue
                 it.setData(0, Qt.ItemDataRole.UserRole, a["id"])
-                tick = a["id"] in preselect or state == "update"
+                tick = (a["id"] in preselect and not other_version(a, have)) or state == "update"
                 it.setCheckState(0, Qt.CheckState.Checked if tick else Qt.CheckState.Unchecked)
             self.tree.itemDoubleClicked.connect(self._open_page)
             lay.addWidget(self.tree)
@@ -803,7 +808,8 @@ if mobase is not None:
             ids = [o.split("@")[0] for o in offers]
             dlg = AddonDialog(self._parent, manifest, installed, preselect=ids,
                               intro="New downloads for your LEWD mods: the ones you picked in an installer and "
-                                    "newer versions of what you have. Close = don't ask again "
+                                    "newer versions of what you have. Copies you installed by hand in a "
+                                    "different version are listed too, but not ticked. Close = don't ask again "
                                     "for these versions; Tools -> LEWD Addons always shows everything.")
             if dlg.exec():
                 self._install(dlg.picked(), manifest, installed)
