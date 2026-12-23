@@ -52,8 +52,10 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
+# the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
+FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
 BANNER_WIDTH = 820  # on screen; the picture has twice as many pixels
@@ -158,9 +160,19 @@ def merge_manifests(public, staging):
     return out
 
 
-def fetch_manifest(url, timeout=20):
-    with open_url(url, timeout) as r:
-        data = json.loads(r.read().decode("utf-8"))
+def fetch_manifest(url, timeout=20, fresh=False):
+    data = None
+    if fresh and url == DEFAULT_MANIFEST:
+        try:
+            req = urllib.request.Request(FRESH_MANIFEST, headers={"User-Agent": UA,
+                                                                  "Accept": "application/vnd.github.raw+json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            data = None  # e.g. too many requests: the normal address still works
+    if data is None:
+        with open_url(url, timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
     if data.get("schema") != 1:
         raise ValueError("unknown manifest schema %r" % data.get("schema"))
     return data
@@ -573,7 +585,8 @@ each one as its own mod in MO2, already ticked. Extras go right below the mod th
 <li>After you install a LEWD mod and ticked a DOWNLOAD option in its installer: it offers exactly those.</li>
 <li>When MO2 starts and something you already have got a newer version (for example new scopes in the all-in
 collection). Close the window and it stays quiet about that version.</li>
-<li>Any time from <b>Tools &gt; LEWD Addons</b>: the full list, with what you have and what is new.</li>
+<li>Any time from <b>Tools &gt; LEWD Addons</b>: the full list, with what you have and what is new.
+<b>Refresh</b> looks online again. A new version can take a minute to show up.</li>
 </ul>
 <p><b>Good to know</b></p>
 <ul>
@@ -612,15 +625,18 @@ try:
     import mobase
     from PyQt6.QtCore import Qt, QTimer, QUrl
     from PyQt6.QtGui import QDesktopServices, QIcon, QPixmap
-    from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QLabel, QMessageBox, QProgressDialog, QTreeWidget,
-                                 QTreeWidgetItem, QVBoxLayout)
+    from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QLabel, QMessageBox, QProgressDialog,
+                                 QTreeWidget, QTreeWidgetItem, QVBoxLayout)
 except ImportError:  # running the core tests outside MO2
     mobase = None
 
 if mobase is not None:
 
     class AddonDialog(QDialog):
-        def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None, banner=None):
+        REFRESH = 2  # exec() result, next to Accepted and Rejected
+
+        def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None, banner=None,
+                     refresh=False):
             super().__init__(parent)
             self.setWindowTitle("LEWD Addons")
             self.resize(820, 520)
@@ -689,6 +705,10 @@ if mobase is not None:
                 exes_btn = bb.addButton("LEWD Modded Exes...", QDialogButtonBox.ButtonRole.ActionRole)
                 exes_btn.setToolTip("Install or update the LEWD engine build, switch to the stock exes or roll back")
                 exes_btn.clicked.connect(lambda: (self.reject(), exes_cb()))
+            if refresh:
+                ref_btn = bb.addButton("Refresh", QDialogButtonBox.ButtonRole.ActionRole)
+                ref_btn.setToolTip("Look online again for new mods and versions")
+                ref_btn.clicked.connect(lambda: self.done(self.REFRESH))
             ok_btn = bb.addButton("Install / update ticked", QDialogButtonBox.ButtonRole.AcceptRole)
             ok_btn.setToolTip("Download the ticked addons (and anything they need), check them and install each as "
                               "its own mod, below the mod it belongs to")
@@ -701,6 +721,21 @@ if mobase is not None:
             url = item.data(0, Qt.ItemDataRole.UserRole + 1)
             if url:
                 QDesktopServices.openUrl(QUrl(url))
+
+        def _rows(self):
+            root = self.tree.invisibleRootItem()
+            for i in range(root.childCount()):
+                for j in range(root.child(i).childCount()):
+                    it = root.child(i).child(j)
+                    if it.data(0, Qt.ItemDataRole.UserRole):
+                        yield (it.data(0, Qt.ItemDataRole.UserRole), it.text(3)), it
+
+        def like(self, other):
+            """After a refresh: same place on screen, same ticks for everything whose version did not change."""
+            self.setGeometry(other.geometry())
+            ticks = {key: it.checkState(0) for key, it in other._rows()}
+            for key, it in self._rows():
+                it.setCheckState(0, ticks.get(key, it.checkState(0)))
 
         def picked(self):
             out = []
@@ -780,7 +815,7 @@ if mobase is not None:
             ml = self._org.modList()
             return {m for m in ml.allMods() if ml.state(m) & mobase.ModState.ACTIVE}
 
-        def _load_manifest(self):
+        def _load_manifest(self, fresh=False):
             url = self._org.pluginSetting(self.name(), "manifest_url") or DEFAULT_MANIFEST
             if url in OLD_MANIFESTS:
                 url = DEFAULT_MANIFEST
@@ -790,7 +825,7 @@ if mobase is not None:
                 url = override.read_text("utf-8").strip() or url
             public = staging = err = None
             try:
-                public = fetch_manifest(url)
+                public = fetch_manifest(url, fresh=fresh)
             except Exception as e:
                 err = e
             if self._org.pluginSetting(self.name(), "test_builds"):
@@ -803,7 +838,8 @@ if mobase is not None:
             if public is None and staging is None:
                 raise err
             self._manifest = merge_manifests(public, staging)
-            self._banner = fetch_banner(self._manifest, Path(self._org.downloadsPath()) / "LEWD addons")
+            self._banner = fetch_banner(self._manifest, Path(self._org.downloadsPath()) / "LEWD addons") or (
+                self._banner if fresh else None)
             return self._manifest
 
         def _check_markers(self, startup=False):
@@ -880,10 +916,30 @@ if mobase is not None:
                 return
             if self._offer_plugin_update(manifest):
                 return
-            installed = scan_mods(self._mods_dir(), manifest, self._active())
-            dlg = AddonDialog(self._parent, manifest, installed, preselect=wanted_markers(self._mods_dir()).keys(),
-                              exes_cb=self._exes_panel if self._exes_available() else None, banner=self._banner)
-            if dlg.exec():
+            wants, intro, before = set(wanted_markers(self._mods_dir())), None, None
+            while True:
+                installed = scan_mods(self._mods_dir(), manifest, self._active())
+                dlg = AddonDialog(self._parent, manifest, installed, preselect=wants, intro=intro, refresh=True,
+                                  exes_cb=self._exes_panel if self._exes_available() else None, banner=self._banner)
+                if before:
+                    dlg.like(before)
+                result = dlg.exec()
+                if result != AddonDialog.REFRESH:
+                    break
+                before = dlg
+                try:
+                    QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+                    try:
+                        manifest = self._load_manifest(fresh=True)
+                    finally:
+                        QApplication.restoreOverrideCursor()
+                except Exception as e:
+                    QMessageBox.warning(self._parent, "LEWD Addons", "Could not load the addon list:\n%s" % e)
+                    continue
+                if self._offer_plugin_update(manifest):
+                    return
+                intro = "List refreshed at %s. Tick the addons to install or update." % time.strftime("%H:%M:%S")
+            if result:
                 self._install(dlg.picked(), manifest, installed)
 
         def _dismissed(self):

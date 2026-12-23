@@ -35,6 +35,7 @@ By hand instead: put `lewd_addon_manager.py` into the `plugins` folder next to `
 
 - **In a LEWD mod's installer**, options marked DOWNLOAD are fetched right after the installer finishes.
 - **Tools > LEWD Addons** shows everything: what you have, what is new, what you can add.
+  **Refresh** looks online again.
 - **When MO2 starts**, it tells you when something you have got a newer version, or when the plugin itself did. Say no
   and it stays quiet about that version.
 - **Mods published on ModDB**: it tells you about a new version and a double-click opens the page.

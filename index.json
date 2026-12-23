@@ -445,10 +445,10 @@
   }
  ],
  "plugin": {
-  "version": "0.6.0",
-  "sha256": "3c45097309d611ee5fba6c3ae3a71caa5254d22963d5bf364992022678df302d",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.0/lewd_addon_manager.py",
-  "news": "The LEWD Addons window has a banner and links to my Discord threads now."
+  "version": "0.6.1",
+  "sha256": "5777a69c23ea1d3c81e94a04dfa68cfa8534ed13bc25d384c3ebf8043813ad74",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.1/lewd_addon_manager.py",
+  "news": "New Refresh button: looks online again for new mods and versions."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
