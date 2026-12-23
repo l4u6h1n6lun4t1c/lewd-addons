@@ -319,6 +319,13 @@ class Exes(Base):
     def run_game(self):
         return self.mo2.run_cb(str(self.bin / self.EXE), None, "-dbg")
 
+    def test_help_explains_the_exes_only_when_offered(self):
+        for cb, shown in ((None, False), (lambda: None, True)):
+            self.told.clear()
+            dlg = lam.AddonDialog(None, {"addons": []}, {}, exes_cb=cb)
+            next(b for b in dlg.findChildren(lam.QDialogButtonBox)[0].buttons() if b.text() == "What is this?").click()
+            self.assertEqual("bin_lewd" in self.told[0], shown)
+
     def test_nothing_is_offered_before_release(self):
         self.manifest()
         self.plugin._load_manifest()
@@ -343,6 +350,19 @@ class Exes(Base):
 
         self.mo2.ml.setActive(lam.EXES_MOD, False)  # gamedata off: the stock exe has to start
         self.assertTrue(self.run_game())
+
+    def test_starts_that_cannot_use_the_lewd_exe(self):
+        self.install("2026.12.21-lewd.1")
+        self.told.clear()
+        start = lambda p: self.mo2.run_cb(str(self.root / "game" / p), "", "")  # noqa: E731
+        self.assertTrue(start("AnomalyLauncher.exe") and start("AnomalyLauncher.exe"))
+        self.assertEqual(len(self.told), 1)  # explained once
+        self.answer, asked = NO, len(self.asked)
+        self.assertFalse(start("bin/AnomalyDX9.exe"))
+        self.assertTrue(start("bin/AnomalyDX11AVX_mytest.exe"))  # other exes are never held up
+        self.assertEqual(len(self.asked), asked + 1)
+        self.mo2.ml.setActive(lam.EXES_MOD, False)
+        self.assertTrue(start("bin/AnomalyDX9.exe"))
 
     def test_foreign_bin_lewd_is_not_started(self):
         (self.root / "game/bin_lewd").mkdir()

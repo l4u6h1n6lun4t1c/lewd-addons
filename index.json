@@ -445,9 +445,9 @@
   }
  ],
  "plugin": {
-  "version": "0.5.1",
-  "sha256": "b149e7abddfefe46c7424207254c7be0caa934003230afc7d07b141145a33d23",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.1/lewd_addon_manager.py",
-  "news": "Mods you installed by hand in a different version are no longer ticked for replacement."
+  "version": "0.5.2",
+  "sha256": "bd19b91dd4adb1f4ed3682d1bb974be74d02da4c11f4e939193d6a532037ff37",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.2/lewd_addon_manager.py",
+  "news": "Clearer help text."
  }
 }

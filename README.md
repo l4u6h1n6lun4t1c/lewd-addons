@@ -41,9 +41,9 @@ Settings: MO2 > Settings > Plugins > LEWD Addon Manager (update notices, HD icon
 
 ## LEWD Modded Exes
 
-The Addon Manager also installs and updates the **LEWD Modded Exes**, the LEWD fork of the Modded Exes
-([lewd-modded-exe](https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe)). It works on plain Anomaly and on GAMMA.
-The button appears once a build is released to everybody.
+The LEWD Modded Exes are an optional replacement for the game's exe: the Modded Exes by themrdemonized plus engine changes
+that some LEWD mods use ([lewd-modded-exe](https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe)). You only need them if a
+mod says so. The Addon Manager can install and update them; its button appears once a build is released to everybody.
 
 - Open **Tools > LEWD Addons > LEWD Modded Exes...** to install, update, switch back to the stock exes or roll back.
   MO2 also asks once on start, and again whenever a new build is out.
@@ -51,7 +51,9 @@ The button appears once a build is released to everybody.
   can't break it and the stock exes stay as a fallback.
 - Their gamedata is the mod **Modded Exes - LEWD**, at the lowest priority. Exe and gamedata must be from the same build,
   so updating, rolling back and switching to the stock exes always moves both. If you untick the mod, the stock exe starts.
-- Start the game from MO2 as usual: when MO2 starts an exe from `bin`, the plugin starts the same exe from `bin_lewd`.
+- Start the game from MO2 with the usual "Anomaly (DX11-AVX)" or "Anomaly (DX11)" entry: the plugin starts the same exe from
+  `bin_lewd`. The Anomaly launcher and DirectX 8, 9 and 10 still start your own exe.
+- In MO2 profiles where the mod **Modded Exes - LEWD** is not ticked, your own exe starts.
 - After the first install, clear the shader cache once in the Anomaly launcher.
 - A LEWD mod that needs the LEWD exes can ask for them like an addon: its installer drops the marker
   `lewd_addons/want/lewd.exes`.
