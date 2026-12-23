@@ -426,7 +426,8 @@
      "f76ed9459be1702c7b8b4cfeeac4bbb76daf0ae0ba08bec61a945542ccbb3a25": "1.0"
     }
    },
-   "moddb_downloads": 142
+   "moddb_downloads": 142,
+   "added": "2026-12-23"
   },
   {
    "id": "lewd.april2026",
@@ -475,10 +476,10 @@
   }
  ],
  "plugin": {
-  "version": "0.7.1",
-  "sha256": "ba3f415c93ad697c0e60beea5fddac80babd90c7e41fc72f9d8b6f1d02e566be",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.7.1/lewd_addon_manager.py",
-  "news": "Mods you installed by hand from ModDB get update notices too."
+  "version": "0.8.0",
+  "sha256": "3e9569e261117b7df9b6a0a034b9b01d9eeafa3a05688273d0ef82f0836894ae",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.8.0/lewd_addon_manager.py",
+  "news": "Mods that were just added to the list are now marked NEW."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
