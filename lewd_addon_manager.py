@@ -21,7 +21,10 @@ Manifest (index.json):
      "size": 812345678, "description": "...",
      "requires": [{"id": "croatia.base", "min": "2.1"}, {"id": "lewd.camo", "min": "1.0"}],
      "after": "croatia.base",
-     "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json)
+     "replaces": ["old.mod"],                             (optional: ids of older mods to untick when this is installed;
+                                                           give each its own entry with "detect")
+     "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json; with the
+                "sha256" of that file in the newest version, a mod with another version of it counts as older)
     }, ...]
 }
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
@@ -176,7 +179,7 @@ def scan_mods(mods_dir, manifest, active=None):
     merely matches a detect file is an old copy and is ignored (2026-10-13: old 'LEWD VHS-2' taken as the base).
     Several folders with the same id: the highest version wins."""
     found, sleeping = {}, {}
-    detect = [(a["id"], a["detect"]) for a in manifest.get("addons", []) if a.get("detect")]
+    detect = [(a["id"], a["detect"], a.get("version")) for a in manifest.get("addons", []) if a.get("detect")]
     for d in sorted(Path(mods_dir).iterdir()) if Path(mods_dir).is_dir() else []:
         if not d.is_dir() or d.name.endswith("_separator"):
             continue
@@ -190,10 +193,14 @@ def scan_mods(mods_dir, manifest, active=None):
             except Exception:
                 pass
         if on:
-            for aid, rule in detect:
+            for aid, rule, newest in detect:
                 f = rule.get("file")
                 if f and (d / f).is_file() and aid not in [h[0] for h in hits]:
-                    hits.append((aid, read_meta_version(d) or "0"))
+                    if rule.get("sha256"):  # installed by hand: the same file as in the newest version, or an older one
+                        ver = newest if file_sha256(d / f) == rule["sha256"].lower() else "0"
+                    else:
+                        ver = read_meta_version(d) or "0"
+                    hits.append((aid, ver))
         target = found if on else sleeping
         for aid, ver in hits:
             cur = target.get(aid)
@@ -313,10 +320,29 @@ def zip_has_fomod(path):
 HD_DIR = "hd icons/"
 
 
+def write_id(mod_dir, addon):
+    (Path(mod_dir) / ID_FILE).write_text(json.dumps({"id": addon["id"], "version": addon["version"]}, indent=1), "utf-8")
+
+
+def replaced_mods(done, installed):
+    """Ticked mods that a just installed addon takes the place of -> {old folder: new folder}: an older copy of it
+    under another name, and the mods named in its "replaces". A folder that also holds other addons is left alone."""
+    out = {}
+    for a, new in done:
+        ids = {a["id"], *a.get("replaces", [])}
+        for i in ids:
+            old = installed.get(i)
+            if old and old.get("active") and old["mod"] != new and all(
+                    k in ids for k, v in installed.items() if v["mod"] == old["mod"]):
+                out[old["mod"]] = new
+    return out
+
+
 def extract_mod(zip_path, mods_dir, addon, hd=True):
     """Plain addon zip (gamedata/... + lewd_addon.json) -> <mods>/<mod_name>, replacing an older copy.
     An optional "HD icons/gamedata/..." folder in the zip (LEWD ASS modules) is merged over gamedata when hd is on
-    and skipped otherwise."""
+    and skipped otherwise.
+    A copy the player installed by hand is kept under another name instead of being replaced."""
     target = Path(mods_dir) / addon["mod_name"]
     tmp = target.with_name(target.name + ".lewdtmp")
     if tmp.exists():
@@ -338,13 +364,19 @@ def extract_mod(zip_path, mods_dir, addon, hd=True):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with z.open(i) as src, open(dest, "wb") as out:
                     shutil.copyfileobj(src, out)
-    (tmp / ID_FILE).write_text(json.dumps({"id": addon["id"], "version": addon["version"]}, indent=1), "utf-8")
+    write_id(tmp, addon)
     (tmp / "meta.ini").write_text(
         "[General]\ngameName=stalkeranomaly\nmodid=0\nversion=%s\ninstallationFile=%s\nurl=%s\n"
         "comments=installed by LEWD Addon Manager\n" % (addon["version"], Path(zip_path).name, addon.get("url", "")),
         "utf-8")
     if target.exists():
-        shutil.rmtree(target)
+        if (target / ID_FILE).is_file():
+            shutil.rmtree(target)
+        else:
+            old, n = target.with_name(target.name + " (old copy)"), 2
+            while old.exists():
+                old, n = target.with_name("%s (old copy %d)" % (target.name, n)), n + 1
+            os.replace(target, old)
     os.replace(tmp, target)
     return target
 
@@ -571,6 +603,8 @@ if mobase is not None:
                     pack.setExpanded(True)
                 have = installed.get(a["id"])
                 hv = have["version"] if have else ""
+                if vtuple(hv) == (0,) and have and (a.get("detect") or {}).get("sha256"):
+                    hv = "older"
                 state = "" if not have else ("up to date" if vtuple(hv) >= vtuple(a["version"]) else "update")
                 if a.get("test"):
                     state = (state + ", " if state else "") + "TEST BUILD"
@@ -826,13 +860,17 @@ if mobase is not None:
             if not todo:
                 return
             total = sum(a.get("size", 0) for a in todo)
+            retire = replaced_mods([(a, a["mod_name"]) for a in todo], installed)
             if QMessageBox.question(self._parent, "LEWD Addons",
-                                    "Download and install %d addon(s), %s?\n\n%s"
-                                    % (len(todo), human(total), "\n".join(a.get("name", a["id"]) for a in todo))
+                                    "Download and install %d addon(s), %s?\n\n%s%s"
+                                    % (len(todo), human(total), "\n".join(a.get("name", a["id"]) for a in todo),
+                                       ("\n\nThese older mods will be unticked:\n" + "\n".join(retire))
+                                       if retire else "")
                                     ) != QMessageBox.StandardButton.Yes:
                 return
             dl_dir = Path(self._org.downloadsPath()) / "LEWD addons"
-            state = {"i": 0, "done": 0, "total": 0, "error": None, "files": [], "finished": False}
+            state = {"i": 0, "done": 0, "total": 0, "error": None, "files": [], "finished": False,
+                     "installed": installed}
             cancel = threading.Event()
 
             def work():
@@ -880,6 +918,7 @@ if mobase is not None:
                     if zip_has_fomod(f):
                         mod = self._org.installMod(str(f), a["mod_name"])
                         if mod is not None:
+                            write_id(Path(self._mods_dir()) / mod.name(), a)
                             done.append((a, mod.name()))
                     else:
                         extract_mod(f, self._mods_dir(), a, bool(self._org.pluginSetting(self.name(), "hd_icons")))
@@ -889,14 +928,15 @@ if mobase is not None:
             if not done:
                 return
             self._org.refresh(True)
-            QTimer.singleShot(1500, lambda: self._place(done, 0))
+            replaced = replaced_mods(done, state["installed"])
+            QTimer.singleShot(1500, lambda: self._place(done, replaced, 0))
 
-        def _place(self, done, attempt):
+        def _place(self, done, replaced, attempt):
             """Enable each new mod and put it right below (= after, wins over) the mod it belongs to."""
             ml = self._org.modList()
             names = set(ml.allMods())
             if any(n not in names for _, n in done) and attempt < 10:
-                QTimer.singleShot(1000, lambda: self._place(done, attempt + 1))
+                QTimer.singleShot(1000, lambda: self._place(done, replaced, attempt + 1))
                 return
             installed = scan_mods(self._mods_dir(), self._manifest or {}, self._active())
             woke = []
@@ -911,13 +951,21 @@ if mobase is not None:
                         woke.append(after)
                     ml.setPriority(n, ml.priority(after) + 1)
                 ml.setActive(n, True)
+            retired = []
+            for old, new in replaced.items():
+                if old in names and new in names:
+                    ml.setPriority(new, ml.priority(old))
+                    ml.setActive(old, False)
+                    retired.append(old)
             # rebuild MO2's file tree: without it the new mods have no "origin" yet and the next drag/toggle of
             # them raises "invalid origin name" (seen 2026-10-13)
             self._org.refresh(True)
             QMessageBox.information(self._parent, "LEWD Addons",
                                     "Installed and enabled:\n" + "\n".join(n for _, n in done) +
                                     ("\n\nAlso ticked (it was installed but not enabled):\n" + "\n".join(woke)
-                                     if woke else ""))
+                                     if woke else "") +
+                                    ("\n\nUnticked, because the new version replaces it (you can delete it):\n"
+                                     + "\n".join(retired) if retired else ""))
 
 
         # --- LEWD Modded Exes

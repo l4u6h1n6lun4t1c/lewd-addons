@@ -83,6 +83,10 @@ An entry with a `url` and `sha256` is installed by the plugin (addon or whole mo
 only a `page` tells players who have the mod about a newer `version` and opens that page. `"exes": {"url": ...}` at the
 top level releases the LEWD Modded Exes to everybody.
 
+`"replaces": ["old.mod"]` in an entry unticks older mods when the new one is installed and gives the new one their place
+in the load order. The old mod needs its own entry with a `detect` file. Nothing is deleted. Give `detect` the `sha256` of
+that file in the newest version, so copies installed by hand from ModDB are recognised as current or older.
+
 ### Release a new plugin version
 
 1. Raise `__version__` in `lewd_addon_manager.py`, run `python tools/build_plugin.py "What is new"` and the tests

@@ -232,6 +232,66 @@ class Updates(Base):
         self.assertTrue((self.root / "mods/LEWD New/gamedata/configs/a.ltx").is_file())
         self.assertIn("LEWD New", self.mo2.ml.on)
 
+    def addon(self, version, text):
+        z = self.root / ("m-%s.zip" % version)
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("gamedata/a.ltx", text)
+        return {"id": "gun", "name": "Gun", "mod_name": "LEWD Gun", "version": version, "url": z.as_uri(), "size": 1,
+                "sha256": sha(z.read_bytes()), "detect": {"file": "gamedata/a.ltx", "sha256": sha(text.encode())}}
+
+    def by_hand(self, name, text):
+        d = self.root / "mods" / name / "gamedata"
+        d.mkdir(parents=True)
+        (d / "a.ltx").write_text(text)
+        (d.parent / "meta.ini").write_text("[General]\nversion=83.0.7\n")
+        self.mo2.ml.setActive(name, True)
+
+    def test_mod_installed_by_hand(self):
+        m = self.manifest(addons=[self.addon("2.0", "new")])
+        scan = lambda: lam.scan_mods(self.root / "mods", m, self.plugin._active())["gun"]["version"]  # noqa: E731
+        self.by_hand("LEWD Gun", "new")
+        self.assertEqual(scan(), "2.0")
+        (self.root / "mods/LEWD Gun/gamedata/a.ltx").write_text("old")
+        self.assertEqual(scan(), "0")
+
+    def install_over(self, name, extra=()):
+        self.by_hand(name, "old")
+        self.mo2.ml.prio[name] = 42
+        m = self.manifest(addons=[self.addon("2.0", "new"), *extra])
+        self.plugin._load_manifest()
+        self.plugin._install(["gun"], m, lam.scan_mods(self.root / "mods", m, self.plugin._active()))
+        wait(lambda: self.told)
+        self.assertEqual((self.root / "mods/LEWD Gun/gamedata/a.ltx").read_text(), "new")
+        self.assertIn("LEWD Gun", self.mo2.ml.on)
+
+    def test_copy_by_hand_is_kept(self):
+        self.install_over("LEWD Gun")
+        self.assertEqual((self.root / "mods/LEWD Gun (old copy)/gamedata/a.ltx").read_text(), "old")
+        self.assertNotIn("LEWD Gun (old copy)", self.mo2.ml.on)
+
+    def test_copy_under_another_name_is_unticked(self):
+        self.install_over("My gun v1")
+        self.assertNotIn("My gun v1", self.mo2.ml.on)
+        self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 42)
+
+    def test_new_mod_unticks_the_one_it_replaces(self):
+        self.by_hand("Old vector", "old")
+        (self.root / "mods/Old vector/gamedata/a.ltx").rename(self.root / "mods/Old vector/gamedata/v.ltx")
+        self.mo2.ml.prio["Old vector"] = 42
+        m = self.manifest(addons=[dict(self.addon("2.0", "new"), replaces=["old.vector"]),
+                                  {"id": "old.vector", "version": "1", "detect": {"file": "gamedata/v.ltx"}}])
+        self.plugin._load_manifest()
+        self.plugin._install(["gun"], m, lam.scan_mods(self.root / "mods", m, self.plugin._active()))
+        wait(lambda: self.told)
+        self.assertIn("will be unticked:\nOld vector", self.asked[-1])
+        self.assertEqual(self.mo2.ml.on, {"LEWD Gun"})
+        self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 42)
+        self.assertTrue((self.root / "mods/Old vector/gamedata/v.ltx").is_file())
+
+    def test_merged_folder_stays_ticked(self):
+        self.install_over("All my guns", [{"id": "other", "version": "1", "detect": {"file": "gamedata/a.ltx"}}])
+        self.assertIn("All my guns", self.mo2.ml.on)
+
 
 class Exes(Base):
     EXE = "AnomalyDX11AVX.exe"
@@ -296,8 +356,8 @@ class List(unittest.TestCase):
             if a.get("url"):
                 self.assertRegex(a.get("sha256", ""), "^[0-9a-f]{64}$", a["id"])
                 self.assertTrue(a.get("mod_name"), a["id"])
-            for r in a.get("requires", []):
-                self.assertIn(r["id"], ids)
+            for i in [r["id"] for r in a.get("requires", [])] + a.get("replaces", []):
+                self.assertIn(i, ids)
         data = (ROOT / "lewd_addon_manager.py").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(m["plugin"]["version"], lam.__version__)
         self.assertEqual(m["plugin"]["sha256"], sha(data), "run tools/build_plugin.py")
