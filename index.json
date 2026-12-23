@@ -146,7 +146,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_50bmg_deagle.ltx",
     "sha256": "8edc52671bdf68165440aa9b99e0496e1be1acdbf1367bb084ae95047c5aaad5"
-   }
+   },
+   "moddb_downloads": 1022
   },
   {
    "id": "lewd.deagle50.lqi",
@@ -211,7 +212,8 @@
      "min": "0"
     }
    ],
-   "after": "lewd.deagle50"
+   "after": "lewd.deagle50",
+   "moddb_downloads": 6127
   },
   {
    "id": "lewd.ammo50.lqi",
@@ -247,7 +249,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
     "sha256": "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b"
-   }
+   },
+   "moddb_downloads": 5363
   },
   {
    "id": "lewd.fad.bas",
@@ -283,7 +286,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
     "sha256": "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd"
-   }
+   },
+   "moddb_downloads": 6322
   },
   {
    "id": "lewd.spraycamo",
@@ -312,7 +316,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
     "sha256": "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59"
-   }
+   },
+   "moddb_downloads": 5331
   },
   {
    "id": "lewd.type64",
@@ -326,7 +331,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_howatype64_lewd.ltx",
     "sha256": "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0"
-   }
+   },
+   "moddb_downloads": 4914
   },
   {
    "id": "lewd.stg44",
@@ -340,7 +346,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_stg44.ltx",
     "sha256": "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c"
-   }
+   },
+   "moddb_downloads": 6971
   },
   {
    "id": "lewd.stg44.dx8",
@@ -399,7 +406,8 @@
    "detect": {
     "file": "gamedata/scripts/lewd_bfg_impact.script",
     "sha256": "da6d2fbad4c4a68c34452a08f665946bb1753a3dfcce9f9f35d990ca7a43a14f"
-   }
+   },
+   "moddb_downloads": 173
   },
   {
    "id": "lewd.april2026",
@@ -413,7 +421,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_m134.ltx",
     "sha256": "94d71ff264703d720928de6b1900a8982636b4b0122c5cd51cf8d71c91df81c2"
-   }
+   },
+   "moddb_downloads": 431
   },
   {
    "id": "lewd.goldenballs",
@@ -427,7 +436,8 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_gb.ltx",
     "sha256": "6c5d919d99b438f1c592daf32dfd92ad9de2b7075c371d4b677df19bb19f3941"
-   }
+   },
+   "moddb_downloads": 464
   },
   {
    "id": "lewd.ufamas",
@@ -441,14 +451,15 @@
    "detect": {
     "file": "gamedata/configs/items/weapons/w_ufamas.ltx",
     "sha256": "9a66ce7b5bb89f25e09c72a6c67f0cfcdaf61656c9974439725e88f9b90a92b1"
-   }
+   },
+   "moddb_downloads": 544
   }
  ],
  "plugin": {
   "version": "0.7.0",
   "sha256": "b9038be45d3ccc565719879183860169b327b0d7557fcc9a2b62e2cc2ae72db0",
   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.7.0/lewd_addon_manager.py",
-  "news": "New: a download counter for every mod."
+  "news": "New: a download counter for every mod (ModDB and GitHub together)."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
