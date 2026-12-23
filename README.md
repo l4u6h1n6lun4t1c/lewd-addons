@@ -51,7 +51,9 @@ mod says so. The Addon Manager can install and update them; its button appears o
   can't break it and the stock exes stay as a fallback.
 - Their gamedata is the mod **Modded Exes - LEWD**, at the lowest priority. Exe and gamedata must be from the same build,
   so updating, rolling back and switching to the stock exes always moves both. If you untick the mod, the stock exe starts.
-- Start the game from MO2 as usual: when MO2 starts an exe from `bin`, the plugin starts the same exe from `bin_lewd`.
+- Start the game from MO2 with the usual "Anomaly (DX11-AVX)" or "Anomaly (DX11)" entry: the plugin starts the same exe from
+  `bin_lewd`. The Anomaly launcher and DirectX 8, 9 and 10 still start your own exe.
+- In MO2 profiles where the mod **Modded Exes - LEWD** is not ticked, your own exe starts.
 - After the first install, clear the shader cache once in the Anomaly launcher.
 - A LEWD mod that needs the LEWD exes can ask for them like an addon: its installer drops the marker
   `lewd_addons/want/lewd.exes`.

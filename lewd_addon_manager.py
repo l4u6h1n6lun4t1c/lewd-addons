@@ -575,9 +575,12 @@ LEWD mods use. You only need it if a mod says so.</li>
 <li>It is optional. Nothing is installed until you click "LEWD Modded Exes..." and say yes.</li>
 <li>Your own exes in the <code>bin</code> folder are not touched. The LEWD ones go into a new folder next to it,
 <code>bin_lewd</code>.</li>
-<li>Once installed, start the game in MO2 as always. MO2 then runs the LEWD exe instead of yours.</li>
+<li>Once installed, keep "Anomaly (DX11-AVX)" or "Anomaly (DX11)" selected on the right in MO2 and press Run. There is
+no new entry to pick: MO2 runs the LEWD exe instead of yours. The Anomaly launcher and DirectX 8, 9 and 10 still start
+your own exe.</li>
 <li>To go back, click the same button and choose "Use stock exes". "Roll back" returns to the previous LEWD build.</li>
-<li>It adds one mod to your list, "Modded Exes - LEWD". Leave it ticked: without it, MO2 starts your own exe.</li>
+<li>It adds one mod to your list, "Modded Exes - LEWD". Leave it ticked: without it, MO2 starts your own exe. If you
+use several MO2 profiles, tick it in each one where you want the LEWD exe.</li>
 </ul>
 """
 
@@ -1033,12 +1036,30 @@ if mobase is not None:
                     return True  # without its gamedata mod the LEWD exe must not start
                 target = exes_redirect(self._game_dir(), path)
                 if target is None:
-                    return True
+                    return self._stock_exe_ok(Path(path).name)
                 args = rest[1] if len(rest) >= 2 and isinstance(rest[1], str) else ""
                 self._org.startApplication(str(target), [args] if args else [], str(target.parent))
                 return False
             except Exception:
                 return True  # any problem: let the stock exe run
+
+        def _stock_exe_ok(self, exe):
+            """The LEWD exes are on, but this start can't use them. -> False when the player calls it off"""
+            pick = 'Pick "Anomaly (DX11-AVX)" or "Anomaly (DX11)" on the right in MO2 instead'
+            if exe.lower() == "anomalylauncher.exe":
+                if "exes@launcher" not in self._dismissed():
+                    self._org.setPersistent(self.name(), "dismissed",
+                                            json.dumps(sorted(self._dismissed() | {"exes@launcher"})))
+                    QMessageBox.information(self._parent, "LEWD Modded Exes",
+                                            "The launcher is fine for settings and for clearing the shader cache, but the "
+                                            "game it starts is not the LEWD exe. %s to play." % pick)
+                return True
+            if re.fullmatch(r"anomalydx(8|9|10)(avx)?\.exe", exe.lower()):
+                return QMessageBox.question(self._parent, "LEWD Modded Exes",
+                                            "There is no LEWD exe for DirectX 8, 9 and 10. Your own exe would run with the "
+                                            "LEWD gamedata, which can crash. %s, or switch to the stock exes in Tools > LEWD "
+                                            "Addons.\n\nStart anyway?" % pick) == QMessageBox.StandardButton.Yes
+            return True
 
         def _check_exes(self, manual):
             """Load lewd-exes.json in the background, then offer an install/update (never a downgrade)."""
