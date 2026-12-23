@@ -4,6 +4,7 @@
 """
 import hashlib
 import importlib
+import io
 import json
 import os
 import sys
@@ -27,7 +28,7 @@ mobase.ReleaseType = types.SimpleNamespace(FINAL=0)
 mobase.ModState = types.SimpleNamespace(ACTIVE=2)
 sys.modules["mobase"] = mobase
 
-from PyQt6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMessageBox, QPushButton  # noqa: E402
 
 app = QApplication.instance() or QApplication([])
 lam = importlib.import_module("lewd_addon_manager")
@@ -168,7 +169,7 @@ class Updates(Base):
         self.mo2.cfg["manifest_url"] = lam.OLD_MANIFESTS[0]
         with mock.patch.object(lam, "fetch_manifest", return_value={"schema": 1, "addons": []}) as f:
             self.plugin._load_manifest()
-        f.assert_called_once_with(lam.DEFAULT_MANIFEST)
+        f.assert_called_once_with(lam.DEFAULT_MANIFEST, fresh=False)
 
     def plugin_update(self, data=b"new plugin", digest=None):
         new = self.root / "new.py"
@@ -247,6 +248,47 @@ class Updates(Base):
             self.plugin.display()
             self.assertEqual(len(pics()), 0)
         self.assertEqual(self.told, [])
+
+    def test_refresh(self):
+        other = dict(self.addon("1.0", "x"), id="other", name="Other", detect={"file": "gamedata/b.ltx"})
+        self.manifest(addons=[self.addon("1.0", "a")])
+        self.by_hand("LEWD Gun", "my own edit")  # "different version": never ticked in advance
+        rows = []
+
+        def fake_exec(dlg):
+            it = dlg.tree.topLevelItem(0).child(0)
+            rows.append(([k for k, _ in dlg._rows()], dlg.picked()))
+            if len(rows) == 1:  # tick it, a new mod comes out, press Refresh
+                it.setCheckState(0, lam.Qt.CheckState.Checked)
+                self.manifest(addons=[self.addon("1.0", "a"), other])
+            elif len(rows) == 2:  # the list can't be loaded: the old one stays
+                (self.root / "index.json").write_text("nonsense")
+            else:
+                return 0
+            next(b for b in dlg.findChildren(QPushButton) if b.text() == "Refresh").click()
+            return dlg.result()
+
+        with mock.patch.object(lam.AddonDialog, "exec", fake_exec):
+            self.plugin.display()
+        gun, new = ("gun", "1.0"), ("other", "1.0")
+        self.assertEqual(rows, [([gun], []), ([gun, new], ["gun"]), ([gun, new], ["gun"])])
+        self.assertIn("Could not load", str(self.told))
+        self.assertEqual(self.asked, [])
+
+    def test_refresh_address(self):
+        good, asked = {"schema": 1, "addons": []}, []
+
+        def urlopen(req, timeout=0):
+            asked.append(req.full_url)
+            if "api.github.com" in req.full_url and len(asked) > 1:
+                raise OSError("rate limit")
+            return io.BytesIO(json.dumps(good).encode())
+
+        with mock.patch.object(lam.urllib.request, "urlopen", urlopen):
+            self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST, fresh=True), good)
+            self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST, fresh=True), good)
+            self.assertEqual(lam.fetch_manifest(lam.DEFAULT_MANIFEST), good)
+        self.assertEqual(asked, [lam.FRESH_MANIFEST, lam.FRESH_MANIFEST, lam.DEFAULT_MANIFEST, lam.DEFAULT_MANIFEST])
 
     def test_links(self):
         shown = []
