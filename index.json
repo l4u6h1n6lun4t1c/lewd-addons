@@ -445,9 +445,13 @@
   }
  ],
  "plugin": {
-  "version": "0.5.2",
-  "sha256": "bd19b91dd4adb1f4ed3682d1bb974be74d02da4c11f4e939193d6a532037ff37",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.2/lewd_addon_manager.py",
-  "news": "Clearer help text."
+  "version": "0.6.0",
+  "sha256": "3d76bc4d415fd303f4c67a5b7d6b75a2f177644caeca58332f30417e159744d1",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.6.0/lewd_addon_manager.py",
+  "news": "The LEWD Addons window has a banner now."
+ },
+ "banner": {
+  "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
+  "sha256": "df48d32a67ad85927931dd0d34803a7dccd550d96dce54817dd23f74141e2623"
  }
 }

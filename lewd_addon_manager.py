@@ -29,6 +29,7 @@ Manifest (index.json):
 }
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
 also tells players who have the mod about a newer "version" and opens that page.
+"banner": {"url": "...jpg", "sha256": "..."} is the picture at the top of the window, 1640x320 pixels.
 "exes": {"url": "...lewd-exes.json"} at the top level turns on the LEWD Modded Exes offer for everybody. Without it only
 testers and people who set exes_manifest_url themselves see the exes.
 
@@ -49,10 +50,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
+BANNER_WIDTH = 820  # on screen; the picture has twice as many pixels
 EXES_BIN = "bin_lewd"
 EXES_DB = "lewd_db"  # inside bin_lewd: the gamedata that belongs to that build
 STAGING_REPO = "l4u6h1n6lun4t1c/lewd-staging"  # private: test builds, visible to testers only
@@ -302,6 +304,16 @@ def download(url, dest, sha256=None, progress=None, cancel=None):
         raise ValueError("checksum mismatch for %s" % dest.name)
     os.replace(part, dest)
     return dest
+
+
+def fetch_banner(manifest, folder):
+    """The picture for the top of the window (manifest "banner") -> its path, or None: it is only decoration."""
+    try:
+        b = manifest["banner"]
+        dest = Path(folder) / ("banner-%s.jpg" % b["sha256"][:12])
+        return dest if dest.is_file() else download(b["url"], dest, b["sha256"])
+    except Exception:
+        return None
 
 
 def file_sha256(path):
@@ -588,7 +600,7 @@ use several MO2 profiles, tick it in each one where you want the LEWD exe.</li>
 try:
     import mobase
     from PyQt6.QtCore import Qt, QTimer, QUrl
-    from PyQt6.QtGui import QDesktopServices, QIcon
+    from PyQt6.QtGui import QDesktopServices, QIcon, QPixmap
     from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QLabel, QMessageBox, QProgressDialog, QTreeWidget,
                                  QTreeWidgetItem, QVBoxLayout)
 except ImportError:  # running the core tests outside MO2
@@ -597,11 +609,20 @@ except ImportError:  # running the core tests outside MO2
 if mobase is not None:
 
     class AddonDialog(QDialog):
-        def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None):
+        def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None, banner=None):
             super().__init__(parent)
             self.setWindowTitle("LEWD Addons")
             self.resize(820, 520)
             lay = QVBoxLayout(self)
+            pix = QPixmap(str(banner)) if banner else QPixmap()
+            if not pix.isNull():
+                pix.setDevicePixelRatio(pix.width() / BANNER_WIDTH)
+                pic = QLabel()
+                pic.setPixmap(pix)
+                pic.setMinimumWidth(1)  # the window can still be made narrower
+                pic.setStyleSheet("background: #171912")
+                lay.addWidget(pic)
+                self.resize(BANNER_WIDTH + 2 * lay.contentsMargins().left(), 660)
             lab = QLabel(intro or "Tick the addons to install or update. Requirements are added automatically.")
             lab.setWordWrap(True)
             lay.addWidget(lab)
@@ -678,7 +699,7 @@ if mobase is not None:
             super().__init__()
             self._org = None
             self._parent = None
-            self._manifest = None
+            self._manifest = self._banner = None
 
         # --- plugin boilerplate
         def init(self, organizer):
@@ -763,6 +784,7 @@ if mobase is not None:
             if public is None and staging is None:
                 raise err
             self._manifest = merge_manifests(public, staging)
+            self._banner = fetch_banner(self._manifest, Path(self._org.downloadsPath()) / "LEWD addons")
             return self._manifest
 
         def _check_markers(self, startup=False):
@@ -820,7 +842,7 @@ if mobase is not None:
             if not offers:
                 return
             ids = [o.split("@")[0] for o in offers]
-            dlg = AddonDialog(self._parent, manifest, installed, preselect=ids,
+            dlg = AddonDialog(self._parent, manifest, installed, preselect=ids, banner=self._banner,
                               intro="New downloads for your LEWD mods: the ones you picked in an installer and "
                                     "newer versions of what you have. Copies you installed by hand in a "
                                     "different version are listed too, but not ticked. Close = don't ask again "
@@ -841,7 +863,7 @@ if mobase is not None:
                 return
             installed = scan_mods(self._mods_dir(), manifest, self._active())
             dlg = AddonDialog(self._parent, manifest, installed, preselect=wanted_markers(self._mods_dir()).keys(),
-                              exes_cb=self._exes_panel if self._exes_available() else None)
+                              exes_cb=self._exes_panel if self._exes_available() else None, banner=self._banner)
             if dlg.exec():
                 self._install(dlg.picked(), manifest, installed)
 

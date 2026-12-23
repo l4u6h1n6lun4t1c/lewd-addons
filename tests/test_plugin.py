@@ -232,6 +232,22 @@ class Updates(Base):
         self.assertTrue((self.root / "mods/LEWD New/gamedata/configs/a.ltx").is_file())
         self.assertIn("LEWD New", self.mo2.ml.on)
 
+    def test_banner(self):
+        pic = (ROOT / "art/banner.jpg").read_bytes()
+        f = self.root / "b.jpg"
+        f.write_bytes(pic)
+        pics = lambda: [w for w in shown[-1].findChildren(lam.QLabel) if not w.pixmap().isNull()]  # noqa: E731
+        shown = []
+        with mock.patch.object(lam.AddonDialog, "exec", lambda dlg: shown.append(dlg)):
+            for digest, n in ((sha(pic), 1), ("0" * 64, 0)):  # a wrong or missing picture never stops the window
+                self.manifest(banner={"url": f.as_uri(), "sha256": digest})
+                self.plugin.display()
+                self.assertEqual(len(pics()), n)
+            self.manifest()
+            self.plugin.display()
+            self.assertEqual(len(pics()), 0)
+        self.assertEqual(self.told, [])
+
     def addon(self, version, text):
         z = self.root / ("m-%s.zip" % version)
         with zipfile.ZipFile(z, "w") as f:
@@ -382,6 +398,7 @@ class List(unittest.TestCase):
                 self.assertTrue(a.get("mod_name"), a["id"])
             for i in [r["id"] for r in a.get("requires", [])] + a.get("replaces", []):
                 self.assertIn(i, ids)
+        self.assertEqual(m["banner"]["sha256"], sha((ROOT / "art/banner.jpg").read_bytes()), "run tools/build_plugin.py")
         data = (ROOT / "lewd_addon_manager.py").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(m["plugin"]["version"], lam.__version__)
         self.assertEqual(m["plugin"]["sha256"], sha(data), "run tools/build_plugin.py")
