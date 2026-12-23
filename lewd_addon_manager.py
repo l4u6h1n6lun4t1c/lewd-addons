@@ -21,10 +21,21 @@ Manifest (index.json):
      "size": 812345678, "description": "...",
      "requires": [{"id": "croatia.base", "min": "2.1"}, {"id": "lewd.camo", "min": "1.0"}],
      "after": "croatia.base",
-     "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json)
+     "replaces": ["old.mod"],                             (optional: ids of older mods to untick when this is installed;
+                                                           give each its own entry with "detect")
+     "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json; with the
+                "sha256" of that file in the newest version, a mod with another version of it counts as older)
     }, ...]
 }
-An entry without "url" is listed for detection/requirements only (e.g. a mod published elsewhere: "page" link).
+An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
+also tells players who have the mod about a newer "version" and opens that page.
+"exes": {"url": "...lewd-exes.json"} at the top level turns on the LEWD Modded Exes offer for everybody. Without it only
+testers and people who set exes_manifest_url themselves see the exes.
+
+LEWD Modded Exes (0.4.0): the engine fork from github.com/l4u6h1n6lun4t1c/lewd-modded-exe. Its releases carry
+lewd-exes.json {version, zip, files: {relative path: sha256}}. The plugin installs the exes into <game>/bin_lewd
+(never into bin/), the release's db/ gamedata into the mod "Modded Exes - LEWD" at the lowest priority, keeps the
+previous build as bin_lewd.prev for rollback, and starts bin_lewd/X.exe whenever MO2 is about to start bin/X.exe.
 """
 import hashlib
 import json
@@ -38,8 +49,14 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.3.0"
-DEFAULT_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json"
+__version__ = "0.5.0"
+DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
+OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
+EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
+EXES_BIN = "bin_lewd"
+EXES_DB = "lewd_db"  # inside bin_lewd: the gamedata that belongs to that build
+STAGING_REPO = "l4u6h1n6lun4t1c/lewd-staging"  # private: test builds, visible to testers only
+EXES_MOD = "Modded Exes - LEWD"
 ID_FILE = "lewd_addon.json"
 WANT_DIR = ("lewd_addons", "want")
 UA = "LEWD-Addon-Manager/" + __version__
@@ -59,11 +76,14 @@ def vtuple(v):
 
 _RELEASE_URL = re.compile(r"^https://github\.com/([^/]+/[^/]+)/releases/(?:download/([^/]+)|latest/download)/([^/?#]+)$")
 _token = []
+_tester = [False]  # set from the plugin setting "test_builds"
 
 
 def github_token():
-    """Token for PRIVATE release downloads (author's own PC): GH_TOKEN / GITHUB_TOKEN, else `gh auth token`.
-    Players of a public repo need none; without a token everything goes the anonymous way."""
+    """Token for PRIVATE test builds: GH_TOKEN / GITHUB_TOKEN, else `gh auth token`. Only looked up when the player
+    switched "test_builds" on; everybody else downloads anonymously and their GitHub sign-in is never read."""
+    if not _tester[0]:
+        return ""
     if not _token:
         tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
         if not tok:
@@ -82,7 +102,7 @@ def github_token():
 def open_url(url, timeout=60):
     """urlopen; a github release asset url goes through the API with the token when one exists (private repo)."""
     m = _RELEASE_URL.match(url)
-    tok = github_token() if m else ""
+    tok = github_token() if m and m.group(1).lower() == STAGING_REPO else ""
     if not tok:
         return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout)
     repo, tag, name = m.groups()
@@ -95,6 +115,43 @@ def open_url(url, timeout=60):
         raise FileNotFoundError("%s not in release %s" % (name, rel.get("tag_name")))
     hdr["Accept"] = "application/octet-stream"
     return urllib.request.urlopen(urllib.request.Request(asset["url"], headers=hdr), timeout=timeout)
+
+
+def staging_asset_url(name, prefix, timeout=20):
+    """Test builds live in the PRIVATE repo STAGING_REPO, so only accounts with access (testers) can see them.
+    -> download url of <name> in the newest staging release whose tag starts with <prefix>, or None
+    (no GitHub sign-in, no access, nothing there)."""
+    tok = github_token()
+    if not tok:
+        return None
+    api = "https://api.github.com/repos/%s/releases?per_page=30" % STAGING_REPO
+    hdr = {"User-Agent": UA, "Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(api, headers=hdr), timeout=timeout) as r:
+            rels = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return None
+    for rel in rels:  # newest first
+        if (not rel.get("draft") and rel.get("tag_name", "").startswith(prefix)
+                and any(a["name"] == name for a in rel.get("assets", []))):
+            return "https://github.com/%s/releases/download/%s/%s" % (STAGING_REPO, rel["tag_name"], name)
+    return None
+
+
+def merge_manifests(public, staging):
+    """Addon list for testers: per addon id the higher version wins; staging entries are marked "test"."""
+    if not staging:
+        return public
+    if not public:
+        public = {"schema": 1, "addons": []}
+    out = dict(public)
+    by_id = {a["id"]: a for a in public.get("addons", [])}
+    for a in staging.get("addons", []):
+        cur = by_id.get(a["id"])
+        if cur is None or vtuple(a.get("version")) > vtuple(cur.get("version")):
+            by_id[a["id"]] = dict(a, test=True)
+    out["addons"] = list(by_id.values())
+    return out
 
 
 def fetch_manifest(url, timeout=20):
@@ -122,7 +179,7 @@ def scan_mods(mods_dir, manifest, active=None):
     merely matches a detect file is an old copy and is ignored (2026-10-13: old 'LEWD VHS-2' taken as the base).
     Several folders with the same id: the highest version wins."""
     found, sleeping = {}, {}
-    detect = [(a["id"], a["detect"]) for a in manifest.get("addons", []) if a.get("detect")]
+    detect = [(a["id"], a["detect"], a.get("version")) for a in manifest.get("addons", []) if a.get("detect")]
     for d in sorted(Path(mods_dir).iterdir()) if Path(mods_dir).is_dir() else []:
         if not d.is_dir() or d.name.endswith("_separator"):
             continue
@@ -136,10 +193,14 @@ def scan_mods(mods_dir, manifest, active=None):
             except Exception:
                 pass
         if on:
-            for aid, rule in detect:
+            for aid, rule, newest in detect:
                 f = rule.get("file")
                 if f and (d / f).is_file() and aid not in [h[0] for h in hits]:
-                    hits.append((aid, read_meta_version(d) or "0"))
+                    if rule.get("sha256"):  # installed by hand: the same file as in the newest version, or an older one
+                        ver = newest if file_sha256(d / f) == rule["sha256"].lower() else "0"
+                    else:
+                        ver = read_meta_version(d) or "0"
+                    hits.append((aid, ver))
         target = found if on else sleeping
         for aid, ver in hits:
             cur = target.get(aid)
@@ -259,10 +320,29 @@ def zip_has_fomod(path):
 HD_DIR = "hd icons/"
 
 
+def write_id(mod_dir, addon):
+    (Path(mod_dir) / ID_FILE).write_text(json.dumps({"id": addon["id"], "version": addon["version"]}, indent=1), "utf-8")
+
+
+def replaced_mods(done, installed):
+    """Ticked mods that a just installed addon takes the place of -> {old folder: new folder}: an older copy of it
+    under another name, and the mods named in its "replaces". A folder that also holds other addons is left alone."""
+    out = {}
+    for a, new in done:
+        ids = {a["id"], *a.get("replaces", [])}
+        for i in ids:
+            old = installed.get(i)
+            if old and old.get("active") and old["mod"] != new and all(
+                    k in ids for k, v in installed.items() if v["mod"] == old["mod"]):
+                out[old["mod"]] = new
+    return out
+
+
 def extract_mod(zip_path, mods_dir, addon, hd=True):
     """Plain addon zip (gamedata/... + lewd_addon.json) -> <mods>/<mod_name>, replacing an older copy.
     An optional "HD icons/gamedata/..." folder in the zip (LEWD ASS modules) is merged over gamedata when hd is on
-    and skipped otherwise."""
+    and skipped otherwise.
+    A copy the player installed by hand is kept under another name instead of being replaced."""
     target = Path(mods_dir) / addon["mod_name"]
     tmp = target.with_name(target.name + ".lewdtmp")
     if tmp.exists():
@@ -284,15 +364,167 @@ def extract_mod(zip_path, mods_dir, addon, hd=True):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with z.open(i) as src, open(dest, "wb") as out:
                     shutil.copyfileobj(src, out)
-    (tmp / ID_FILE).write_text(json.dumps({"id": addon["id"], "version": addon["version"]}, indent=1), "utf-8")
+    write_id(tmp, addon)
     (tmp / "meta.ini").write_text(
         "[General]\ngameName=stalkeranomaly\nmodid=0\nversion=%s\ninstallationFile=%s\nurl=%s\n"
         "comments=installed by LEWD Addon Manager\n" % (addon["version"], Path(zip_path).name, addon.get("url", "")),
         "utf-8")
     if target.exists():
-        shutil.rmtree(target)
+        if (target / ID_FILE).is_file():
+            shutil.rmtree(target)
+        else:
+            old, n = target.with_name(target.name + " (old copy)"), 2
+            while old.exists():
+                old, n = target.with_name("%s (old copy %d)" % (target.name, n)), n + 1
+            os.replace(target, old)
     os.replace(tmp, target)
     return target
+
+
+# ---------------------------------------------------------------- LEWD Modded Exes (core, no MO2 needed)
+
+def exes_installed(game_dir):
+    """Version in <game>/bin_lewd/lewd-exes.json, or "" when not installed."""
+    try:
+        return json.loads((Path(game_dir) / EXES_BIN / "lewd-exes.json").read_text("utf-8")).get("version", "")
+    except (OSError, ValueError):
+        return ""
+
+
+def fetch_exes_manifest(url, timeout=20):
+    with open_url(url, timeout) as r:
+        m = json.loads(r.read().decode("utf-8"))
+    if not m.get("version") or not m.get("zip") or not m.get("files"):
+        raise ValueError("lewd-exes.json is incomplete")
+    return m
+
+
+def exes_zip_url(manifest_url, manifest):
+    """The release zip next to the manifest, pinned to the manifest's release tag (public tag = version)."""
+    m = _RELEASE_URL.match(manifest_url)
+    if m:
+        return "https://github.com/%s/releases/download/%s/%s" % (m.group(1), m.group(2) or manifest["version"],
+                                                                 manifest["zip"])
+    return manifest_url.rsplit("/", 1)[0] + "/" + manifest["zip"]
+
+
+def exes_extract(zip_path, manifest, out_dir):
+    """Unpack the release zip and check every file listed in the manifest (SHA-256)."""
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    with zipfile.ZipFile(zip_path) as z:
+        for n in z.namelist():
+            p = Path(n)
+            if p.is_absolute() or ".." in p.parts:
+                raise ValueError("unsafe path in zip: %s" % n)
+        z.extractall(out_dir)
+    for rel, digest in manifest["files"].items():
+        f = out_dir.joinpath(*rel.split("/"))
+        if not f.is_file():
+            raise ValueError("missing from the zip: %s" % rel)
+        if file_sha256(f) != digest.lower():
+            raise ValueError("checksum mismatch: %s" % rel)
+    return out_dir
+
+
+def exes_install(game_dir, mods_dir, pkg, manifest):
+    """bin_lewd.new = runtime files of bin/ (DLLs, ini) + our exes + manifest; swap it in (old -> bin_lewd.prev);
+    db/ -> the "Modded Exes - LEWD" mod. bin/ itself is never written to."""
+    game = Path(game_dir)
+    cur, new, prev = game / EXES_BIN, game / (EXES_BIN + ".new"), game / (EXES_BIN + ".prev")
+    if new.exists():
+        shutil.rmtree(new)
+    new.mkdir(parents=True)
+    src_bin = game / "bin"
+    if src_bin.is_dir():
+        for f in src_bin.iterdir():
+            if f.is_file() and f.suffix.lower() not in (".exe", ".pdb", ".log"):
+                shutil.copy2(f, new / f.name)
+    for f in (Path(pkg) / "bin").iterdir():
+        shutil.copy2(f, new / f.name)
+    (new / "lewd-exes.json").write_text(json.dumps(manifest, indent=1), "utf-8")
+    if (Path(pkg) / "db").is_dir():
+        shutil.copytree(Path(pkg) / "db", new / EXES_DB)
+    if (Path(pkg) / "License.txt").is_file():
+        shutil.copy2(Path(pkg) / "License.txt", new / "License.txt")
+    if cur.exists():
+        old_prev = game / (EXES_BIN + ".prev.old")
+        if old_prev.exists():
+            shutil.rmtree(old_prev)
+        if prev.exists():
+            os.replace(prev, old_prev)
+        try:
+            os.replace(cur, prev)
+        except OSError:
+            if old_prev.exists():
+                os.replace(old_prev, prev)
+            shutil.rmtree(new, ignore_errors=True)
+            raise RuntimeError("bin_lewd is in use. Close the game and try again.")
+        shutil.rmtree(old_prev, ignore_errors=True)
+    os.replace(new, cur)
+    exes_sync_mod(game, mods_dir)
+    return manifest["version"]
+
+
+def exes_sync_mod(game_dir, mods_dir):
+    """Write the gamedata of the build in bin_lewd into the "Modded Exes - LEWD" mod. An exe with another build's
+    gamedata crashes on load (scripts call engine functions it does not have), so the two always move together."""
+    cur, mod = Path(game_dir) / EXES_BIN, Path(mods_dir) / EXES_MOD
+    version = exes_installed(game_dir)
+    mod.mkdir(parents=True, exist_ok=True)
+    if (mod / "db").exists():
+        shutil.rmtree(mod / "db")
+    if (cur / EXES_DB).is_dir():
+        shutil.copytree(cur / EXES_DB, mod / "db")
+    (mod / "meta.ini").write_text(
+        "[General]\ngameName=stalkeranomaly\nmodid=0\nversion=%s\n"
+        "comments=installed by LEWD Addon Manager (LEWD Modded Exes gamedata)\n" % version, "utf-8")
+
+
+def exes_rollback(game_dir, mods_dir):
+    """Swap bin_lewd and bin_lewd.prev. -> the version now active."""
+    game = Path(game_dir)
+    cur, prev, tmp = game / EXES_BIN, game / (EXES_BIN + ".prev"), game / (EXES_BIN + ".swap")
+    if not prev.is_dir():
+        raise RuntimeError("There is no previous build to roll back to.")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    try:
+        if cur.exists():
+            os.replace(cur, tmp)
+        os.replace(prev, cur)
+        if tmp.exists():
+            os.replace(tmp, prev)
+    except OSError:
+        if not cur.exists() and tmp.exists():
+            os.replace(tmp, cur)
+        raise RuntimeError("bin_lewd is in use. Close the game and try again.")
+    exes_sync_mod(game_dir, mods_dir)
+    return exes_installed(game_dir)
+
+
+def exes_redirect(game_dir, path):
+    """bin/X.exe -> bin_lewd/X.exe when that exists, else None."""
+    try:
+        p = Path(path).resolve()
+        if p.suffix.lower() != ".exe" or p.parent != (Path(game_dir) / "bin").resolve():
+            return None
+        cand = Path(game_dir) / EXES_BIN / p.name
+        return cand if cand.is_file() else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def page_updates(manifest, installed):
+    """Installed LEWD mods with a newer version that is published on a web page (no direct download)."""
+    out = []
+    for a in manifest.get("addons", []):
+        have = installed.get(a["id"])
+        if (have and have.get("active") and not a.get("url") and str(a.get("page", "")).startswith("https://")
+                and vtuple(have["version"]) != (0,) and vtuple(a.get("version")) > vtuple(have["version"])):
+            out.append(a)
+    return out
 
 
 def human(n):
@@ -322,18 +554,23 @@ collection). Close the window and it stays quiet about that version.</li>
 <li>Every download is checked (SHA-256) before it is installed. Files land in MO2's downloads folder under
 "LEWD addons", so you can reinstall without downloading again.</li>
 <li>Every addon zip is a normal mod archive: you can also install it by hand from the GitHub release page.</li>
+<li>Some LEWD mods are published on ModDB. For those it tells you about a new version and opens the page.</li>
 <li>To remove an addon, delete its mod in MO2 like any other.</li>
 <li>Settings (MO2 &gt; Settings &gt; Plugins &gt; LEWD Addon Manager): update notices, HD icons, offer installer picks.</li>
 </ul>
-<p>The plugin updates itself when a new version is out (you are asked first). It never touches your game exes or
-any mod that is not a LEWD addon.</p>
+<p><b>LEWD Modded Exes</b> (button in this window): the LEWD engine build. It is installed into its own
+<code>bin_lewd</code> folder next to <code>bin</code>, which stays untouched (so GAMMA updates can't break it), and MO2
+starts it whenever you start the game as usual. Its gamedata is the mod "Modded Exes - LEWD" at the top of the list
+(lowest priority) and must stay ticked. The button only shows up once a build is released. You can switch back to the stock exes or roll back to the previous build in the same window.</p>
+<p>The plugin updates itself when a new version is out (you are asked first). Apart from <code>bin_lewd</code> it never
+touches your game folder, and it never changes a mod that is not a LEWD addon.</p>
 """
 
 
 try:
     import mobase
-    from PyQt6.QtCore import Qt, QTimer
-    from PyQt6.QtGui import QIcon
+    from PyQt6.QtCore import Qt, QTimer, QUrl
+    from PyQt6.QtGui import QDesktopServices, QIcon
     from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QLabel, QMessageBox, QProgressDialog, QTreeWidget,
                                  QTreeWidgetItem, QVBoxLayout)
 except ImportError:  # running the core tests outside MO2
@@ -342,7 +579,7 @@ except ImportError:  # running the core tests outside MO2
 if mobase is not None:
 
     class AddonDialog(QDialog):
-        def __init__(self, parent, manifest, installed, preselect=(), intro=None):
+        def __init__(self, parent, manifest, installed, preselect=(), intro=None, exes_cb=None):
             super().__init__(parent)
             self.setWindowTitle("LEWD Addons")
             self.resize(820, 520)
@@ -355,8 +592,10 @@ if mobase is not None:
             self.tree.setToolTip("Hover an addon for its description. Tick it to install or update.")
             self.tree.setColumnWidth(0, 330)
             packs = {}
+            pages = {a["id"]: a["page"] for a in page_updates(manifest, installed)}
             for a in manifest.get("addons", []):
-                if not a.get("url") or a.get("hidden"):
+                on_page = a["id"] in pages
+                if (not a.get("url") and not on_page) or a.get("hidden"):
                     continue
                 pack = packs.get(a.get("pack", "Other"))
                 if pack is None:
@@ -364,18 +603,33 @@ if mobase is not None:
                     pack.setExpanded(True)
                 have = installed.get(a["id"])
                 hv = have["version"] if have else ""
+                if vtuple(hv) == (0,) and have and (a.get("detect") or {}).get("sha256"):
+                    hv = "older"
                 state = "" if not have else ("up to date" if vtuple(hv) >= vtuple(a["version"]) else "update")
-                it = QTreeWidgetItem(pack, [a.get("name", a["id"]), human(a.get("size", 0)), hv, a["version"], state])
+                if a.get("test"):
+                    state = (state + ", " if state else "") + "TEST BUILD"
+                if on_page:
+                    state = "update: double-click to open its page"
+                size = "" if on_page else human(a.get("size", 0))
+                it = QTreeWidgetItem(pack, [a.get("name", a["id"]), size, hv, a["version"], state])
                 it.setToolTip(0, a.get("description", ""))
                 it.setToolTip(4, a.get("description", ""))
+                if on_page:
+                    it.setData(0, Qt.ItemDataRole.UserRole + 1, a["page"])
+                    continue
                 it.setData(0, Qt.ItemDataRole.UserRole, a["id"])
                 tick = a["id"] in preselect or state == "update"
                 it.setCheckState(0, Qt.CheckState.Checked if tick else Qt.CheckState.Unchecked)
+            self.tree.itemDoubleClicked.connect(self._open_page)
             lay.addWidget(self.tree)
             bb = QDialogButtonBox()
             help_btn = bb.addButton("What is this?", QDialogButtonBox.ButtonRole.HelpRole)
             help_btn.setToolTip("What the LEWD Addon Manager does and when it shows up")
             help_btn.clicked.connect(lambda: QMessageBox.information(self, "LEWD Addon Manager", HELP_HTML))
+            if exes_cb is not None:
+                exes_btn = bb.addButton("LEWD Modded Exes...", QDialogButtonBox.ButtonRole.ActionRole)
+                exes_btn.setToolTip("Install or update the LEWD engine build, switch to the stock exes or roll back")
+                exes_btn.clicked.connect(lambda: (self.reject(), exes_cb()))
             ok_btn = bb.addButton("Install / update ticked", QDialogButtonBox.ButtonRole.AcceptRole)
             ok_btn.setToolTip("Download the ticked addons (and anything they need), check them and install each as "
                               "its own mod, below the mod it belongs to")
@@ -384,6 +638,11 @@ if mobase is not None:
             bb.rejected.connect(self.reject)
             lay.addWidget(bb)
 
+        def _open_page(self, item, _column):
+            url = item.data(0, Qt.ItemDataRole.UserRole + 1)
+            if url:
+                QDesktopServices.openUrl(QUrl(url))
+
         def picked(self):
             out = []
             root = self.tree.invisibleRootItem()
@@ -391,7 +650,7 @@ if mobase is not None:
                 pack = root.child(i)
                 for j in range(pack.childCount()):
                     it = pack.child(j)
-                    if it.checkState(0) == Qt.CheckState.Checked:
+                    if it.data(0, Qt.ItemDataRole.UserRole) and it.checkState(0) == Qt.CheckState.Checked:
                         out.append(it.data(0, Qt.ItemDataRole.UserRole))
             return out
 
@@ -405,7 +664,9 @@ if mobase is not None:
         # --- plugin boilerplate
         def init(self, organizer):
             self._org = organizer
-            organizer.onUserInterfaceInitialized(lambda win: QTimer.singleShot(3000, lambda: self._check_markers(True)))
+            organizer.onUserInterfaceInitialized(lambda win: (QTimer.singleShot(3000, lambda: self._check_markers(True)),
+                                                              QTimer.singleShot(6000, lambda: self._check_exes(False))))
+            organizer.onAboutToRun(self._on_about_to_run)
             ml = organizer.modList()
             if hasattr(ml, "onModInstalled"):
                 ml.onModInstalled(lambda mod: QTimer.singleShot(1500, self._check_markers))
@@ -430,7 +691,14 @@ if mobase is not None:
             return [mobase.PluginSetting("manifest_url", "Addon list URL (https:// or file:///)", DEFAULT_MANIFEST),
                     mobase.PluginSetting("ask_on_start", "Offer addons picked in a FOMOD", True),
                     mobase.PluginSetting("check_updates", "Tell me about new addon versions when MO2 starts", True),
-                    mobase.PluginSetting("hd_icons", "Install the HD icons that come with addons", True)]
+                    mobase.PluginSetting("hd_icons", "Install the HD icons that come with addons", True),
+                    mobase.PluginSetting("test_builds", "Testers: offer test builds when this PC's GitHub sign-in has "
+                                         "access to the private LEWD staging repo", False),
+                    mobase.PluginSetting("exes_updates", "Offer new LEWD Modded Exes when MO2 starts", True),
+                    mobase.PluginSetting("use_lewd_exes", "Start the LEWD Modded Exes (bin_lewd) in place of the "
+                                         "stock exes in bin", True),
+                    mobase.PluginSetting("exes_manifest_url", "LEWD Modded Exes release info URL (empty = from the "
+                                         "addon list)", "")]
 
         def displayName(self):
             return "LEWD Addons"
@@ -455,10 +723,27 @@ if mobase is not None:
 
         def _load_manifest(self):
             url = self._org.pluginSetting(self.name(), "manifest_url") or DEFAULT_MANIFEST
+            if url in OLD_MANIFESTS:
+                url = DEFAULT_MANIFEST
+            _tester[0] = bool(self._org.pluginSetting(self.name(), "test_builds"))
             override = Path(__file__).with_suffix(".url")  # dev/test: lewd_addon_manager.url next to the plugin
             if url == DEFAULT_MANIFEST and override.is_file():
                 url = override.read_text("utf-8").strip() or url
-            self._manifest = fetch_manifest(url)
+            public = staging = err = None
+            try:
+                public = fetch_manifest(url)
+            except Exception as e:
+                err = e
+            if self._org.pluginSetting(self.name(), "test_builds"):
+                surl = staging_asset_url("index.json", "addons-")
+                if surl:
+                    try:
+                        staging = fetch_manifest(surl)
+                    except Exception:
+                        staging = None
+            if public is None and staging is None:
+                raise err
+            self._manifest = merge_manifests(public, staging)
             return self._manifest
 
         def _check_markers(self, startup=False):
@@ -491,6 +776,8 @@ if mobase is not None:
                         QMessageBox.warning(self._parent, "LEWD Addons", "Your mods asked for addons, but the "
                                             "addon list could not be loaded:\n%s" % box["e"])
                     return
+                if startup and updates_on and self._offer_plugin_update(box["m"], once=True):
+                    return  # restart first, the new version makes the other offers
                 self._offer(box["m"], wants, updates_on)
 
             timer.timeout.connect(poll)
@@ -509,13 +796,14 @@ if mobase is not None:
                     a = by_id.get(aid)
                     if a and vtuple(a["version"]) > vtuple(have["version"]):
                         offers.append("%s@%s" % (aid, a["version"]))
+                offers += ["%s@%s" % (a["id"], a["version"]) for a in page_updates(manifest, installed)]
             offers = [o for o in offers if o not in dismissed and o.split("@")[0] not in dismissed]
             if not offers:
                 return
             ids = [o.split("@")[0] for o in offers]
             dlg = AddonDialog(self._parent, manifest, installed, preselect=ids,
                               intro="New downloads for your LEWD mods: the ones you picked in an installer and "
-                                    "newer versions of what you have (e.g. new scopes). Close = don't ask again "
+                                    "newer versions of what you have. Close = don't ask again "
                                     "for these versions; Tools -> LEWD Addons always shows everything.")
             if dlg.exec():
                 self._install(dlg.picked(), manifest, installed)
@@ -529,27 +817,41 @@ if mobase is not None:
             except Exception as e:
                 QMessageBox.warning(self._parent, "LEWD Addons", "Could not load the addon list:\n%s" % e)
                 return
-            self._offer_plugin_update(manifest)
+            if self._offer_plugin_update(manifest):
+                return
             installed = scan_mods(self._mods_dir(), manifest, self._active())
-            dlg = AddonDialog(self._parent, manifest, installed, preselect=wanted_markers(self._mods_dir()).keys())
+            dlg = AddonDialog(self._parent, manifest, installed, preselect=wanted_markers(self._mods_dir()).keys(),
+                              exes_cb=self._exes_panel if self._exes_available() else None)
             if dlg.exec():
                 self._install(dlg.picked(), manifest, installed)
 
-        def _offer_plugin_update(self, manifest):
+        def _dismissed(self):
+            return set(json.loads(self._org.persistent(self.name(), "dismissed", "[]") or "[]"))
+
+        def _offer_plugin_update(self, manifest, once=False):
+            """Offer a newer plugin. once: a version the player said no to is not offered again. -> True if updated"""
             p = manifest.get("plugin") or {}
-            if not p.get("url") or vtuple(p.get("version")) <= vtuple(__version__):
-                return
+            if not p.get("url") or not p.get("sha256") or vtuple(p.get("version")) <= vtuple(__version__):
+                return False
+            key = "plugin@%s" % p["version"]
+            if once and key in self._dismissed():
+                return False
+            news = ("\n\n" + p["news"]) if p.get("news") else ""
             if QMessageBox.question(self._parent, "LEWD Addons",
-                                    "LEWD Addon Manager %s is available (you have %s). Update now?"
-                                    % (p["version"], __version__)) != QMessageBox.StandardButton.Yes:
-                return
+                                    "LEWD Addon Manager %s is available (you have %s). Update now?%s"
+                                    % (p["version"], __version__, news)) != QMessageBox.StandardButton.Yes:
+                if once:
+                    self._org.setPersistent(self.name(), "dismissed", json.dumps(sorted(self._dismissed() | {key})))
+                return False
             try:
                 me = Path(__file__)
-                tmp = download(p["url"], me.with_suffix(".new"), p.get("sha256"))
+                tmp = download(p["url"], me.with_suffix(".new"), p["sha256"])
                 os.replace(tmp, me)
                 QMessageBox.information(self._parent, "LEWD Addons", "Updated. Restart MO2 to use the new version.")
+                return True
             except Exception as e:
                 QMessageBox.warning(self._parent, "LEWD Addons", "Update failed:\n%s" % e)
+                return False
 
         def _install(self, picked, manifest, installed):
             todo, problems = resolve(picked, manifest, installed)
@@ -558,19 +860,25 @@ if mobase is not None:
             if not todo:
                 return
             total = sum(a.get("size", 0) for a in todo)
+            retire = replaced_mods([(a, a["mod_name"]) for a in todo], installed)
             if QMessageBox.question(self._parent, "LEWD Addons",
-                                    "Download and install %d addon(s), %s?\n\n%s"
-                                    % (len(todo), human(total), "\n".join(a.get("name", a["id"]) for a in todo))
+                                    "Download and install %d addon(s), %s?\n\n%s%s"
+                                    % (len(todo), human(total), "\n".join(a.get("name", a["id"]) for a in todo),
+                                       ("\n\nThese older mods will be unticked:\n" + "\n".join(retire))
+                                       if retire else "")
                                     ) != QMessageBox.StandardButton.Yes:
                 return
             dl_dir = Path(self._org.downloadsPath()) / "LEWD addons"
-            state = {"i": 0, "done": 0, "total": 0, "error": None, "files": [], "finished": False}
+            state = {"i": 0, "done": 0, "total": 0, "error": None, "files": [], "finished": False,
+                     "installed": installed}
             cancel = threading.Event()
 
             def work():
                 try:
                     for i, a in enumerate(todo):
                         state.update(i=i, done=0, total=a.get("size", 0))
+                        if not a.get("sha256"):
+                            raise ValueError("%s has no checksum in the addon list" % a["id"])
                         name = a.get("file") or "%s-%s.zip" % (a["id"], a["version"])
                         f = download(a["url"], dl_dir / name, a.get("sha256"),
                                      progress=lambda d, t: state.update(done=d, total=t or state["total"]),
@@ -610,6 +918,7 @@ if mobase is not None:
                     if zip_has_fomod(f):
                         mod = self._org.installMod(str(f), a["mod_name"])
                         if mod is not None:
+                            write_id(Path(self._mods_dir()) / mod.name(), a)
                             done.append((a, mod.name()))
                     else:
                         extract_mod(f, self._mods_dir(), a, bool(self._org.pluginSetting(self.name(), "hd_icons")))
@@ -619,14 +928,15 @@ if mobase is not None:
             if not done:
                 return
             self._org.refresh(True)
-            QTimer.singleShot(1500, lambda: self._place(done, 0))
+            replaced = replaced_mods(done, state["installed"])
+            QTimer.singleShot(1500, lambda: self._place(done, replaced, 0))
 
-        def _place(self, done, attempt):
+        def _place(self, done, replaced, attempt):
             """Enable each new mod and put it right below (= after, wins over) the mod it belongs to."""
             ml = self._org.modList()
             names = set(ml.allMods())
             if any(n not in names for _, n in done) and attempt < 10:
-                QTimer.singleShot(1000, lambda: self._place(done, attempt + 1))
+                QTimer.singleShot(1000, lambda: self._place(done, replaced, attempt + 1))
                 return
             installed = scan_mods(self._mods_dir(), self._manifest or {}, self._active())
             woke = []
@@ -641,13 +951,220 @@ if mobase is not None:
                         woke.append(after)
                     ml.setPriority(n, ml.priority(after) + 1)
                 ml.setActive(n, True)
+            retired = []
+            for old, new in replaced.items():
+                if old in names and new in names:
+                    ml.setPriority(new, ml.priority(old))
+                    ml.setActive(old, False)
+                    retired.append(old)
             # rebuild MO2's file tree: without it the new mods have no "origin" yet and the next drag/toggle of
             # them raises "invalid origin name" (seen 2026-10-13)
             self._org.refresh(True)
             QMessageBox.information(self._parent, "LEWD Addons",
                                     "Installed and enabled:\n" + "\n".join(n for _, n in done) +
                                     ("\n\nAlso ticked (it was installed but not enabled):\n" + "\n".join(woke)
-                                     if woke else ""))
+                                     if woke else "") +
+                                    ("\n\nUnticked, because the new version replaces it (you can delete it):\n"
+                                     + "\n".join(retired) if retired else ""))
+
+
+        # --- LEWD Modded Exes
+        def _game_dir(self):
+            return Path(self._org.managedGame().gameDirectory().absolutePath())
+
+        def _exes_url(self):
+            """Where the public exes come from, or "" while they are not released to everybody."""
+            own = self._org.pluginSetting(self.name(), "exes_manifest_url")
+            if own and own != EXES_MANIFEST:  # EXES_MANIFEST was the stored default in 0.4.0
+                return own
+            return ((self._manifest or {}).get("exes") or {}).get("url") or ""
+
+        def _exes_available(self):
+            return bool(self._exes_url() or _tester[0] or exes_installed(self._game_dir()))
+
+        def _fetch_best_exes(self):
+            """Public lewd-exes.json, or the staging one when this PC has tester access and it is newer.
+            The url it came from is kept in manifest["_url"] (the zip is next to it)."""
+            best, err = None, ValueError("The LEWD Modded Exes are not released yet.")
+            if self._manifest is None:
+                self._load_manifest()
+            try:
+                if not self._exes_url():
+                    raise err
+                best = fetch_exes_manifest(self._exes_url())
+                best["_url"] = self._exes_url()
+            except Exception as e:
+                err = e
+            if self._org.pluginSetting(self.name(), "test_builds"):
+                surl = staging_asset_url("lewd-exes.json", "exes-")
+                if surl:
+                    try:
+                        st = fetch_exes_manifest(surl)
+                        if best is None or vtuple(st["version"]) > vtuple(best["version"]):
+                            st["_url"], st["test"] = surl, True
+                            best = st
+                    except Exception:
+                        pass
+            if best is None:
+                raise err
+            return best
+
+        def _on_about_to_run(self, path, *rest):
+            """MO2 is about to start bin/X.exe: start bin_lewd/X.exe instead when it exists and the setting is on."""
+            try:
+                if not self._org.pluginSetting(self.name(), "use_lewd_exes") or EXES_MOD not in self._active():
+                    return True  # without its gamedata mod the LEWD exe must not start
+                target = exes_redirect(self._game_dir(), path)
+                if target is None:
+                    return True
+                args = rest[1] if len(rest) >= 2 and isinstance(rest[1], str) else ""
+                self._org.startApplication(str(target), [args] if args else [], str(target.parent))
+                return False
+            except Exception:
+                return True  # any problem: let the stock exe run
+
+        def _check_exes(self, manual):
+            """Load lewd-exes.json in the background, then offer an install/update (never a downgrade)."""
+            if not manual and not self._org.pluginSetting(self.name(), "exes_updates"):
+                return
+            box = {}
+
+            def work():
+                try:
+                    box["m"] = self._fetch_best_exes()
+                except Exception as e:
+                    box["e"] = e
+
+            t = threading.Thread(target=work, daemon=True)
+            t.start()
+            timer = QTimer(self._parent)
+
+            def poll():
+                if t.is_alive():
+                    return
+                timer.stop()
+                timer.deleteLater()
+                if "e" in box:
+                    if manual:
+                        QMessageBox.warning(self._parent, "LEWD Modded Exes", "Could not load the release info:\n%s" % box["e"])
+                    return
+                self._offer_exes(box["m"], manual)
+
+            timer.timeout.connect(poll)
+            timer.start(250)
+
+        def _offer_exes(self, manifest, manual):
+            have = exes_installed(self._game_dir())
+            new = manifest["version"]
+            if have and vtuple(new) <= vtuple(have):
+                if manual:
+                    QMessageBox.information(self._parent, "LEWD Modded Exes", "You have the newest build (%s)." % have)
+                return
+            # Updates are asked once per version; the first install only once ever (or when a mod asks for it
+            # with the FOMOD marker lewd_addons/want/lewd.exes). The LEWD Addons window can always install.
+            wanted = "lewd.exes" in wanted_markers(self._mods_dir())
+            key = ("exes@" + new) if have else ("exes@first" if not wanted else "exes@want@" + new)
+            dismissed = set(json.loads(self._org.persistent(self.name(), "dismissed", "[]") or "[]"))
+            if not manual and key in dismissed:
+                return
+            if manifest.get("test"):
+                new += " (TEST BUILD)"
+            if have:
+                text = "LEWD Modded Exes %s is out (you have %s). Update now?" % (new, have)
+            else:
+                text = ("Install the LEWD Modded Exes %s?\n\nThe LEWD engine build some LEWD mods need. They go into "
+                        "a separate bin_lewd folder; your bin folder stays as it is. MO2 then starts them whenever "
+                        "you start the game, and you can switch back any time in Tools > LEWD Addons." % new)
+            if QMessageBox.question(self._parent, "LEWD Modded Exes", text) != QMessageBox.StandardButton.Yes:
+                if not manual:
+                    self._org.setPersistent(self.name(), "dismissed", json.dumps(sorted(dismissed | {key})))
+                return
+            self._install_exes(manifest)
+
+        def _install_exes(self, manifest):
+            url = exes_zip_url(manifest.get("_url") or self._exes_url(), manifest)
+            dl_dir = Path(self._org.downloadsPath()) / "LEWD addons"
+            game, mods = self._game_dir(), self._mods_dir()
+            state = {"done": 0, "total": 0, "error": None, "version": None, "finished": False}
+            cancel = threading.Event()
+
+            def work():
+                try:
+                    f = download(url, dl_dir / manifest["zip"], None,
+                                 progress=lambda d, t: state.update(done=d, total=t), cancel=cancel)
+                    pkg = exes_extract(f, manifest, dl_dir / "lewd_exes_unpacked")
+                    state["version"] = exes_install(game, mods, pkg, manifest)
+                    shutil.rmtree(pkg, ignore_errors=True)
+                except Exception as e:
+                    state["error"] = e
+                state["finished"] = True
+
+            pd = QProgressDialog("Downloading LEWD Modded Exes...", "Cancel", 0, 1000, self._parent)
+            pd.setWindowTitle("LEWD Modded Exes")
+            pd.setWindowModality(Qt.WindowModality.WindowModal)
+            pd.canceled.connect(cancel.set)
+            threading.Thread(target=work, daemon=True).start()
+            timer = QTimer(pd)
+
+            def tick():
+                pd.setLabelText("LEWD Modded Exes %s\n%s / %s" % (manifest["version"], human(state["done"]),
+                                                                  human(state["total"])))
+                pd.setValue(int(1000 * state["done"] / state["total"]) if state["total"] else 0)
+                if state["finished"]:
+                    timer.stop()
+                    pd.close()
+                    if state["error"]:
+                        if not isinstance(state["error"], InterruptedError):
+                            QMessageBox.warning(self._parent, "LEWD Modded Exes",
+                                                "Install failed, your game was not changed:\n%s" % state["error"])
+                        return
+                    self._org.refresh(True)
+                    QTimer.singleShot(1500, lambda: self._place_exes_mod(state["version"], 0))
+
+            timer.timeout.connect(tick)
+            timer.start(200)
+            pd.show()
+
+        def _place_exes_mod(self, version, attempt):
+            ml = self._org.modList()
+            if EXES_MOD not in set(ml.allMods()) and attempt < 10:
+                QTimer.singleShot(1000, lambda: self._place_exes_mod(version, attempt + 1))
+                return
+            if EXES_MOD in set(ml.allMods()):
+                ml.setActive(EXES_MOD, bool(self._org.pluginSetting(self.name(), "use_lewd_exes")))
+                ml.setPriority(EXES_MOD, 0)  # lowest: every other mod wins over its files
+                self._org.refresh(True)
+            QMessageBox.information(self._parent, "LEWD Modded Exes",
+                                    "LEWD Modded Exes %s installed.\n\nStart the game from MO2 as usual. On the first "
+                                    "install, clear the shader cache once in the Anomaly launcher." % version)
+
+        def _exes_panel(self):
+            game = self._game_dir()
+            have = exes_installed(game) or "not installed"
+            on = bool(self._org.pluginSetting(self.name(), "use_lewd_exes"))
+            box = QMessageBox(self._parent)
+            box.setWindowTitle("LEWD Modded Exes")
+            box.setText("Installed: %s\nStarting: %s exes" % (have, "LEWD (bin_lewd)" if on else "stock (bin)"))
+            b_check = box.addButton("Install / update", QMessageBox.ButtonRole.AcceptRole)
+            b_toggle = box.addButton("Use stock exes" if on else "Use LEWD exes", QMessageBox.ButtonRole.ActionRole)
+            b_back = box.addButton("Roll back", QMessageBox.ButtonRole.ActionRole)
+            b_back.setEnabled((game / (EXES_BIN + ".prev")).is_dir())
+            box.addButton(QMessageBox.StandardButton.Close)
+            box.exec()
+            clicked = box.clickedButton()
+            if clicked == b_check:
+                self._check_exes(True)
+            elif clicked == b_toggle:
+                self._org.setPluginSetting(self.name(), "use_lewd_exes", not on)
+                if EXES_MOD in set(self._org.modList().allMods()):  # the stock exes must not get our gamedata
+                    self._org.modList().setActive(EXES_MOD, not on)
+            elif clicked == b_back:
+                try:
+                    v = exes_rollback(game, self._mods_dir())
+                    self._org.refresh(True)
+                    QMessageBox.information(self._parent, "LEWD Modded Exes", "Rolled back to %s." % (v or "the previous build"))
+                except Exception as e:
+                    QMessageBox.warning(self._parent, "LEWD Modded Exes", str(e))
 
 
 def createPlugin():

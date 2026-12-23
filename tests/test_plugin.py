@@ -1,0 +1,367 @@
+"""Tests for the Addon Manager without Mod Organizer: core functions, plus the windows against a stand-in for MO2.
+
+    QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests     (needs PyQt6)
+"""
+import hashlib
+import importlib
+import json
+import os
+import sys
+import tempfile
+import time
+import types
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+mobase = types.ModuleType("mobase")
+mobase.IPluginTool = type("IPluginTool", (), {"__init__": lambda self: None})
+mobase.PluginSetting = lambda key, desc, default: (key, desc, default)
+mobase.VersionInfo = lambda *a: a
+mobase.ReleaseType = types.SimpleNamespace(FINAL=0)
+mobase.ModState = types.SimpleNamespace(ACTIVE=2)
+sys.modules["mobase"] = mobase
+
+from PyQt6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+
+app = QApplication.instance() or QApplication([])
+lam = importlib.import_module("lewd_addon_manager")
+YES, NO = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
+
+
+class FakeModList:
+    def __init__(self, mods_dir):
+        self.dir, self.on, self.prio = mods_dir, set(), {}
+
+    def allMods(self):
+        return sorted(d.name for d in self.dir.iterdir())
+
+    def state(self, m):
+        return 2 if m in self.on else 0
+
+    def setActive(self, m, on):
+        (self.on.add if on else self.on.discard)(m)
+
+    def priority(self, m):
+        return self.prio.get(m, 5)
+
+    def setPriority(self, m, p):
+        self.prio[m] = p
+
+
+class FakeMO2:
+    """The parts of IOrganizer the plugin uses."""
+
+    def __init__(self, root):
+        self.root = root
+        for d in ("mods", "downloads", "game/bin"):
+            (root / d).mkdir(parents=True)
+        self.ml, self.cfg, self.store, self.started = FakeModList(root / "mods"), {}, {}, []
+
+    def modList(self): return self.ml
+    def modsPath(self): return str(self.root / "mods")
+    def downloadsPath(self): return str(self.root / "downloads")
+    def refresh(self, *_): pass
+    def onUserInterfaceInitialized(self, cb): self.ui_cb = cb
+    def onAboutToRun(self, cb): self.run_cb = cb
+    def pluginSetting(self, _n, k): return self.cfg[k]
+    def setPluginSetting(self, _n, k, v): self.cfg[k] = v
+    def persistent(self, _n, k, d): return self.store.get(k, d)
+    def setPersistent(self, _n, k, v): self.store[k] = v
+    def startApplication(self, *a): self.started.append(a)
+
+    def managedGame(self):
+        p = str(self.root / "game")
+        return types.SimpleNamespace(gameDirectory=lambda: types.SimpleNamespace(absolutePath=lambda: p))
+
+
+def wait(cond, timeout=15):
+    end = time.time() + timeout
+    while not cond():
+        app.processEvents()
+        time.sleep(0.01)
+        if time.time() > end:
+            raise AssertionError("timed out")
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.mo2 = FakeMO2(self.root)
+        self.plugin = lam.LewdAddonManager()
+        self.plugin.init(self.mo2)
+        self.mo2.cfg = {k: d for k, _, d in self.plugin.settings()}
+        self.asked, self.told, self.answer = [], [], YES
+        lam._token.clear()
+        lam._tester[0] = False
+        for name, fn in (("question", lambda _p, _t, text, *a: (self.asked.append(text), self.answer)[1]),
+                         ("information", lambda _p, _t, text, *a: self.told.append(text)),
+                         ("warning", lambda _p, _t, text, *a: self.told.append(text))):
+            p = mock.patch.object(QMessageBox, name, staticmethod(fn))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def manifest(self, **kw):
+        m = {"schema": 1, "addons": []}
+        m.update(kw)
+        f = self.root / "index.json"
+        f.write_text(json.dumps(m), "utf-8")
+        self.mo2.cfg["manifest_url"] = f.as_uri()
+        return m
+
+    def mod(self, name, aid, version, active=True):
+        d = self.root / "mods" / name
+        d.mkdir()
+        (d / "lewd_addon.json").write_text(json.dumps({"id": aid, "version": version}))
+        self.mo2.ml.setActive(name, active)
+
+    def release(self, version):
+        """A fake exe release on disk -> url of its lewd-exes.json"""
+        files = {"License.txt": b"licence", "bin/AnomalyDX11AVX.exe": b"exe " + version.encode(),
+                 "db/mods/00_modded_exes_gamedata.db0": b"db " + version.encode()}
+        d = self.root / ("rel-" + version)
+        d.mkdir()
+        with zipfile.ZipFile(d / "exes.zip", "w") as z:
+            for n, b in files.items():
+                z.writestr(n, b)
+        (d / "lewd-exes.json").write_text(json.dumps(
+            {"version": version, "zip": "exes.zip", "files": {n: sha(b) for n, b in files.items()}}))
+        return (d / "lewd-exes.json").as_uri()
+
+
+class Privacy(Base):
+    def test_sign_in_is_never_read_unless_tester(self):
+        self.manifest()
+        with mock.patch.object(lam.subprocess, "run") as run, \
+                mock.patch.dict(os.environ, {"GH_TOKEN": "secret"}):
+            self.plugin._load_manifest()
+            self.assertEqual(lam.github_token(), "")
+            run.assert_not_called()
+
+    def test_token_only_goes_to_the_staging_repo(self):
+        lam._tester[0] = True
+        seen = []
+
+        def urlopen(req, timeout=None):
+            seen.append(req.headers)
+            raise OSError
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "secret"}), \
+                mock.patch.object(lam.urllib.request, "urlopen", urlopen):
+            with self.assertRaises(OSError):
+                lam.open_url("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/x/y.zip")
+        self.assertNotIn("Authorization", seen[0])
+
+
+class Updates(Base):
+    def test_old_list_address_is_moved(self):
+        self.mo2.cfg["manifest_url"] = lam.OLD_MANIFESTS[0]
+        with mock.patch.object(lam, "fetch_manifest", return_value={"schema": 1, "addons": []}) as f:
+            self.plugin._load_manifest()
+        f.assert_called_once_with(lam.DEFAULT_MANIFEST)
+
+    def plugin_update(self, data=b"new plugin", digest=None):
+        new = self.root / "new.py"
+        new.write_bytes(data)
+        me = self.root / "lewd_addon_manager.py"
+        me.write_text("old")
+        p = mock.patch.object(lam, "__file__", str(me))
+        p.start()
+        self.addCleanup(p.stop)
+        self.manifest(plugin={"version": "99.0", "url": new.as_uri(), "sha256": digest or sha(data), "news": "Shiny"})
+        return me
+
+    def test_plugin_update_is_offered_at_start(self):
+        me = self.plugin_update()
+        self.plugin._check_markers(True)
+        wait(lambda: self.told)
+        self.assertIn("Shiny", self.asked[0])
+        self.assertEqual(me.read_bytes(), b"new plugin")
+
+    def test_no_is_remembered_at_start_only(self):
+        me = self.plugin_update()
+        self.answer = NO
+        m = self.plugin._load_manifest()
+        self.plugin._offer_plugin_update(m, once=True)
+        self.plugin._offer_plugin_update(m, once=True)
+        self.assertEqual(len(self.asked), 1)
+        self.plugin._offer_plugin_update(m)
+        self.assertEqual(len(self.asked), 2)
+        self.assertEqual(me.read_text(), "old")
+
+    def test_damaged_plugin_download_is_refused(self):
+        me = self.plugin_update(digest="0" * 64)
+        self.assertFalse(self.plugin._offer_plugin_update(self.plugin._load_manifest()))
+        self.assertEqual(me.read_text(), "old")
+
+    def test_mod_on_a_web_page(self):
+        self.mod("Grabber", "grabber", "1.0")
+        self.mod("Off", "off", "1.0", active=False)
+        page = "https://www.moddb.com/x"
+        m = self.manifest(addons=[{"id": i, "name": i, "version": v, "page": page}
+                                  for i, v in (("grabber", "1.1"), ("off", "2.0"), ("missing", "1.0"))])
+        inst = lam.scan_mods(self.root / "mods", m, self.plugin._active())
+        self.assertEqual([a["id"] for a in lam.page_updates(m, inst)], ["grabber"])
+        dlg = lam.AddonDialog(None, m, inst)
+        self.assertEqual(dlg.tree.topLevelItem(0).childCount(), 1)
+        self.assertEqual(dlg.picked(), [])
+        with mock.patch.object(lam.QDesktopServices, "openUrl") as o:
+            dlg._open_page(dlg.tree.topLevelItem(0).child(0), 0)
+        self.assertEqual(o.call_args[0][0].toString(), page)
+
+    def test_install_a_whole_mod(self):
+        z = self.root / "mod.zip"
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("gamedata/configs/a.ltx", "x")
+        a = {"id": "new.mod", "name": "New", "mod_name": "LEWD New", "version": "1.0", "url": z.as_uri(),
+             "sha256": sha(z.read_bytes()), "size": 1}
+        m = self.manifest(addons=[a])
+        self.plugin._load_manifest()
+        self.plugin._install(["new.mod"], m, {})
+        wait(lambda: self.told)
+        self.assertTrue((self.root / "mods/LEWD New/gamedata/configs/a.ltx").is_file())
+        self.assertIn("LEWD New", self.mo2.ml.on)
+
+    def addon(self, version, text):
+        z = self.root / ("m-%s.zip" % version)
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("gamedata/a.ltx", text)
+        return {"id": "gun", "name": "Gun", "mod_name": "LEWD Gun", "version": version, "url": z.as_uri(), "size": 1,
+                "sha256": sha(z.read_bytes()), "detect": {"file": "gamedata/a.ltx", "sha256": sha(text.encode())}}
+
+    def by_hand(self, name, text):
+        d = self.root / "mods" / name / "gamedata"
+        d.mkdir(parents=True)
+        (d / "a.ltx").write_text(text)
+        (d.parent / "meta.ini").write_text("[General]\nversion=83.0.7\n")
+        self.mo2.ml.setActive(name, True)
+
+    def test_mod_installed_by_hand(self):
+        m = self.manifest(addons=[self.addon("2.0", "new")])
+        scan = lambda: lam.scan_mods(self.root / "mods", m, self.plugin._active())["gun"]["version"]  # noqa: E731
+        self.by_hand("LEWD Gun", "new")
+        self.assertEqual(scan(), "2.0")
+        (self.root / "mods/LEWD Gun/gamedata/a.ltx").write_text("old")
+        self.assertEqual(scan(), "0")
+
+    def install_over(self, name, extra=()):
+        self.by_hand(name, "old")
+        self.mo2.ml.prio[name] = 42
+        m = self.manifest(addons=[self.addon("2.0", "new"), *extra])
+        self.plugin._load_manifest()
+        self.plugin._install(["gun"], m, lam.scan_mods(self.root / "mods", m, self.plugin._active()))
+        wait(lambda: self.told)
+        self.assertEqual((self.root / "mods/LEWD Gun/gamedata/a.ltx").read_text(), "new")
+        self.assertIn("LEWD Gun", self.mo2.ml.on)
+
+    def test_copy_by_hand_is_kept(self):
+        self.install_over("LEWD Gun")
+        self.assertEqual((self.root / "mods/LEWD Gun (old copy)/gamedata/a.ltx").read_text(), "old")
+        self.assertNotIn("LEWD Gun (old copy)", self.mo2.ml.on)
+
+    def test_copy_under_another_name_is_unticked(self):
+        self.install_over("My gun v1")
+        self.assertNotIn("My gun v1", self.mo2.ml.on)
+        self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 42)
+
+    def test_new_mod_unticks_the_one_it_replaces(self):
+        self.by_hand("Old vector", "old")
+        (self.root / "mods/Old vector/gamedata/a.ltx").rename(self.root / "mods/Old vector/gamedata/v.ltx")
+        self.mo2.ml.prio["Old vector"] = 42
+        m = self.manifest(addons=[dict(self.addon("2.0", "new"), replaces=["old.vector"]),
+                                  {"id": "old.vector", "version": "1", "detect": {"file": "gamedata/v.ltx"}}])
+        self.plugin._load_manifest()
+        self.plugin._install(["gun"], m, lam.scan_mods(self.root / "mods", m, self.plugin._active()))
+        wait(lambda: self.told)
+        self.assertIn("will be unticked:\nOld vector", self.asked[-1])
+        self.assertEqual(self.mo2.ml.on, {"LEWD Gun"})
+        self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 42)
+        self.assertTrue((self.root / "mods/Old vector/gamedata/v.ltx").is_file())
+
+    def test_merged_folder_stays_ticked(self):
+        self.install_over("All my guns", [{"id": "other", "version": "1", "detect": {"file": "gamedata/a.ltx"}}])
+        self.assertIn("All my guns", self.mo2.ml.on)
+
+
+class Exes(Base):
+    EXE = "AnomalyDX11AVX.exe"
+
+    def setUp(self):
+        super().setUp()
+        self.bin = self.root / "game/bin"
+        (self.bin / self.EXE).write_bytes(b"stock")
+        (self.bin / "OpenAL32.dll").write_bytes(b"dll")
+
+    def install(self, version):
+        self.manifest(exes={"url": self.release(version)})
+        self.plugin._load_manifest()
+        self.told.clear()
+        self.plugin._check_exes(True)
+        wait(lambda: self.told)
+
+    def db(self):
+        return (self.root / "mods" / lam.EXES_MOD / "db/mods/00_modded_exes_gamedata.db0").read_text()
+
+    def run_game(self):
+        return self.mo2.run_cb(str(self.bin / self.EXE), None, "-dbg")
+
+    def test_nothing_is_offered_before_release(self):
+        self.manifest()
+        self.plugin._load_manifest()
+        self.assertFalse(self.plugin._exes_available())
+        with self.assertRaises(ValueError):
+            self.plugin._fetch_best_exes()
+
+    def test_install_start_rollback_and_switch(self):
+        self.install("2026.11.27-lewd.1")
+        lewd = self.root / "game/bin_lewd"
+        self.assertEqual((lewd / self.EXE).read_text(), "exe 2026.11.27-lewd.1")
+        self.assertTrue((lewd / "OpenAL32.dll").is_file() and (lewd / "License.txt").is_file())
+        self.assertEqual((self.bin / self.EXE).read_text(), "stock")
+        self.assertEqual(self.mo2.ml.prio[lam.EXES_MOD], 0)
+        self.assertFalse(self.run_game())
+        self.assertEqual(self.mo2.started, [(str(lewd / self.EXE), ["-dbg"], str(lewd))])
+
+        self.install("2026.12.21-lewd.1")
+        self.assertEqual(self.db(), "db 2026.12.21-lewd.1")
+        self.assertEqual(lam.exes_rollback(self.root / "game", self.root / "mods"), "2026.11.27-lewd.1")
+        self.assertEqual(self.db(), "db 2026.11.27-lewd.1")  # gamedata went back together with the exe
+
+        self.mo2.ml.setActive(lam.EXES_MOD, False)  # gamedata off: the stock exe has to start
+        self.assertTrue(self.run_game())
+
+    def test_foreign_bin_lewd_is_not_started(self):
+        (self.root / "game/bin_lewd").mkdir()
+        (self.root / "game/bin_lewd" / self.EXE).write_bytes(b"own build")
+        self.assertTrue(self.run_game())
+
+
+class List(unittest.TestCase):
+    def test_public_list(self):
+        m = json.loads((ROOT / "index.json").read_text("utf-8"))
+        self.assertEqual(m["schema"], 1)
+        ids = [a["id"] for a in m["addons"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for a in m["addons"]:
+            if a.get("url"):
+                self.assertRegex(a.get("sha256", ""), "^[0-9a-f]{64}$", a["id"])
+                self.assertTrue(a.get("mod_name"), a["id"])
+            for i in [r["id"] for r in a.get("requires", [])] + a.get("replaces", []):
+                self.assertIn(i, ids)
+        data = (ROOT / "lewd_addon_manager.py").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(m["plugin"]["version"], lam.__version__)
+        self.assertEqual(m["plugin"]["sha256"], sha(data), "run tools/build_plugin.py")
+
+
+if __name__ == "__main__":
+    unittest.main()

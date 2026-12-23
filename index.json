@@ -1,0 +1,452 @@
+{
+ "schema": 1,
+ "addons": [
+  {
+   "id": "croatia.base",
+   "name": "LEWD Croatia Pack",
+   "pack": "LEWD Croatia Pack",
+   "version": "2.1",
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_vhs-2s.ltx"
+   }
+  },
+  {
+   "id": "lewd.camo",
+   "name": "LEWD CAMO",
+   "pack": "LEWD CAMO",
+   "version": "2026.6.15",
+   "detect": {
+    "file": "gamedata/scripts/lewd_skins_weapons.script"
+   }
+  },
+  {
+   "id": "lewd_ass.core",
+   "name": "LEWD ASS core",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_truelaser_groups.ltx"
+   },
+   "requires": []
+  },
+  {
+   "id": "lewd_ass.scopes_base",
+   "name": "LEWD ASS scopes - base selection",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_sights.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.scopes_all",
+   "name": "LEWD ASS scopes - all-in",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_zzzzzz_lewd_sights_groups.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.scopes_base",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.bipods",
+   "name": "LEWD ASS bipods",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_scripted_bipod.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.lights",
+   "name": "LEWD ASS lights",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_truelaser.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.muzzle",
+   "name": "LEWD ASS muzzle devices",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_muzzle_devices.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.pistol_optics",
+   "name": "LEWD ASS pistol optics",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_sights_zz_pistol_optics.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd_ass.underbarrel",
+   "name": "LEWD ASS underbarrel shotgun",
+   "pack": "LEWD ASS",
+   "version": "1.8",
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_ub_shotgun.ltx"
+   },
+   "requires": [
+    {
+     "id": "lewd_ass.core",
+     "min": "0"
+    }
+   ]
+  },
+  {
+   "id": "lewd.april2026",
+   "name": "LEWD 2026 April Foolz",
+   "pack": "LEWD weapons",
+   "version": "2026.4.14",
+   "mod_name": "LEWD 2026 April Foolz",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.april2026-2026.4.14.zip",
+   "sha256": "586f8255e47da95370362b6f11dc2eceb645a7a5efea126e0aef7c7dfa594b03",
+   "size": 450113148,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_m134.ltx",
+    "sha256": "94d71ff264703d720928de6b1900a8982636b4b0122c5cd51cf8d71c91df81c2"
+   }
+  },
+  {
+   "id": "lewd.deagle50",
+   "name": "LEWD 50BMG Deagle",
+   "pack": "LEWD weapons",
+   "version": "2025.7.8",
+   "mod_name": "LEWD 50BMG Deagle",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.deagle50-2025.7.8.zip",
+   "sha256": "547de58694f35026e75fc5c300a558608032f674d809863cbd9033ae33678f9b",
+   "size": 113573762,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_50bmg_deagle.ltx",
+    "sha256": "8edc52671bdf68165440aa9b99e0496e1be1acdbf1367bb084ae95047c5aaad5"
+   }
+  },
+  {
+   "id": "lewd.deagle50.lqi",
+   "name": "LEWD 50BMG Deagle - normal icons",
+   "pack": "LEWD weapons",
+   "version": "2025.6.13",
+   "mod_name": "LEWD 50BMG Deagle - normal icons",
+   "description": "Optional: replaces the HD inventory icons.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.deagle50.lqi-2025.6.13.zip",
+   "sha256": "f052a53143830bac78d38e9268b987c1d673d5dce2b7e4b10137388f0445b98a",
+   "size": 13495,
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_50bmg_deagle_lqi.ltx",
+    "sha256": "f7cfce52cb1d056d5336663318d8e9a33dab961bec055fa2db5c9aa19d5dff4f"
+   },
+   "requires": [
+    {
+     "id": "lewd.deagle50",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.deagle50"
+  },
+  {
+   "id": "lewd.deagle50.noscopes",
+   "name": "LEWD 50BMG Deagle - no scopes",
+   "pack": "LEWD weapons",
+   "version": "2025.6.21",
+   "mod_name": "LEWD 50BMG Deagle - no scopes",
+   "description": "Optional: the no-MAS patch for players who don't want scopes on it.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.deagle50.noscopes-2025.6.21.zip",
+   "sha256": "4f6ad8e07b4701a95dad7cda342a34ef70d23741b3d096197dad00772f684158",
+   "size": 400,
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_50bmg_deagle_nomas.ltx",
+    "sha256": "a48a5aa6da7f0b6d05d119a2f7fde1ebfe23d830949e275e2246bee1870bea1d"
+   },
+   "requires": [
+    {
+     "id": "lewd.deagle50",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.deagle50"
+  },
+  {
+   "id": "lewd.ammo50",
+   "name": "LEWD 50 BMG ammo",
+   "pack": "LEWD weapons",
+   "version": "2025.6.16",
+   "mod_name": "LEWD 50 BMG ammo",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ammo50-2025.6.16.zip",
+   "sha256": "837a79f9e78f6d891a55ba96c4ecf22769e99e001d12070f3c548b5a70a7773f",
+   "size": 7875167,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_ammo_50bmg.ltx",
+    "sha256": "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6"
+   },
+   "requires": [
+    {
+     "id": "lewd.deagle50",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.deagle50"
+  },
+  {
+   "id": "lewd.ammo50.lqi",
+   "name": "LEWD 50 BMG ammo - normal icons",
+   "pack": "LEWD weapons",
+   "version": "2025.6.13",
+   "mod_name": "LEWD 50 BMG ammo - normal icons",
+   "description": "Optional: replaces the HD inventory icons.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ammo50.lqi-2025.6.13.zip",
+   "sha256": "eba3a24104bd0cc7e58c216e6de063c94e823af705b1f07623e9e6323a1a83d0",
+   "size": 12618,
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewd_ammo_50bmg_lqi.ltx",
+    "sha256": "5b22b3bb744afab8dc23e826e6bfc60d4e75c32d176448d9d50df02deaed8b5d"
+   },
+   "requires": [
+    {
+     "id": "lewd.ammo50",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.ammo50"
+  },
+  {
+   "id": "lewd.fad",
+   "name": "LEWD FAD",
+   "pack": "LEWD weapons",
+   "version": "2024.3.22",
+   "mod_name": "LEWD FAD",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fad-2024.3.22.zip",
+   "sha256": "60ea62aef46e5b13894c63223ed4e428f8ce6957bb55a64ec1f24059b55cd1bc",
+   "size": 290007153,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
+    "sha256": "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b"
+   }
+  },
+  {
+   "id": "lewd.fad.bas",
+   "name": "LEWD FAD - BaS standalone",
+   "pack": "LEWD weapons",
+   "version": "2024.1.31",
+   "mod_name": "LEWD FAD - BaS standalone",
+   "description": "Optional: the BaS standalone files.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fad.bas-2024.1.31.zip",
+   "sha256": "358d005e141c58bba2234eae82f8de7860d508be9b03799fc066d771b79716bb",
+   "size": 6520,
+   "detect": {
+    "file": "gamedata/configs/mod_system_w_lewd_fad.ltx",
+    "sha256": "a366224984522a3428241e6e4d1d203885106c1c0e0e2b6297f4c8cc23bd2692"
+   },
+   "requires": [
+    {
+     "id": "lewd.fad",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.fad"
+  },
+  {
+   "id": "lewd.saf",
+   "name": "LEWD FAMAE SAF",
+   "pack": "LEWD weapons",
+   "version": "2024.3.8",
+   "mod_name": "LEWD FAMAE SAF",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.saf-2024.3.8.zip",
+   "sha256": "25e3480f42467b883a08357ceb34f5cdfe098cec4fb9b1d6c1bbc6ddb83db5d3",
+   "size": 576259438,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
+    "sha256": "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd"
+   }
+  },
+  {
+   "id": "lewd.spraycamo",
+   "name": "LEWD spray camo for FAD and SAF",
+   "pack": "LEWD weapons",
+   "version": "2024.3.7",
+   "mod_name": "LEWD spray camo for FAD and SAF",
+   "description": "Optional: spray cans to paint the FAD and the SAF.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.spraycamo-2024.3.7.zip",
+   "sha256": "f25b5d487f5d189a672bc6bfccb9f31cb55a9721b7fce4b2f7251d398ffd52e1",
+   "size": 15262401,
+   "detect": {
+    "file": "gamedata/configs/items/items/items_lewd_tits.ltx",
+    "sha256": "8ec13fecdf12124323ec4e91fd984ecc9a1819b7bb4c614f21f8a7c5b7ead525"
+   }
+  },
+  {
+   "id": "lewd.fara83",
+   "name": "LEWD FARA83",
+   "pack": "LEWD weapons",
+   "version": "2024.1.22",
+   "mod_name": "LEWD FARA83",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fara83-2024.1.22.zip",
+   "sha256": "9f600012dd02585ff430810fdbfd62bd12aaa9578d29e964698bd2e4df310e41",
+   "size": 43876065,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_fara83.ltx",
+    "sha256": "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59"
+   }
+  },
+  {
+   "id": "lewd.type64",
+   "name": "LEWD Howa Type 64",
+   "pack": "LEWD weapons",
+   "version": "2023.10.31",
+   "mod_name": "LEWD_HowaType64",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.type64-2023.10.31.zip",
+   "sha256": "edc247a2ab73493621630a6ed9575b02b97ae084a9d15869145430e6db5bd205",
+   "size": 22218274,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_howatype64_lewd.ltx",
+    "sha256": "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0"
+   }
+  },
+  {
+   "id": "lewd.stg44",
+   "name": "LEWD StG44",
+   "pack": "LEWD weapons",
+   "version": "2025.2.24",
+   "mod_name": "LEWD StG44",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.stg44-2025.2.24.zip",
+   "sha256": "619390b424efb3af318a755204cd93ee88d47c46202892027977f9b2d814421d",
+   "size": 79171038,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_stg44.ltx",
+    "sha256": "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c"
+   }
+  },
+  {
+   "id": "lewd.stg44.dx8",
+   "name": "LEWD StG44 - DX8",
+   "pack": "LEWD weapons",
+   "version": "2024.5.15",
+   "mod_name": "LEWD StG44 - DX8",
+   "description": "Only for players on DirectX 8.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.stg44.dx8-2024.5.15.zip",
+   "sha256": "14e9a2b8165f0a9f6577f0a2f7c4070e90540785ced6f18d2b26d24e83bb3942",
+   "size": 4333520,
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewdstg44_dx8.ltx",
+    "sha256": "a0adff7a46afb145f67ac6f8a47d4050204ccc40c4a8679308a667a6d6b69a92"
+   },
+   "requires": [
+    {
+     "id": "lewd.stg44",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.stg44"
+  },
+  {
+   "id": "lewd.stg44.762",
+   "name": "LEWD StG44 - 7.62x39",
+   "pack": "LEWD weapons",
+   "version": "2025.2.24",
+   "mod_name": "LEWD StG44 - 7.62x39",
+   "description": "Optional: the StG44 fires 7.62x39.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.stg44.762-2025.2.24.zip",
+   "sha256": "ae982b54770a3c1dcf9beea16922658492e8ad42469b9af8c3385e7bd3b1091c",
+   "size": 268,
+   "detect": {
+    "file": "gamedata/configs/mod_system_lewdstg44_762x39.ltx",
+    "sha256": "261b67a5095ce96083ffc2284010a07d85d9b3062f004c94a8fd3609e7639793"
+   },
+   "requires": [
+    {
+     "id": "lewd.stg44",
+     "min": "0"
+    }
+   ],
+   "after": "lewd.stg44"
+  },
+  {
+   "id": "lewd.ufamas",
+   "name": "LEWD UFAMAS",
+   "pack": "LEWD weapons",
+   "version": "2025.4.1",
+   "mod_name": "LEWD UFAMAS",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ufamas-2025.4.1.zip",
+   "sha256": "9dc79f79f77d1b85415a40e6611a00eb98b24c47059286cd2a7c70e26c2ea815",
+   "size": 84651881,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_ufamas.ltx",
+    "sha256": "9a66ce7b5bb89f25e09c72a6c67f0cfcdaf61656c9974439725e88f9b90a92b1"
+   }
+  },
+  {
+   "id": "lewd.goldenballs",
+   "name": "LEWD Lunatic's Golden Balls",
+   "pack": "LEWD weapons",
+   "version": "2024.4.2",
+   "mod_name": "Lunaticsgoldenballs",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.goldenballs-2024.4.2.zip",
+   "sha256": "d5e1b84a41b2d70a4e292189d2a47a3512fa2d31334d4b13734ee318dee5777e",
+   "size": 74564795,
+   "detect": {
+    "file": "gamedata/configs/items/weapons/w_lewd_gb.ltx",
+    "sha256": "6c5d919d99b438f1c592daf32dfd92ad9de2b7075c371d4b677df19bb19f3941"
+   }
+  },
+  {
+   "id": "lewd.doom",
+   "name": "LEWDOOM",
+   "pack": "LEWDicrous mods",
+   "version": "1.0",
+   "mod_name": "LEWDOOM",
+   "description": "Has its own installer: pick the radio, the gore level and the textures. Needs the Modded Exes.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.doom-1.0.zip",
+   "sha256": "c596d1a8ac454e6f553448cf3adfcfe97a8ef9df05b919bf920cf461590f9254",
+   "size": 620609164,
+   "detect": {
+    "file": "gamedata/scripts/lewd_bfg_impact.script",
+    "sha256": "da6d2fbad4c4a68c34452a08f665946bb1753a3dfcce9f9f35d990ca7a43a14f"
+   }
+  }
+ ],
+ "plugin": {
+  "version": "0.5.0",
+  "sha256": "ab30b9ffbc2b1b99b1ba14ad45554ffa3551bdda4a8d1bfd844d9c6da7e04073",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.5.0/lewd_addon_manager.py"
+ }
+}

@@ -30,13 +30,44 @@ By hand instead: put `lewd_addon_manager.py` into the `plugins` folder next to `
 
 - **In a LEWD mod's installer**, options marked DOWNLOAD are fetched right after the installer finishes.
 - **Tools > LEWD Addons** shows everything: what you have, what is new, what you can add.
-- **When MO2 starts**, it tells you when something you have got a newer version (for example new scopes). Close the
-  window and it stays quiet about that version.
+- **When MO2 starts**, it tells you when something you have got a newer version, or when the plugin itself did. Say no
+  and it stays quiet about that version.
+- **Mods published on ModDB**: it tells you about a new version and a double-click opens the page.
 
 Every download is checked (SHA-256) before it is installed. Each addon zip in the releases is also a normal mod
 archive, so you can install it by hand like any mod, below the mod it belongs to.
 
 Settings: MO2 > Settings > Plugins > LEWD Addon Manager (update notices, HD icons, offer installer picks).
+
+## LEWD Modded Exes
+
+The Addon Manager also installs and updates the **LEWD Modded Exes**, the LEWD fork of the Modded Exes
+([lewd-modded-exe](https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe)). It works on plain Anomaly and on GAMMA.
+The button appears once a build is released to everybody.
+
+- Open **Tools > LEWD Addons > LEWD Modded Exes...** to install, update, switch back to the stock exes or roll back.
+  MO2 also asks once on start, and again whenever a new build is out.
+- The exes go into a separate `bin_lewd` folder next to `bin`. Your `bin` folder is never changed, so GAMMA updates
+  can't break it and the stock exes stay as a fallback.
+- Their gamedata is the mod **Modded Exes - LEWD**, at the lowest priority. Exe and gamedata must be from the same build,
+  so updating, rolling back and switching to the stock exes always moves both. If you untick the mod, the stock exe starts.
+- Start the game from MO2 as usual: when MO2 starts an exe from `bin`, the plugin starts the same exe from `bin_lewd`.
+- After the first install, clear the shader cache once in the Anomaly launcher.
+- A LEWD mod that needs the LEWD exes can ask for them like an addon: its installer drops the marker
+  `lewd_addons/want/lewd.exes`.
+
+## Test builds (staging)
+
+Test versions go to the **private** repo [lewd-staging](https://github.com/l4u6h1n6lun4t1c/lewd-staging) first, so
+only testers see them:
+
+- Exes: release `exes-<version>`, made by the LEWD build workflow. Publish with **LEWD promote** in lewd-modded-exe.
+- Addons and mods: a release whose tag starts with `addons-`, holding a test `index.json` (its `url`s point at the
+  zips in that same staging release). Publish by uploading the tested files to a lewd-addons release.
+
+A tester's PC needs a GitHub sign-in (`gh auth login`, or a `GH_TOKEN`) for an account the author added to
+lewd-staging, and the plugin setting `test_builds` switched on. The plugin then also offers test builds that are newer
+than the public ones, marked TEST BUILD. With the setting off (the default) the plugin never looks at your GitHub sign-in.
 
 ## Remove it
 
@@ -44,5 +75,22 @@ Delete `plugins\lewd_addon_manager.py` in your Mod Organizer folder. Addons you 
 
 ## For mod authors
 
-The addon list is `index.json` in the latest release. Each LEWD mod carries `lewd_addon.json` (`id`, `version`) at its
+The addon list is [`index.json`](index.json) on the `main` branch: a change there reaches players at their next MO2
+start. Each LEWD mod carries `lewd_addon.json` (`id`, `version`) at its
 root; installer options that need a download drop an empty marker `lewd_addons/want/<addon id>`.
+
+An entry with a `url` and `sha256` is installed by the plugin (addon or whole mod, with or without a FOMOD). An entry with
+only a `page` tells players who have the mod about a newer `version` and opens that page. `"exes": {"url": ...}` at the
+top level releases the LEWD Modded Exes to everybody.
+
+`"replaces": ["old.mod"]` in an entry unticks older mods when the new one is installed and gives the new one their place
+in the load order. The old mod needs its own entry with a `detect` file. Nothing is deleted. Give `detect` the `sha256` of
+that file in the newest version, so copies installed by hand from ModDB are recognised as current or older.
+
+### Release a new plugin version
+
+1. Raise `__version__` in `lewd_addon_manager.py`, run `python tools/build_plugin.py "What is new"` and the tests
+   (`python -m unittest discover -s tests`, needs PyQt6).
+2. Publish the files in `dist/` as release `addon-manager-<version>`, marked as latest. Releases that hold mods or addons
+   must not be marked as latest, or the download link above breaks.
+3. Then push `index.json` to `main`. Everybody with the plugin is offered the update.
