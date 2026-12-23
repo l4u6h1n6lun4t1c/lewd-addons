@@ -49,7 +49,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 OLD_MANIFESTS = ("https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/latest/download/index.json",)  # until 0.4.0
 EXES_MANIFEST = "https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe/releases/latest/download/lewd-exes.json"
@@ -543,9 +543,8 @@ def human(n):
 
 HELP_HTML = """
 <h3>LEWD Addon Manager</h3>
-<p>LEWD mods stay small: the extras that not everybody wants (camos, baked scopes, HD icons, LEWD ASS modules such as
-scopes, bipods and lights) are separate downloads. This plugin fetches them for you from GitHub and installs each one
-as its own mod in MO2, right below the mod it belongs to, already ticked.</p>
+<p>Installs and updates LEWD mods and their optional extras. Tick what you want: it downloads from GitHub and installs
+each one as its own mod in MO2, already ticked. Extras go right below the mod they belong to.</p>
 <p><b>When does it show up?</b></p>
 <ul>
 <li>After you install a LEWD mod and ticked a DOWNLOAD option in its installer: it offers exactly those.</li>
@@ -562,13 +561,24 @@ collection). Close the window and it stays quiet about that version.</li>
 <li>Some LEWD mods are published on ModDB. For those it tells you about a new version and opens the page.</li>
 <li>To remove an addon, delete its mod in MO2 like any other.</li>
 <li>Settings (MO2 &gt; Settings &gt; Plugins &gt; LEWD Addon Manager): update notices, HD icons, offer installer picks.</li>
+<li>If you already have a mod under another name, or a new mod replaces an older one, the old one is unticked. It is
+never deleted.</li>
 </ul>
-<p><b>LEWD Modded Exes</b> (button in this window): the LEWD engine build. It is installed into its own
-<code>bin_lewd</code> folder next to <code>bin</code>, which stays untouched (so GAMMA updates can't break it), and MO2
-starts it whenever you start the game as usual. Its gamedata is the mod "Modded Exes - LEWD" at the top of the list
-(lowest priority) and must stay ticked. The button only shows up once a build is released. You can switch back to the stock exes or roll back to the previous build in the same window.</p>
-<p>The plugin updates itself when a new version is out (you are asked first). Apart from <code>bin_lewd</code> it never
-touches your game folder, and it never changes a mod that is not a LEWD addon.</p>
+<p>The plugin asks before it updates itself. It never deletes or changes mods that are not LEWD mods.</p>
+"""
+
+HELP_EXES = """
+<p><b>LEWD Modded Exes</b></p>
+<ul>
+<li>What it is: a replacement for the game's exe. It is the Modded Exes by themrdemonized plus engine changes that some
+LEWD mods use. You only need it if a mod says so.</li>
+<li>It is optional. Nothing is installed until you click "LEWD Modded Exes..." and say yes.</li>
+<li>Your own exes in the <code>bin</code> folder are not touched. The LEWD ones go into a new folder next to it,
+<code>bin_lewd</code>.</li>
+<li>Once installed, start the game in MO2 as always. MO2 then runs the LEWD exe instead of yours.</li>
+<li>To go back, click the same button and choose "Use stock exes". "Roll back" returns to the previous LEWD build.</li>
+<li>It adds one mod to your list, "Modded Exes - LEWD". Leave it ticked: without it, MO2 starts your own exe.</li>
+</ul>
 """
 
 
@@ -630,7 +640,8 @@ if mobase is not None:
             bb = QDialogButtonBox()
             help_btn = bb.addButton("What is this?", QDialogButtonBox.ButtonRole.HelpRole)
             help_btn.setToolTip("What the LEWD Addon Manager does and when it shows up")
-            help_btn.clicked.connect(lambda: QMessageBox.information(self, "LEWD Addon Manager", HELP_HTML))
+            help_btn.clicked.connect(lambda: QMessageBox.information(self, "LEWD Addon Manager",
+                                                                     HELP_HTML + (HELP_EXES if exes_cb else "")))
             if exes_cb is not None:
                 exes_btn = bb.addButton("LEWD Modded Exes...", QDialogButtonBox.ButtonRole.ActionRole)
                 exes_btn.setToolTip("Install or update the LEWD engine build, switch to the stock exes or roll back")
@@ -1078,9 +1089,10 @@ if mobase is not None:
             if have:
                 text = "LEWD Modded Exes %s is out (you have %s). Update now?" % (new, have)
             else:
-                text = ("Install the LEWD Modded Exes %s?\n\nThe LEWD engine build some LEWD mods need. They go into "
-                        "a separate bin_lewd folder; your bin folder stays as it is. MO2 then starts them whenever "
-                        "you start the game, and you can switch back any time in Tools > LEWD Addons." % new)
+                text = ("Install the LEWD Modded Exes %s?\n\nThis is a replacement for the game's exe: the Modded Exes plus "
+                        "engine changes that some LEWD mods use. It is optional.\n\nYour own exes in the bin folder are "
+                        "not touched, the LEWD ones go into a new folder, bin_lewd. MO2 then runs the LEWD exe when you "
+                        "start the game. You can switch back any time in Tools > LEWD Addons > LEWD Modded Exes." % new)
             if QMessageBox.question(self._parent, "LEWD Modded Exes", text) != QMessageBox.StandardButton.Yes:
                 if not manual:
                     self._org.setPersistent(self.name(), "dismissed", json.dumps(sorted(dismissed | {key})))

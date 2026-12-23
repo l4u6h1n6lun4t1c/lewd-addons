@@ -319,6 +319,13 @@ class Exes(Base):
     def run_game(self):
         return self.mo2.run_cb(str(self.bin / self.EXE), None, "-dbg")
 
+    def test_help_explains_the_exes_only_when_offered(self):
+        for cb, shown in ((None, False), (lambda: None, True)):
+            self.told.clear()
+            dlg = lam.AddonDialog(None, {"addons": []}, {}, exes_cb=cb)
+            next(b for b in dlg.findChildren(lam.QDialogButtonBox)[0].buttons() if b.text() == "What is this?").click()
+            self.assertEqual("bin_lewd" in self.told[0], shown)
+
     def test_nothing_is_offered_before_release(self):
         self.manifest()
         self.plugin._load_manifest()

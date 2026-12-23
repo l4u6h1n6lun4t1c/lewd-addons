@@ -41,9 +41,9 @@ Settings: MO2 > Settings > Plugins > LEWD Addon Manager (update notices, HD icon
 
 ## LEWD Modded Exes
 
-The Addon Manager also installs and updates the **LEWD Modded Exes**, the LEWD fork of the Modded Exes
-([lewd-modded-exe](https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe)). It works on plain Anomaly and on GAMMA.
-The button appears once a build is released to everybody.
+The LEWD Modded Exes are an optional replacement for the game's exe: the Modded Exes by themrdemonized plus engine changes
+that some LEWD mods use ([lewd-modded-exe](https://github.com/l4u6h1n6lun4t1c/lewd-modded-exe)). You only need them if a
+mod says so. The Addon Manager can install and update them; its button appears once a build is released to everybody.
 
 - Open **Tools > LEWD Addons > LEWD Modded Exes...** to install, update, switch back to the stock exes or roll back.
   MO2 also asks once on start, and again whenever a new build is out.
