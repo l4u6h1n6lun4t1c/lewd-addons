@@ -25,7 +25,8 @@ Manifest (index.json):
                                                            give each its own entry with "detect")
      "detect": {"file": "gamedata/configs/..."}           (optional, for mods without lewd_addon.json; with the
                 "sha256" of that file in the newest version, a mod with another version of it is shown as "different version";
-                "known": {"sha256 of that file in an older release": "its version"} makes those copies normal updates)
+                "known": {"sha256 of that file in an older release": "its version"} makes those copies normal updates;
+                "max_files": 200 = a mod with more files than that only bundles the addon and is not taken for it)
     }, ...]
 }
 An entry without "url" is for detection/requirements only. With a "page" (e.g. a mod published on ModDB) the plugin
@@ -44,6 +45,7 @@ previous build as bin_lewd.prev for rollback, and starts bin_lewd/X.exe whenever
 import datetime
 import hashlib
 import html
+import itertools
 import json
 import os
 import re
@@ -55,7 +57,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 DEFAULT_MANIFEST = "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/index.json"
 # the same file through GitHub's API: at most 1 minute old instead of 5, but only 60 requests an hour, so only for Refresh
 FRESH_MANIFEST = "https://api.github.com/repos/l4u6h1n6lun4t1c/lewd-addons/contents/index.json?ref=main"
@@ -194,8 +196,18 @@ def read_meta_version(mod_dir):
     return None
 
 
+def _bundles(mod_dir, rule):
+    """True for a bigger mod that only brings the addon's files along (more files than the rule's "max_files")."""
+    most = rule.get("max_files")
+    if not most:
+        return False
+    files = (f for f in Path(mod_dir).rglob("*") if f.is_file())
+    return next(itertools.islice(files, int(most), None), None) is not None
+
+
 def scan_mods(mods_dir, manifest, active=None):
-    """-> {addon id: {"mod": folder name, "version": str, "active": bool}} for every installed LEWD mod we can identify.
+    """-> {addon id: {"mod": folder name, "version": str, "active": bool, "copies": [folder names]}} for every installed
+    LEWD mod we can identify. "copies" = all folders with that id in the same state, "mod" included.
     active = set of enabled mod names. Enabled mods always win. A DISABLED mod only counts when no enabled mod has
     that id, and then only when it carries lewd_addon.json (a fresh install MO2 left unticked) - a disabled mod that
     merely matches a detect file is an old copy and is ignored (2026-10-13: old 'LEWD VHS-2' taken as the base).
@@ -217,7 +229,7 @@ def scan_mods(mods_dir, manifest, active=None):
         if on:
             for aid, rule, newest in detect:
                 f = rule.get("file")
-                if f and (d / f).is_file() and aid not in [h[0] for h in hits]:
+                if f and (d / f).is_file() and aid not in [h[0] for h in hits] and not _bundles(d, rule):
                     if rule.get("sha256"):  # installed by hand: the same file as in the newest version, or an older one
                         digest = file_sha256(d / f)
                         ver = newest if digest == rule["sha256"].lower() else rule.get("known", {}).get(digest, "0")
@@ -227,8 +239,10 @@ def scan_mods(mods_dir, manifest, active=None):
         target = found if on else sleeping
         for aid, ver in hits:
             cur = target.get(aid)
+            copies = (cur["copies"] if cur else []) + [d.name]
             if cur is None or vtuple(ver) > vtuple(cur["version"]):
-                target[aid] = {"mod": d.name, "version": ver, "active": on}
+                cur = target[aid] = {"mod": d.name, "version": ver, "active": on}
+            cur["copies"] = copies
     for aid, v in sleeping.items():
         found.setdefault(aid, v)
     return found
@@ -389,16 +403,21 @@ def write_id(mod_dir, addon):
 
 
 def replaced_mods(done, installed):
-    """Ticked mods that a just installed addon takes the place of -> {old folder: new folder}: an older copy of it
-    under another name, and the mods named in its "replaces". A folder that also holds other addons is left alone."""
+    """Ticked mods that a just installed addon takes the place of -> {old folder: new folder}: all older copies of it
+    under other names, and the mods named in its "replaces". A folder that also holds other addons is left alone."""
+    def folders(v):
+        return v.get("copies") or [v["mod"]]
+
     out = {}
     for a, new in done:
         ids = {a["id"], *a.get("replaces", [])}
         for i in ids:
             old = installed.get(i)
-            if old and old.get("active") and old["mod"] != new and all(
-                    k in ids for k, v in installed.items() if v["mod"] == old["mod"]):
-                out[old["mod"]] = new
+            if not old or not old.get("active"):
+                continue
+            for folder in folders(old):
+                if folder != new and all(k in ids for k, v in installed.items() if folder in folders(v)):
+                    out[folder] = new
     return out
 
 
@@ -1172,11 +1191,19 @@ if mobase is not None:
                     ml.setPriority(n, ml.priority(after) + 1)
                 ml.setActive(n, True)
             retired = []
-            for old, new in replaced.items():
-                if old in names and new in names:
+            for old, new in sorted(replaced.items(), key=lambda on: ml.priority(on[0]) if on[0] in names else -1):
+                if old in names and new in names:  # the last one wins: the new mod takes the highest place of them
                     ml.setPriority(new, ml.priority(old))
                     ml.setActive(old, False)
                     retired.append(old)
+            for a, n in done:  # a bigger mod that bundles an old copy stays ticked, so the new files must win over it
+                rule = a.get("detect") or {}
+                if n not in names or not rule.get("max_files"):
+                    continue
+                over = [ml.priority(m) for m in self._active() if m != n and m in names
+                        and (Path(self._mods_dir()) / m / rule["file"]).is_file()]
+                if over and max(over) > ml.priority(n):
+                    ml.setPriority(n, max(over))
             # rebuild MO2's file tree: without it the new mods have no "origin" yet and the next drag/toggle of
             # them raises "invalid origin name" (seen 2026-10-13)
             self._org.refresh(True)
