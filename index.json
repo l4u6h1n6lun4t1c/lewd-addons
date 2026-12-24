@@ -14,10 +14,24 @@
    "id": "lewd.camo",
    "name": "LEWD CAMO",
    "pack": "LEWD CAMO",
-   "version": "2026.6.15",
+   "version": "2026.12.24",
    "detect": {
-    "file": "gamedata/scripts/lewd_skins_weapons.script"
-   }
+    "file": "gamedata/scripts/lewd_skins_weapons.script",
+    "max_files": 120,
+    "sha256": "ce07fccd16bf9d9f4520071badddd837aa54f39ca080fd4fa7cfc4438001b1f5",
+    "known": {
+     "8a0ec76f428fe6adf8084f6fee7e9e55ba7951b958920f7b2b52c8921bca32c8": "1.0.0",
+     "2892d0c080390cfca5bf17f743e5d57aa6131b68551edca87e5f795429b42873": "1.0.0",
+     "4c9725c51c19135ac30d52a28f6241b355e6d3dd66b39a06e30035da5ff5c269": "2026.6.15",
+     "eac0a5fe6778789820eb10b0f477c987d041c9f3a310248d3c7e9b337c7892b6": "2026.10.13"
+    }
+   },
+   "mod_name": "LEWD CAMO",
+   "description": "Change the skin of a LEWD gun in game: Shift + V or right-click > Change skin. Needs a gun mod that comes with skins, on its own it adds none. Needs the Modded Exes 2025.04.19 or newer, 2026.05.15 or newer recommended. New: loading a save with a skinned gun no longer crashes the game.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-5/lewd.camo-2026.12.24.zip",
+   "sha256": "4971d91feb9674bfcd3d33cf1ce33282097740d52752d947d8e60618fa6cc178",
+   "size": 950741,
+   "added": "2026-12-24"
   },
   {
    "id": "lewd_ass.core",
@@ -501,10 +515,10 @@
   }
  ],
  "plugin": {
-  "version": "0.8.0",
-  "sha256": "3e9569e261117b7df9b6a0a034b9b01d9eeafa3a05688273d0ef82f0836894ae",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.8.0/lewd_addon_manager.py",
-  "news": "Mods that were just added to the list are now marked NEW."
+  "version": "0.8.1",
+  "sha256": "95b000e82d023c12dd44c211ef36f7ff55e505d756bf2060cd83890eabc25764",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.8.1/lewd_addon_manager.py",
+  "news": "Installing a new version now unticks every older copy of the mod, not just one."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
