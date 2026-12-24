@@ -197,16 +197,17 @@
    "id": "lewd.ammo50",
    "name": "LEWD 50 BMG ammo",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.24.1",
    "mod_name": "LEWD 50 BMG ammo",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-3/lewd.ammo50-2026.12.24.zip",
-   "sha256": "4cd6bfa507650c6357e40d9db5c0487dcbe9a9a2ac03d30a9f791887fbf025b1",
-   "size": 8003946,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.ammo50-2026.12.24.1.zip",
+   "sha256": "18121fff8f0120e3eabe36f6eae94f96e124b17231bb0b6d914dd8ced1c36dd1",
+   "size": 7877880,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_ammo_50bmg.ltx",
-    "sha256": "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b",
+    "sha256": "25ef94582c8af15357937f03da81820b756b3f69746eff8eb83af2361c035b76",
     "known": {
-     "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6": "2025.6.16"
+     "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6": "2025.6.16",
+     "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b": "2026.12.24"
     }
    },
    "requires": [
@@ -247,14 +248,17 @@
    "id": "lewd.fad",
    "name": "LEWD FAD",
    "pack": "LEWD weapons",
-   "version": "2024.3.22",
+   "version": "2026.12.24",
    "mod_name": "LEWD FAD",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fad-2024.3.22.zip",
-   "sha256": "60ea62aef46e5b13894c63223ed4e428f8ce6957bb55a64ec1f24059b55cd1bc",
-   "size": 290007153,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.fad-2026.12.24.zip",
+   "sha256": "80c68088c85147a32b3b0e1fd767fcdcaa70e515c9bd78fdea404efeb85b289c",
+   "size": 290007251,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b"
+    "sha256": "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898",
+    "known": {
+     "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22"
+    }
    },
    "moddb_downloads": 5363
   },
@@ -284,14 +288,17 @@
    "id": "lewd.saf",
    "name": "LEWD FAMAE SAF",
    "pack": "LEWD weapons",
-   "version": "2024.3.8",
+   "version": "2026.12.24",
    "mod_name": "LEWD FAMAE SAF",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.saf-2024.3.8.zip",
-   "sha256": "25e3480f42467b883a08357ceb34f5cdfe098cec4fb9b1d6c1bbc6ddb83db5d3",
-   "size": 576259438,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.saf-2026.12.24.zip",
+   "sha256": "8102522bccc4be3777fa5645cb80f984c5fd19cb20111f9d859454af9ab9b6b3",
+   "size": 576259534,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
-    "sha256": "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd"
+    "sha256": "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab",
+    "known": {
+     "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8"
+    }
    },
    "moddb_downloads": 6322
   },
@@ -299,29 +306,35 @@
    "id": "lewd.spraycamo",
    "name": "LEWD spray camo for FAD and SAF",
    "pack": "LEWD weapons",
-   "version": "2024.3.7",
+   "version": "2026.12.24",
    "mod_name": "LEWD spray camo for FAD and SAF",
    "description": "Optional: spray cans to paint the FAD and the SAF.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.spraycamo-2024.3.7.zip",
-   "sha256": "f25b5d487f5d189a672bc6bfccb9f31cb55a9721b7fce4b2f7251d398ffd52e1",
-   "size": 15262401,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.spraycamo-2026.12.24.zip",
+   "sha256": "4f34e34638cc817fd0ffee038e741da9145cfd810d188be3dba1e53678651ea4",
+   "size": 15262497,
    "detect": {
     "file": "gamedata/configs/items/items/items_lewd_tits.ltx",
-    "sha256": "8ec13fecdf12124323ec4e91fd984ecc9a1819b7bb4c614f21f8a7c5b7ead525"
+    "sha256": "fde0aa24f5a8b6d5e831350771c962bb6d970a7e5ab0ad4ba7ca57287b475e5a",
+    "known": {
+     "8ec13fecdf12124323ec4e91fd984ecc9a1819b7bb4c614f21f8a7c5b7ead525": "2024.3.7"
+    }
    }
   },
   {
    "id": "lewd.fara83",
    "name": "LEWD FARA83",
    "pack": "LEWD weapons",
-   "version": "2024.1.22",
+   "version": "2026.12.24",
    "mod_name": "LEWD FARA83",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fara83-2024.1.22.zip",
-   "sha256": "9f600012dd02585ff430810fdbfd62bd12aaa9578d29e964698bd2e4df310e41",
-   "size": 43876065,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.fara83-2026.12.24.zip",
+   "sha256": "5e7f717eadca62861b17d828c67be375a43bdf163d6b37856f82bfec861742c7",
+   "size": 43876158,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
-    "sha256": "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59"
+    "sha256": "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902",
+    "known": {
+     "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22"
+    }
    },
    "moddb_downloads": 5331
   },
@@ -329,14 +342,17 @@
    "id": "lewd.type64",
    "name": "LEWD Howa Type 64",
    "pack": "LEWD weapons",
-   "version": "2023.10.31",
+   "version": "2026.12.24",
    "mod_name": "LEWD_HowaType64",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.type64-2023.10.31.zip",
-   "sha256": "edc247a2ab73493621630a6ed9575b02b97ae084a9d15869145430e6db5bd205",
-   "size": 22218274,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-4/lewd.type64-2026.12.24.zip",
+   "sha256": "905d74f2da43dcccb729eb587a4d66a68136db29910c1d70707501681c42b6f7",
+   "size": 22218368,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_howatype64_lewd.ltx",
-    "sha256": "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0"
+    "sha256": "f6bf5bc78019e03de1e48916f11ebe73ba3548cbc4e5c680e9f3dbd2b0067b91",
+    "known": {
+     "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0": "2023.10.31"
+    }
    },
    "moddb_downloads": 4914
   },
