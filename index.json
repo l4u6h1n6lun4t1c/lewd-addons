@@ -197,14 +197,17 @@
    "id": "lewd.ammo50",
    "name": "LEWD 50 BMG ammo",
    "pack": "LEWD weapons",
-   "version": "2025.6.16",
+   "version": "2026.12.24",
    "mod_name": "LEWD 50 BMG ammo",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ammo50-2025.6.16.zip",
-   "sha256": "837a79f9e78f6d891a55ba96c4ecf22769e99e001d12070f3c548b5a70a7773f",
-   "size": 7875167,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-3/lewd.ammo50-2026.12.24.zip",
+   "sha256": "4cd6bfa507650c6357e40d9db5c0487dcbe9a9a2ac03d30a9f791887fbf025b1",
+   "size": 8003946,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_ammo_50bmg.ltx",
-    "sha256": "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6"
+    "sha256": "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b",
+    "known": {
+     "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6": "2025.6.16"
+    }
    },
    "requires": [
     {
@@ -219,15 +222,18 @@
    "id": "lewd.ammo50.lqi",
    "name": "LEWD 50 BMG ammo - normal icons",
    "pack": "LEWD weapons",
-   "version": "2025.6.13",
+   "version": "2026.12.24",
    "mod_name": "LEWD 50 BMG ammo - normal icons",
    "description": "Optional: replaces the HD inventory icons.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.ammo50.lqi-2025.6.13.zip",
-   "sha256": "eba3a24104bd0cc7e58c216e6de063c94e823af705b1f07623e9e6323a1a83d0",
-   "size": 12618,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-3/lewd.ammo50.lqi-2026.12.24.zip",
+   "sha256": "e4e3c16cbc8c8d8d6069dc0eaa4cefd005f205a556315dae72f63030e6688d1d",
+   "size": 12833,
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_ammo_50bmg_lqi.ltx",
-    "sha256": "5b22b3bb744afab8dc23e826e6bfc60d4e75c32d176448d9d50df02deaed8b5d"
+    "sha256": "40a6c367e3f40edf9c218852f63d6998bdea06b19f50e50570a389724522d58b",
+    "known": {
+     "5b22b3bb744afab8dc23e826e6bfc60d4e75c32d176448d9d50df02deaed8b5d": "2025.6.13"
+    }
    },
    "requires": [
     {
@@ -397,15 +403,18 @@
    "id": "lewd.doom",
    "name": "LEWDOOM",
    "pack": "LEWDicrous mods",
-   "version": "1.0",
+   "version": "1.0.1",
    "mod_name": "LEWDOOM",
    "description": "Has its own installer: pick the radio, the gore level and the textures. Needs the Modded Exes.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.doom-1.0.zip",
-   "sha256": "c596d1a8ac454e6f553448cf3adfcfe97a8ef9df05b919bf920cf461590f9254",
-   "size": 620609164,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-3/lewd.doom-1.0.1.zip",
+   "sha256": "c45eedeb16e1f481e386f2a9c4cd07c37b3e751939cb3eb90589e83db87d97ff",
+   "size": 637000026,
    "detect": {
     "file": "gamedata/scripts/lewd_bfg_impact.script",
-    "sha256": "da6d2fbad4c4a68c34452a08f665946bb1753a3dfcce9f9f35d990ca7a43a14f"
+    "sha256": "8a25eb647225e05afe1f704ef790a3d6d020286075e0de1918dca3761a684c7d",
+    "known": {
+     "da6d2fbad4c4a68c34452a08f665946bb1753a3dfcce9f9f35d990ca7a43a14f": "1.0"
+    }
    },
    "moddb_downloads": 173
   },
