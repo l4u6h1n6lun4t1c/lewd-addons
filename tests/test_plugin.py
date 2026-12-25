@@ -425,6 +425,29 @@ class Updates(Base):
         self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 42)
         self.assertTrue((self.root / "mods/Old vector/gamedata/v.ltx").is_file())
 
+    def test_two_copies_are_both_unticked(self):
+        self.by_hand("Gun TEST", "older")
+        self.mo2.ml.prio["Gun TEST"] = 50
+        self.install_over("LEWD Gun")
+        self.assertEqual(self.mo2.ml.on, {"LEWD Gun"})
+        self.assertEqual(self.mo2.ml.prio["LEWD Gun"], 50)
+
+    def test_mod_that_bundles_an_addon(self):
+        self.by_hand("Gun pack", "old")
+        for i in range(5):
+            (self.root / ("mods/Gun pack/gamedata/%d.ltx" % i)).write_text("x")
+        self.mo2.ml.prio["Gun pack"] = 50
+        a = self.addon("2.0", "new")
+        a["detect"] = dict(a["detect"], max_files=3)
+        m = self.manifest(addons=[a])
+        self.plugin._load_manifest()
+        inst = lam.scan_mods(self.root / "mods", m, self.plugin._active())
+        self.assertEqual(inst, {})
+        self.plugin._install(["gun"], m, inst)
+        wait(lambda: self.told)
+        self.assertEqual(self.mo2.ml.on, {"LEWD Gun", "Gun pack"})
+        self.assertGreaterEqual(self.mo2.ml.prio["LEWD Gun"], 50)
+
     def test_merged_folder_stays_ticked(self):
         self.install_over("All my guns", [{"id": "other", "version": "1", "detect": {"file": "gamedata/a.ltx"}}])
         self.assertIn("All my guns", self.mo2.ml.on)
