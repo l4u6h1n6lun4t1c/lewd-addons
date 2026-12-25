@@ -95,7 +95,6 @@ top level releases the LEWD Modded Exes to everybody.
 in the load order. The old mod needs its own entry with a `detect` file. Nothing is deleted. Give `detect` the `sha256` of
 that file in the newest version, so copies installed by hand from ModDB are recognised as current or as a
 different version. A different version is offered but never ticked in advance, because it can be the player's own edit.
-`"max_files"` in `detect` keeps a bigger mod that only bundles the addon's files from being taken for the addon.
 
 `"added": "YYYY-MM-DD"` marks an entry as NEW in the window for two weeks, for players who do not have it yet. Set it once,
 when the mod joins the list.
