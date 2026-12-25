@@ -438,17 +438,18 @@
    "id": "lewd.grabber",
    "name": "LEWD Grabber Pack",
    "pack": "LEWDicrous mods",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "mod_name": "LEWD Grabber Pack",
    "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures and the HD icons. Needs the Modded Exes.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-2/lewd.grabber-1.0.1.zip",
-   "sha256": "21c82ded9b8721b614e9fe9d512851ff6cf6abe1231fe6ddb00edfda6464478c",
-   "size": 76059020,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-5/lewd.grabber-1.0.2.zip",
+   "sha256": "e3e684ad47e817396c6d3e0c61597b7515f292a96c53bfc32fb109d2c2256342",
+   "size": 76062427,
    "detect": {
     "file": "gamedata/scripts/lewd_zipline.script",
-    "sha256": "75fa47fe250c15701c3a38d42ee22616a37b626b8bb5245df9b04ffb37e4f23e",
+    "sha256": "00d5c9e20deb5e061a464ac58cce5401e5069b6d1f6c761efdfd3901cb263e8f",
     "known": {
-     "f76ed9459be1702c7b8b4cfeeac4bbb76daf0ae0ba08bec61a945542ccbb3a25": "1.0"
+     "f76ed9459be1702c7b8b4cfeeac4bbb76daf0ae0ba08bec61a945542ccbb3a25": "1.0",
+     "75fa47fe250c15701c3a38d42ee22616a37b626b8bb5245df9b04ffb37e4f23e": "1.0.1"
     }
    },
    "moddb_downloads": 142,
