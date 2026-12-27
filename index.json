@@ -265,8 +265,8 @@
    "version": "2026.12.25",
    "mod_name": "LEWD FAD",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad-2026.12.25.zip",
-   "sha256": "970f38d0d0f97650648adf67531bd4d53de557a37c93154c4b9545e96dedc013",
-   "size": 110751802,
+   "sha256": "12d68beec6f4170de504b95628391e6e26fdbbc82cc4bf39397229cf81d43cfe",
+   "size": 110749440,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
     "sha256": "9ecd7f0de19e4b53a5fbc0e60fda4dc79c0963e807a447b28d177af5cbabab16",
