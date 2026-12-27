@@ -265,8 +265,8 @@
    "version": "2026.12.25",
    "mod_name": "LEWD FAD",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad-2026.12.25.zip",
-   "sha256": "bdb2cb3f4be0d26f3fcb91a5bd7d815538738db0d2a8e743d08f24e0a656555f",
-   "size": 89497240,
+   "sha256": "f16de67ce8b66787981ce45104f5a73b685ea51fd1f1e9b9092460b2073caf01",
+   "size": 110749459,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
     "sha256": "9ecd7f0de19e4b53a5fbc0e60fda4dc79c0963e807a447b28d177af5cbabab16",
@@ -279,7 +279,7 @@
    "replaces": [
     "lewd.fad.bas"
    ],
-   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, four Anomaly sights included. Has its own installer: when it asks, choose Replace, not Merge. The camos are now skins for LEWD CAMO, a separate download. Needs the Modded Exes 2025.03.07 or newer."
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included. Has its own installer: when it asks, choose Replace, not Merge. The camos are now skins for LEWD CAMO, a separate download. Needs the Modded Exes 2025.03.07 or newer."
   },
   {
    "id": "lewd.fad.skins",
