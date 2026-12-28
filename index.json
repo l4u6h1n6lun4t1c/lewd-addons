@@ -279,7 +279,7 @@
    "replaces": [
     "lewd.fad.bas"
    ],
-   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included. Has its own installer: when it asks, choose Replace, not Merge. The camos are now skins for LEWD CAMO, a separate download. Needs the Modded Exes 2025.03.07 or newer."
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download.\n\nCredits: gun model originally from an old Call of Duty mobile game (Activision), mesh reworked and all textures remade by LUN4T1C.\nAnimations based on the L85 from Boomsticks and Sharpsticks (BaS), used with the author's permission, heavily edited by LUN4T1C.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file."
   },
   {
    "id": "lewd.fad.skins",
