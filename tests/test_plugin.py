@@ -3,12 +3,17 @@
     QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests     (needs PyQt6)
 """
 import hashlib
+import http.server
 import importlib
 import io
 import json
 import os
+import shutil
+import ssl
+import subprocess
 import sys
 import tempfile
+import threading
 import time
 import types
 import unittest
@@ -155,7 +160,7 @@ class Privacy(Base):
         lam._tester[0] = True
         seen = []
 
-        def urlopen(req, timeout=None):
+        def urlopen(req, timeout=None, context=None):
             seen.append(req.headers)
             raise OSError
         with mock.patch.dict(os.environ, {"GH_TOKEN": "secret"}), \
@@ -279,7 +284,7 @@ class Updates(Base):
     def test_refresh_address(self):
         good, asked = {"schema": 1, "addons": []}, []
 
-        def urlopen(req, timeout=0):
+        def urlopen(req, timeout=0, context=None):
             asked.append(req.full_url)
             if "api.github.com" in req.full_url and len(asked) > 1:
                 raise OSError("rate limit")
@@ -334,7 +339,7 @@ class Updates(Base):
         answers, shown = [io.BytesIO(json.dumps(rels).encode()), OSError("rate limit")], []
         real = lam.urllib.request.urlopen
 
-        def urlopen(req, timeout=0):
+        def urlopen(req, timeout=0, context=None):
             if req.full_url != lam.RELEASES:
                 return real(req, timeout=timeout)
             a = answers.pop(0)
@@ -524,6 +529,94 @@ class Exes(Base):
         (self.root / "game/bin_lewd").mkdir()
         (self.root / "game/bin_lewd" / self.EXE).write_bytes(b"own build")
         self.assertTrue(self.run_game())
+
+
+class Certificates(unittest.TestCase):
+    """A PC whose Windows has GitHub's intermediate certificate but not its root (reported by a player, 0.8.1)."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which("openssl"):
+            raise unittest.SkipTest("needs openssl")
+        cls.tmp = tempfile.TemporaryDirectory()
+        d = Path(cls.tmp.name)
+
+        def run(*a):
+            subprocess.run(["openssl", *a], cwd=d, check=True, capture_output=True)
+        (d / "ca.ext").write_text("basicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign\n"
+                                  "subjectKeyIdentifier=hash\n")
+        (d / "leaf.ext").write_text("subjectAltName=DNS:localhost\nauthorityKeyIdentifier=keyid\n")
+        for name, ext, signer in (("root", "ca", None), ("mid", "ca", "root"), ("leaf", "leaf", "mid")):
+            run("req", "-newkey", "rsa:2048", "-nodes", "-keyout", name + ".key", "-out", name + ".csr", "-subj",
+                "/CN=" + ("localhost" if name == "leaf" else name))
+            sign = ["-CA", signer + ".pem", "-CAkey", signer + ".key", "-CAcreateserial"] if signer else \
+                ["-signkey", "root.key"]
+            run("x509", "-req", "-in", name + ".csr", "-out", name + ".pem", "-days", "2", "-extfile", ext + ".ext", *sign)
+        (d / "chain.pem").write_text((d / "leaf.pem").read_text() + (d / "mid.pem").read_text())
+        cls.mid, cls.root = (d / "mid.pem").read_text(), (d / "root.pem").read_text()
+
+        class Page(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+            def log_message(self, *a):
+                pass
+        cls.server = http.server.ThreadingHTTPServer(("localhost", 0), Page)
+        cls.server.handle_error = lambda *a: None
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(d / "chain.pem", d / "leaf.key")
+        cls.server.socket = ctx.wrap_socket(cls.server.socket, server_side=True)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.url = "https://localhost:%d/" % cls.server.server_port
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.tmp.cleanup()
+
+    def windows(self, *trusted):
+        """ssl.create_default_context of MO2's Python 3.12 on a PC that trusts only these certificates."""
+        def make():
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            ctx.load_verify_locations(cadata="".join(trusted))
+            return ctx
+        return mock.patch.object(ssl, "create_default_context", make)
+
+    def test_the_reported_error(self):
+        with self.windows(self.mid), mock.patch.object(lam, "GITHUB_ROOTS", self.mid), \
+                mock.patch.object(lam, "_windows_fetch_roots") as fetch:
+            with self.assertRaises(ConnectionError) as e:
+                lam.open_url(self.url, 5)
+        self.assertIn("unable to get issuer certificate", str(e.exception))
+        self.assertIn("Microsoft Edge", str(e.exception))
+        fetch.assert_called_once()
+
+    def test_own_roots_fix_it(self):
+        with self.windows(self.mid), mock.patch.object(lam, "GITHUB_ROOTS", self.root):
+            self.assertEqual(lam.open_url(self.url, 5).read(), b"ok")
+
+    def test_root_fetched_by_windows_fixes_it(self):
+        trusted = [self.mid]
+
+        def make():
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            ctx.load_verify_locations(cadata="".join(trusted))
+            return ctx
+        with mock.patch.object(ssl, "create_default_context", make), mock.patch.object(lam, "GITHUB_ROOTS", self.mid), \
+                mock.patch.object(lam, "_windows_fetch_roots", lambda: trusted.append(self.root)):
+            self.assertEqual(lam.open_url(self.url, 5).read(), b"ok")
+
+    def test_check_is_not_switched_off(self):
+        with self.windows(self.mid), mock.patch.object(lam, "_windows_fetch_roots"):
+            self.assertRaises(ConnectionError, lam.open_url, self.url, 5)  # GitHub's real roots don't sign this server
+
+    def test_roots_are_valid(self):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.load_verify_locations(cadata=lam.GITHUB_ROOTS)
+        self.assertEqual(ctx.cert_store_stats()["x509_ca"], 8)
 
 
 class List(unittest.TestCase):
