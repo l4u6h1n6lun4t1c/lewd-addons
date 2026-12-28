@@ -265,11 +265,11 @@
    "version": "2026.12.25",
    "mod_name": "LEWD FAD",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad-2026.12.25.zip",
-   "sha256": "fc8464f6cd2f9a648617e2ebd35937b168dce12a531caae80ff4269377490f1e",
-   "size": 110749552,
+   "sha256": "3affafa9ea657c534b8a5a72090f47d291ec94a813ace9121d3a790cdfb67fdd",
+   "size": 110702554,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "9ecd7f0de19e4b53a5fbc0e60fda4dc79c0963e807a447b28d177af5cbabab16",
+    "sha256": "718bb7b4ab0bdbb40e82834c7164876c04599f633ba9b69fc11f487689a8ad61",
     "known": {
      "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22",
      "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24"
@@ -279,7 +279,7 @@
    "replaces": [
     "lewd.fad.bas"
    ],
-   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download.\n\nCredits: gun model originally from an old Call of Duty mobile game (Activision), mesh reworked and all textures remade by LUN4T1C.\nAnimations based on the L85 from Boomsticks and Sharpsticks (BaS), used with the author's permission, heavily edited by LUN4T1C.\nSounds by TheDJ.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file."
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download.\n\nCredits: gun model originally from an old Call of Duty mobile game (Activision), mesh reworked and all textures remade by LUN4T1C.\nAnimations based on the L85 by the Boomsticks and Sharpsticks (BaS) team, used with the author's permission, heavily edited by LUN4T1C.\nSounds by TheDJ.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file."
   },
   {
    "id": "lewd.fad.skins",
