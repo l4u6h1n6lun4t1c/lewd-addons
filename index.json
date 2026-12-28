@@ -516,9 +516,10 @@
   }
  ],
  "plugin": {
-  "version": "0.8.1",
-  "sha256": "95b000e82d023c12dd44c211ef36f7ff55e505d756bf2060cd83890eabc25764",
-  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.8.1/lewd_addon_manager.py"
+  "version": "0.8.2",
+  "sha256": "59ea5eb0817d7e102b7301f709e2b3736763975b5bc504a6349e8f39c799cf71",
+  "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/addon-manager-0.8.2/lewd_addon_manager.py",
+  "news": "Fixes the error 'certificate verify failed' that some PCs got when downloading."
  },
  "banner": {
   "url": "https://raw.githubusercontent.com/l4u6h1n6lun4t1c/lewd-addons/main/art/banner.jpg",
