@@ -262,41 +262,62 @@
    "id": "lewd.fad",
    "name": "LEWD FAD",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.25",
    "mod_name": "LEWD FAD",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.fad-2026.12.24.zip",
-   "sha256": "f058eebdc2f43ba629a9abe2b61cd4022d7dde52fcd3e9863995e99e97fe9840",
-   "size": 289995040,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad-2026.12.25.zip",
+   "sha256": "a807856281ca35842d153ed8749a1cebf37359a7e213a990539bba71e4d39424",
+   "size": 110487170,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898",
+    "sha256": "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e",
     "known": {
-     "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22"
+     "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22",
+     "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24"
     }
    },
-   "moddb_downloads": 5363
+   "moddb_downloads": 5363,
+   "replaces": [
+    "lewd.fad.bas"
+   ],
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. One gun with a rail instead of a copy per scope, five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download.\n\nCredits: gun model originally from an old Call of Duty mobile game (Activision), mesh reworked and all textures remade by LUN4T1C.\nAnimations based on the L85 by the Boomsticks and Sharpsticks (BaS) team, used with the author's permission, heavily edited by LUN4T1C.\nSounds by TheDJ, some handling sounds from S.T.A.L.K.E.R. Anomaly.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file."
   },
   {
-   "id": "lewd.fad.bas",
-   "name": "LEWD FAD - BaS standalone",
+   "id": "lewd.fad.skins",
+   "name": "LEWD FAD skins",
    "pack": "LEWD weapons",
-   "version": "2024.1.31",
-   "mod_name": "LEWD FAD - BaS standalone",
-   "description": "Optional: the BaS standalone files.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.fad.bas-2024.1.31.zip",
-   "sha256": "358d005e141c58bba2234eae82f8de7860d508be9b03799fc066d771b79716bb",
-   "size": 6520,
+   "version": "2026.12.25",
+   "mod_name": "LEWD FAD skins",
+   "description": "Optional: 10 camos for the FAD. Right-click the gun > Change skin. Needs LEWD CAMO, which is downloaded with it if you don't have it.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad.skins-2026.12.25.zip",
+   "sha256": "edf9f39e296c7913119c6ad50522cd7e7eb642936ce5cc14ae23317eb9aecfc5",
+   "size": 21947959,
    "detect": {
-    "file": "gamedata/configs/mod_system_w_lewd_fad.ltx",
-    "sha256": "a366224984522a3428241e6e4d1d203885106c1c0e0e2b6297f4c8cc23bd2692"
+    "file": "gamedata/configs/plugins/lewd_skins/lewd_skin_wpn_lewd_fad.ltx",
+    "sha256": "42e88881ba1b0863a9e242ca45ed0797c82c606b853b64be30509c09b6a937a3"
    },
    "requires": [
     {
      "id": "lewd.fad",
-     "min": "0"
+     "min": "2026.12.25"
+    },
+    {
+     "id": "lewd.camo",
+     "min": "2026.12.24"
     }
    ],
-   "after": "lewd.fad"
+   "after": "lewd.fad",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "lewd.fad.bas",
+   "name": "LEWD FAD - BaS standalone (old)",
+   "pack": "LEWD weapons",
+   "version": "2024.1.31",
+   "mod_name": "LEWD FAD - BaS standalone",
+   "detect": {
+    "file": "gamedata/configs/mod_system_w_lewd_fad.ltx",
+    "sha256": "a366224984522a3428241e6e4d1d203885106c1c0e0e2b6297f4c8cc23bd2692"
+   }
   },
   {
    "id": "lewd.saf",
@@ -322,7 +343,7 @@
    "pack": "LEWD weapons",
    "version": "2026.12.24",
    "mod_name": "LEWD spray camo for FAD and SAF",
-   "description": "Optional: spray cans to paint the FAD and the SAF.",
+   "description": "Optional: spray cans to paint the SAF, and FADs older than 2026.12.25. The new FAD uses LEWD CAMO skins instead.",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.spraycamo-2026.12.24.zip",
    "sha256": "7b785be0433ebb45f643fce0e6fbb76af4d9f57b19525050c8fcf5305057e41a",
    "size": 15262489,
