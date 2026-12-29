@@ -262,17 +262,18 @@
    "id": "lewd.fad",
    "name": "LEWD FAD",
    "pack": "LEWD weapons",
-   "version": "2026.12.25",
+   "version": "2026.12.29",
    "mod_name": "LEWD FAD",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-7/lewd.fad-2026.12.25.zip",
-   "sha256": "a807856281ca35842d153ed8749a1cebf37359a7e213a990539bba71e4d39424",
-   "size": 110487170,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-10/lewd.fad-2026.12.29.zip",
+   "sha256": "ea47f04b609803cf2a79903bcc18e91cee6b1bd003c15a11f7966f4b377ddcc1",
+   "size": 110550866,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e",
+    "sha256": "d5ca4ccd1e6aebb4144b664dc9fca9a0b0fc8144aaffdee910835f6bc4ea6c67",
     "known": {
      "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22",
-     "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24"
+     "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24",
+     "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e": "2026.12.25"
     }
    },
    "moddb_downloads": 5363,
