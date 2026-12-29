@@ -152,60 +152,47 @@
    "id": "lewd.deagle50",
    "name": "LEWD 50BMG Deagle",
    "pack": "LEWD weapons",
-   "version": "2025.7.8",
+   "version": "2026.12.29",
    "mod_name": "LEWD 50BMG Deagle",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.deagle50-2025.7.8.zip",
-   "sha256": "550c6a714e9d3cf3a05ce7b79445f9350182ce2db94861edd6f9f2b4f718eb8e",
-   "size": 113573479,
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. Two guns: the Desert Eagle in 50 BMG and the tactical one with a 20-round drum. Long rail with five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. The sights need the Modded Exes 2025.03.07 or newer.\nUpdating from an older version: update the gun first, load and save once, then change your sight packs.\n\nCredits: gun model \"Dessert Eagle .50BMG\" by Aleksandr Kryuchek (artkryuchek), https://sketchfab.com/3d-models/dessert-eagle-50bmg-7e069b6aa0d8475381fd0826a6fb8291, based on \"Desert Eagle\" by Max Ilin (ELIZION), https://sketchfab.com/3d-models/desert-eagle-cabde59f5cf24effaf80536e35d04e95. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed by LUN4T1C: converted for Anomaly, textures reworked, parts added.\nAnimations by Jadey M. (ShAK-12 from \"AShey n' ShAKy\"), edited by LUN4T1C. Sounds by TheDJ. First Russian translation by Stalker_Boss.\nAdded parts (front grips, drum magazine, suppressor, laser): models probably from Call of Duty (Activision), textures by LUN4T1C.\nLaser shader (Anomaly only) by the Boomsticks and Sharpsticks (BaS) team.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-11/lewd.deagle50-2026.12.29.zip",
+   "sha256": "6fab92acf3daa2a5376a283417a5ab9a71c56c02552284ce134bfb517173f801",
+   "size": 153082438,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_50bmg_deagle.ltx",
-    "sha256": "8edc52671bdf68165440aa9b99e0496e1be1acdbf1367bb084ae95047c5aaad5"
+    "sha256": "8bf6c3b7e9351a83185adcae7633d70a6f055281e9c08dd6b682ccfcd9846d85",
+    "known": {
+     "8edc52671bdf68165440aa9b99e0496e1be1acdbf1367bb084ae95047c5aaad5": "2025.7.8",
+     "1dcd65ffae37d83ab536e0606147e9fe600fc8f18e8ab4575b5ce3d63d846ede": "2026.12.29"
+    }
    },
-   "moddb_downloads": 1022
+   "moddb_downloads": 1022,
+   "replaces": [
+    "lewd.deagle50.lqi",
+    "lewd.deagle50.noscopes"
+   ]
   },
   {
    "id": "lewd.deagle50.lqi",
-   "name": "LEWD 50BMG Deagle - normal icons",
+   "name": "LEWD 50BMG Deagle - normal icons (old)",
    "pack": "LEWD weapons",
    "version": "2025.6.13",
    "mod_name": "LEWD 50BMG Deagle - normal icons",
-   "description": "Optional: replaces the HD inventory icons.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.deagle50.lqi-2025.6.13.zip",
-   "sha256": "f052a53143830bac78d38e9268b987c1d673d5dce2b7e4b10137388f0445b98a",
-   "size": 13495,
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_50bmg_deagle_lqi.ltx",
     "sha256": "f7cfce52cb1d056d5336663318d8e9a33dab961bec055fa2db5c9aa19d5dff4f"
-   },
-   "requires": [
-    {
-     "id": "lewd.deagle50",
-     "min": "0"
-    }
-   ],
-   "after": "lewd.deagle50"
+   }
   },
   {
    "id": "lewd.deagle50.noscopes",
-   "name": "LEWD 50BMG Deagle - no scopes",
+   "name": "LEWD 50BMG Deagle - no scopes (old)",
    "pack": "LEWD weapons",
    "version": "2025.6.21",
    "mod_name": "LEWD 50BMG Deagle - no scopes",
-   "description": "Optional: the no-MAS patch for players who don't want scopes on it.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.deagle50.noscopes-2025.6.21.zip",
-   "sha256": "4f6ad8e07b4701a95dad7cda342a34ef70d23741b3d096197dad00772f684158",
-   "size": 400,
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_50bmg_deagle_nomas.ltx",
     "sha256": "a48a5aa6da7f0b6d05d119a2f7fde1ebfe23d830949e275e2246bee1870bea1d"
-   },
-   "requires": [
-    {
-     "id": "lewd.deagle50",
-     "min": "0"
-    }
-   ],
-   "after": "lewd.deagle50"
+   }
   },
   {
    "id": "lewd.ammo50",
