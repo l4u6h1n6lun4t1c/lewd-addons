@@ -316,8 +316,8 @@
    "version": "2026.12.30",
    "mod_name": "LEWD FAMAE SAF",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf-2026.12.30.zip",
-   "sha256": "5564a35b72b49aee76408360b91f216c949387e83e7fe28343bffa2671969f49",
-   "size": 174520905,
+   "sha256": "1255dcb5a1d1585e2eda44002808cbc2451feb2d248734675965ebe2f1ff6bef",
+   "size": 174521461,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
     "sha256": "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d",
@@ -478,17 +478,18 @@
    "id": "lewd.grabber",
    "name": "LEWD Grabber Pack",
    "pack": "LEWDicrous mods",
-   "version": "1.0.5",
+   "version": "1.0.6",
    "mod_name": "LEWD Grabber Pack",
-   "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures and the HD icons. Needs the Modded Exes.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-14/lewd.grabber-1.0.5.zip",
-   "sha256": "546606ed61311ca07c818b96a8a65cf8835538dc60d5994bee105fada481eeef",
-   "size": 76065974,
+   "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures, and choose Replace, not Merge, when MO2 asks. Needs the Modded Exes.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-17/lewd.grabber-1.0.6.zip",
+   "sha256": "d7dc44edb868a98607d7e1c9b5284fff8e9c2fafe261fe5d0586d114c847d1e8",
+   "size": 76029567,
    "detect": {
     "file": "gamedata/scripts/lewd_zip_laser.script",
-    "sha256": "8d99077f2b19e549ec673d01d9e4babb9c2d42fd822c5fb14fc390ce22bab36e",
+    "sha256": "fb3e6de56fa6facb3b82716c9a05a97d69feeaee8fb8d733c8638f66a5e79329",
     "known": {
-     "96bf36abae830306e65c3c55a2d109d2e9e43258b22838332b8665fe90b89221": "1.0.4"
+     "96bf36abae830306e65c3c55a2d109d2e9e43258b22838332b8665fe90b89221": "1.0.4",
+     "8d99077f2b19e549ec673d01d9e4babb9c2d42fd822c5fb14fc390ce22bab36e": "1.0.5"
     }
    },
    "moddb_downloads": 142,
