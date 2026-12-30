@@ -198,17 +198,19 @@
    "id": "lewd.ammo50",
    "name": "LEWD 50 BMG ammo",
    "pack": "LEWD weapons",
-   "version": "2026.12.24.1",
+   "version": "2026.12.29",
    "mod_name": "LEWD 50 BMG ammo",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.ammo50-2026.12.24.1.zip",
-   "sha256": "095c35d15d3959dc1b72ef829a4f24eb48906d90572b93865eedb0b69955f3dc",
-   "size": 7877798,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-13/lewd.ammo50-2026.12.29.zip",
+   "sha256": "1786491f050c982a9406d931bc756a2bf7d22e12050f36cff8a9a5c5104e45d9",
+   "size": 8198982,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_ammo_50bmg.ltx",
-    "sha256": "25ef94582c8af15357937f03da81820b756b3f69746eff8eb83af2361c035b76",
+    "sha256": "11220463c08e30d7175d66be2b8a4261fb384ebe7d3d114c3e19555a19a59073",
     "known": {
      "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6": "2025.6.16",
-     "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b": "2026.12.24"
+     "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b": "2026.12.24",
+     "25ef94582c8af15357937f03da81820b756b3f69746eff8eb83af2361c035b76": "2026.12.24.1",
+     "deabfc3b1eb05b0f24b6f1350d5865d9889d8275047394c8139db6c90d3768f0": "2026.12.29"
     }
    },
    "requires": [
@@ -218,32 +220,25 @@
     }
    ],
    "after": "lewd.deagle50",
-   "moddb_downloads": 6127
+   "moddb_downloads": 6127,
+   "replaces": [
+    "lewd.ammo50.lqi"
+   ],
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. Nine .50 BMG rounds for the M82, the LEWD 50BMG Deagle and the GM6 Lynx. Sharp icons that always have the right size.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes. On GAMMA the armour piercing is lower than before: it now follows GAMMA's own scale.\nBefore removing the mod, unload every gun with .50 BMG in it and save.\n\nCredits: ammo art and research (round icons, ammo pouch, descriptions) by FilU1916. Russian translation, configs and conversion by LUN4T1C. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai. Modded Exes by themrdemonized and contributors."
   },
   {
    "id": "lewd.ammo50.lqi",
-   "name": "LEWD 50 BMG ammo - normal icons",
+   "name": "LEWD 50 BMG ammo - normal icons (old)",
    "pack": "LEWD weapons",
    "version": "2026.12.24",
    "mod_name": "LEWD 50 BMG ammo - normal icons",
-   "description": "Optional: replaces the HD inventory icons.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-3/lewd.ammo50.lqi-2026.12.24.zip",
-   "sha256": "e4e3c16cbc8c8d8d6069dc0eaa4cefd005f205a556315dae72f63030e6688d1d",
-   "size": 12833,
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_ammo_50bmg_lqi.ltx",
     "sha256": "40a6c367e3f40edf9c218852f63d6998bdea06b19f50e50570a389724522d58b",
     "known": {
      "5b22b3bb744afab8dc23e826e6bfc60d4e75c32d176448d9d50df02deaed8b5d": "2025.6.13"
     }
-   },
-   "requires": [
-    {
-     "id": "lewd.ammo50",
-     "min": "0"
-    }
-   ],
-   "after": "lewd.ammo50"
+   }
   },
   {
    "id": "lewd.fad",
@@ -461,20 +456,17 @@
    "id": "lewd.grabber",
    "name": "LEWD Grabber Pack",
    "pack": "LEWDicrous mods",
-   "version": "1.0.4",
+   "version": "1.0.5",
    "mod_name": "LEWD Grabber Pack",
    "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures and the HD icons. Needs the Modded Exes.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-12/lewd.grabber-1.0.4.zip",
-   "sha256": "7bb5232f61a008c96e9301dc260002359ffd19080bdd5b9889acae65d441644c",
-   "size": 76065402,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-14/lewd.grabber-1.0.5.zip",
+   "sha256": "546606ed61311ca07c818b96a8a65cf8835538dc60d5994bee105fada481eeef",
+   "size": 76065974,
    "detect": {
-    "file": "gamedata/scripts/lewd_zip_throwhook.script",
-    "sha256": "77ca1daa431c684f32963073bb277450d23b6faec8af54cda417c7fa80a880d1",
+    "file": "gamedata/scripts/lewd_zip_laser.script",
+    "sha256": "8d99077f2b19e549ec673d01d9e4babb9c2d42fd822c5fb14fc390ce22bab36e",
     "known": {
-     "218422500898a9c95947bb7625d826ed9e8541650ebf5ecd46ec7101a5834ba0": "1.0",
-     "eec37b6ed5005eaac5e6ee8ef260cbdbedc91852f689c6e3239678669816d356": "1.0",
-     "23bcd03a91f9b283c66f6444586046616acbfcb928959aaa56a7ee2cbc803307": "1.0.2",
-     "d8e46534ba6c9a241f796e975eca2b265807eef1ae5a24f0c9308e5b97badfb7": "1.0.3"
+     "96bf36abae830306e65c3c55a2d109d2e9e43258b22838332b8665fe90b89221": "1.0.4"
     }
    },
    "moddb_downloads": 142,
