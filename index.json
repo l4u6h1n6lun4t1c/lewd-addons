@@ -306,30 +306,56 @@
    "id": "lewd.saf",
    "name": "LEWD FAMAE SAF",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.30",
    "mod_name": "LEWD FAMAE SAF",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.saf-2026.12.24.zip",
-   "sha256": "afa15e55e01bca5b9e43be042fe1b4398d2cb5d8883d51a2537f6a46a26e2a89",
-   "size": 576241067,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf-2026.12.30.zip",
+   "sha256": "5564a35b72b49aee76408360b91f216c949387e83e7fe28343bffa2671969f49",
+   "size": 174520905,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
-    "sha256": "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab",
+    "sha256": "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d",
     "known": {
-     "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8"
+     "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8",
+     "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab": "2026.12.24",
+     "cdc5fa4ff85b9549f97d4a79c26751817a89545a10684e5c2d095ed9f4cbf06f": "2026.12.30"
     }
    },
-   "moddb_downloads": 6322
+   "moddb_downloads": 6322,
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. Two guns: the FAMAE SAF and the tactical one, with a long rail and five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Sights on the rail need the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download. The SAF no longer uses the spray cans.\n\nCredits: gun model by Frezzy, changed by LUN4T1C. Added parts of the tactical version (handguard, stock, angled foregrip, suppressor): models from Escape from Tarkov (Battlestate Games), textures remade by LUN4T1C. Laser sight model by ValterJH.\nTextures by LUN4T1C, with help from ValterJH. Animations by LUN4T1C, based on animations by Firebreath. Sounds by TheDJ. First Russian translation by Stalker_Boss.\nLaser by the Boomsticks and Sharpsticks (BaS) team and Mich, its control script (Anomaly only) by HarukaSai.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors and all scripts are listed in the credits files."
+  },
+  {
+   "id": "lewd.saf.skins",
+   "name": "LEWD FAMAE SAF skins",
+   "pack": "LEWD weapons",
+   "version": "2026.12.30",
+   "mod_name": "LEWD FAMAE SAF skins",
+   "description": "Optional: 10 camos for the SAF. Right-click the gun > Change skin. Needs LEWD CAMO, which is downloaded with it if you don't have it.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf.skins-2026.12.30.zip",
+   "sha256": "d7ce0dd3a6a6b2cc4c57c8f5dba49561c183cd364f8c2824a7fc0a869e4b6f50",
+   "size": 152428691,
+   "detect": {
+    "file": "gamedata/configs/plugins/lewd_skins/lewd_skin_wpn_lewd_saf.ltx",
+    "sha256": "711586601843116c618304d5fd82a1b60ce3bb3032c9c063b11e989ee7181e0c"
+   },
+   "requires": [
+    {
+     "id": "lewd.saf",
+     "min": "2026.12.30"
+    },
+    {
+     "id": "lewd.camo",
+     "min": "2026.12.24"
+    }
+   ],
+   "after": "lewd.saf",
+   "added": "2026-12-30"
   },
   {
    "id": "lewd.spraycamo",
-   "name": "LEWD spray camo for FAD and SAF",
+   "name": "LEWD spray camo for FAD and SAF (old)",
    "pack": "LEWD weapons",
    "version": "2026.12.24",
    "mod_name": "LEWD spray camo for FAD and SAF",
-   "description": "Optional: spray cans to paint the SAF, and FADs older than 2026.12.25. The new FAD uses LEWD CAMO skins instead.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.spraycamo-2026.12.24.zip",
-   "sha256": "7b785be0433ebb45f643fce0e6fbb76af4d9f57b19525050c8fcf5305057e41a",
-   "size": 15262489,
    "detect": {
     "file": "gamedata/configs/items/items/items_lewd_tits.ltx",
     "sha256": "fde0aa24f5a8b6d5e831350771c962bb6d970a7e5ab0ad4ba7ca57287b475e5a",
