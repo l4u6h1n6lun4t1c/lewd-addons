@@ -378,60 +378,49 @@
    "id": "lewd.stg44",
    "name": "LEWD StG44",
    "pack": "LEWD weapons",
-   "version": "2025.2.24",
+   "version": "2026.12.29",
    "mod_name": "LEWD StG44",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.stg44-2025.2.24.zip",
-   "sha256": "0d247eadeb5bbf8c8b52b3629139857c17ae773551401b1f9804fec226a21c90",
-   "size": 79170726,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-15/lewd.stg44-2026.12.29.zip",
+   "sha256": "2411a144256a648911da0832285f2a84824adbde1109d7983bbf3331963d97c5",
+   "size": 97737610,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_stg44.ltx",
-    "sha256": "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c"
+    "sha256": "9a07a5e6d569d8bbfa4643a535b7f49c4b92e9fb7582ac5b8166ce350b8392e1",
+    "known": {
+     "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c": "2025.2.24",
+     "1f161eeeea4ff0165beebe2336fa65d339bee07a88dd13700f6717317eb8aba5": "2026.12.29"
+    }
    },
-   "moddb_downloads": 6971
+   "moddb_downloads": 6971,
+   "replaces": [
+    "lewd.stg44.762",
+    "lewd.stg44.dx8"
+   ],
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Sturmgewehr 44 with its ZF39 scope, L26 silencer and its own ammo.\nHas its own installer: ammo (7.92x33 or 7.62x39), 3D or 2D scope, and how loud your shots are. The old extras \"7.62x39\" and \"DX8\" are choices in it now: pick them again there. When MO2 asks, choose Replace, not Merge. Needs the Modded Exes. The 3D scope needs DX11 or DX10 and Shader 3D Scopes, on DX8 or DX9 take the 2D scope.\n\nCredits: gun model and textures \"StG 44\" by ELIZION, https://sketchfab.com/3d-models/stg-44-sturmgewehr-fa37bef729e141a6a29bb022a3e0be41, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed by LUN4T1C: converted for Anomaly, textures reworked, lenses added.\nL26 silencer by Lievre Studio, edited by LUN4T1C. ZF39 scope by creationwasteland, edited by ValterJH, lenses by LUN4T1C.\nAnimations by Teivaz. Sounds by TheDJ. Ammo icons, research and descriptions by FilU1916. First Russian translation by Stalker_Boss.\nFirst dry shot sound based on enhanced_dryfire.script by oleh5230 (credits there: Aoldri). HD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
   },
   {
    "id": "lewd.stg44.dx8",
-   "name": "LEWD StG44 - DX8",
+   "name": "LEWD StG44 - DX8 (old)",
    "pack": "LEWD weapons",
    "version": "2024.5.15",
    "mod_name": "LEWD StG44 - DX8",
-   "description": "Only for players on DirectX 8.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.stg44.dx8-2024.5.15.zip",
-   "sha256": "4fe59c8f4c5956cbd7557b3be5c14fe6d342fe1fd7ddde7ecf3f726d47e68f32",
-   "size": 4333280,
    "detect": {
     "file": "gamedata/configs/mod_system_lewdstg44_dx8.ltx",
-    "sha256": "a0adff7a46afb145f67ac6f8a47d4050204ccc40c4a8679308a667a6d6b69a92"
-   },
-   "requires": [
-    {
-     "id": "lewd.stg44",
-     "min": "0"
-    }
-   ],
-   "after": "lewd.stg44"
+    "sha256": "a0adff7a46afb145f67ac6f8a47d4050204ccc40c4a8679308a667a6d6b69a92",
+    "max_files": 60
+   }
   },
   {
    "id": "lewd.stg44.762",
-   "name": "LEWD StG44 - 7.62x39",
+   "name": "LEWD StG44 - 7.62x39 (old)",
    "pack": "LEWD weapons",
    "version": "2025.2.24",
    "mod_name": "LEWD StG44 - 7.62x39",
-   "description": "Optional: the StG44 fires 7.62x39.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-1/lewd.stg44.762-2025.2.24.zip",
-   "sha256": "ae982b54770a3c1dcf9beea16922658492e8ad42469b9af8c3385e7bd3b1091c",
-   "size": 268,
    "detect": {
     "file": "gamedata/configs/mod_system_lewdstg44_762x39.ltx",
-    "sha256": "261b67a5095ce96083ffc2284010a07d85d9b3062f004c94a8fd3609e7639793"
-   },
-   "requires": [
-    {
-     "id": "lewd.stg44",
-     "min": "0"
-    }
-   ],
-   "after": "lewd.stg44"
+    "sha256": "261b67a5095ce96083ffc2284010a07d85d9b3062f004c94a8fd3609e7639793",
+    "max_files": 60
+   }
   },
   {
    "id": "lewd.doom",
