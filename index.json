@@ -35,7 +35,7 @@
   },
   {
    "id": "lewd_ass.core",
-   "name": "LEWD ASS core",
+   "name": "LEWD ASS (Attachments & Sights System) core",
    "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
@@ -56,7 +56,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.scopes_all",
@@ -71,7 +72,8 @@
      "id": "lewd_ass.scopes_base",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.bipods",
@@ -86,7 +88,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.lights",
@@ -101,7 +104,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.muzzle",
@@ -116,7 +120,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.pistol_optics",
@@ -131,7 +136,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.underbarrel",
@@ -146,7 +152,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd.deagle50",
