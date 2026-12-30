@@ -13,7 +13,7 @@
   {
    "id": "lewd.camo",
    "name": "LEWD CAMO",
-   "pack": "LEWD CAMO",
+   "pack": "LEWD Essentials",
    "version": "2026.12.24",
    "detect": {
     "file": "gamedata/scripts/lewd_skins_weapons.script",
@@ -36,7 +36,7 @@
   {
    "id": "lewd_ass.core",
    "name": "LEWD ASS core",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_truelaser_groups.ltx"
@@ -46,7 +46,7 @@
   {
    "id": "lewd_ass.scopes_base",
    "name": "LEWD ASS scopes - base selection",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_sights.ltx"
@@ -61,7 +61,7 @@
   {
    "id": "lewd_ass.scopes_all",
    "name": "LEWD ASS scopes - all-in",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_zzzzzz_lewd_sights_groups.ltx"
@@ -76,7 +76,7 @@
   {
    "id": "lewd_ass.bipods",
    "name": "LEWD ASS bipods",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_scripted_bipod.ltx"
@@ -91,7 +91,7 @@
   {
    "id": "lewd_ass.lights",
    "name": "LEWD ASS lights",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_truelaser.ltx"
@@ -106,7 +106,7 @@
   {
    "id": "lewd_ass.muzzle",
    "name": "LEWD ASS muzzle devices",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_muzzle_devices.ltx"
@@ -121,7 +121,7 @@
   {
    "id": "lewd_ass.pistol_optics",
    "name": "LEWD ASS pistol optics",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_sights_zz_pistol_optics.ltx"
@@ -136,7 +136,7 @@
   {
    "id": "lewd_ass.underbarrel",
    "name": "LEWD ASS underbarrel shotgun",
-   "pack": "LEWD ASS",
+   "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
     "file": "gamedata/configs/mod_system_lewd_ub_shotgun.ltx"
