@@ -35,7 +35,7 @@
   },
   {
    "id": "lewd_ass.core",
-   "name": "LEWD ASS core",
+   "name": "LEWD ASS (Attachments & Sights System) core",
    "pack": "LEWD Essentials",
    "version": "1.8",
    "detect": {
@@ -56,7 +56,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.scopes_all",
@@ -71,7 +72,8 @@
      "id": "lewd_ass.scopes_base",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.bipods",
@@ -86,7 +88,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.lights",
@@ -101,7 +104,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.muzzle",
@@ -116,7 +120,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.pistol_optics",
@@ -131,7 +136,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd_ass.underbarrel",
@@ -146,7 +152,8 @@
      "id": "lewd_ass.core",
      "min": "0"
     }
-   ]
+   ],
+   "description": "Part of LEWD ASS (Attachments & Sights System)."
   },
   {
    "id": "lewd.deagle50",
@@ -306,30 +313,56 @@
    "id": "lewd.saf",
    "name": "LEWD FAMAE SAF",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.30",
    "mod_name": "LEWD FAMAE SAF",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.saf-2026.12.24.zip",
-   "sha256": "afa15e55e01bca5b9e43be042fe1b4398d2cb5d8883d51a2537f6a46a26e2a89",
-   "size": 576241067,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf-2026.12.30.zip",
+   "sha256": "1255dcb5a1d1585e2eda44002808cbc2451feb2d248734675965ebe2f1ff6bef",
+   "size": 174521461,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
-    "sha256": "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab",
+    "sha256": "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d",
     "known": {
-     "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8"
+     "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8",
+     "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab": "2026.12.24",
+     "cdc5fa4ff85b9549f97d4a79c26751817a89545a10684e5c2d095ed9f4cbf06f": "2026.12.30"
     }
    },
-   "moddb_downloads": 6322
+   "moddb_downloads": 6322,
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. Two guns: the FAMAE SAF and the tactical one, with a long rail and five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. Sights on the rail need the Modded Exes 2025.03.07 or newer.\nThe camos are now skins for LEWD CAMO, a separate download. The SAF no longer uses the spray cans.\n\nCredits: gun model by Frezzy, changed by LUN4T1C. Added parts of the tactical version (handguard, stock, angled foregrip, suppressor): models from Escape from Tarkov (Battlestate Games), textures remade by LUN4T1C. Laser sight model by ValterJH.\nTextures by LUN4T1C, with help from ValterJH. Animations by LUN4T1C, based on animations by Firebreath. Sounds by TheDJ. First Russian translation by Stalker_Boss.\nLaser by the Boomsticks and Sharpsticks (BaS) team and Mich, its control script (Anomaly only) by HarukaSai.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors and all scripts are listed in the credits files."
+  },
+  {
+   "id": "lewd.saf.skins",
+   "name": "LEWD FAMAE SAF skins",
+   "pack": "LEWD weapons",
+   "version": "2026.12.30",
+   "mod_name": "LEWD FAMAE SAF skins",
+   "description": "Optional: 10 camos for the SAF. Right-click the gun > Change skin. Needs LEWD CAMO, which is downloaded with it if you don't have it.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf.skins-2026.12.30.zip",
+   "sha256": "d7ce0dd3a6a6b2cc4c57c8f5dba49561c183cd364f8c2824a7fc0a869e4b6f50",
+   "size": 152428691,
+   "detect": {
+    "file": "gamedata/configs/plugins/lewd_skins/lewd_skin_wpn_lewd_saf.ltx",
+    "sha256": "711586601843116c618304d5fd82a1b60ce3bb3032c9c063b11e989ee7181e0c"
+   },
+   "requires": [
+    {
+     "id": "lewd.saf",
+     "min": "2026.12.30"
+    },
+    {
+     "id": "lewd.camo",
+     "min": "2026.12.24"
+    }
+   ],
+   "after": "lewd.saf",
+   "added": "2026-12-30"
   },
   {
    "id": "lewd.spraycamo",
-   "name": "LEWD spray camo for FAD and SAF",
+   "name": "LEWD spray camo for FAD and SAF (old)",
    "pack": "LEWD weapons",
    "version": "2026.12.24",
    "mod_name": "LEWD spray camo for FAD and SAF",
-   "description": "Optional: spray cans to paint the SAF, and FADs older than 2026.12.25. The new FAD uses LEWD CAMO skins instead.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.spraycamo-2026.12.24.zip",
-   "sha256": "7b785be0433ebb45f643fce0e6fbb76af4d9f57b19525050c8fcf5305057e41a",
-   "size": 15262489,
    "detect": {
     "file": "gamedata/configs/items/items/items_lewd_tits.ltx",
     "sha256": "fde0aa24f5a8b6d5e831350771c962bb6d970a7e5ab0ad4ba7ca57287b475e5a",
@@ -445,17 +478,18 @@
    "id": "lewd.grabber",
    "name": "LEWD Grabber Pack",
    "pack": "LEWDicrous mods",
-   "version": "1.0.5",
+   "version": "1.0.6",
    "mod_name": "LEWD Grabber Pack",
-   "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures and the HD icons. Needs the Modded Exes.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-14/lewd.grabber-1.0.5.zip",
-   "sha256": "546606ed61311ca07c818b96a8a65cf8835538dc60d5994bee105fada481eeef",
-   "size": 76065974,
+   "description": "Grapple gun, zipline launcher with a motorized sledge, and a grappling hook with a rope to climb. Has its own installer: pick the textures, and choose Replace, not Merge, when MO2 asks. Needs the Modded Exes.",
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-17/lewd.grabber-1.0.6.zip",
+   "sha256": "d7dc44edb868a98607d7e1c9b5284fff8e9c2fafe261fe5d0586d114c847d1e8",
+   "size": 76029567,
    "detect": {
     "file": "gamedata/scripts/lewd_zip_laser.script",
-    "sha256": "8d99077f2b19e549ec673d01d9e4babb9c2d42fd822c5fb14fc390ce22bab36e",
+    "sha256": "fb3e6de56fa6facb3b82716c9a05a97d69feeaee8fb8d733c8638f66a5e79329",
     "known": {
-     "96bf36abae830306e65c3c55a2d109d2e9e43258b22838332b8665fe90b89221": "1.0.4"
+     "96bf36abae830306e65c3c55a2d109d2e9e43258b22838332b8665fe90b89221": "1.0.4",
+     "8d99077f2b19e549ec673d01d9e4babb9c2d42fd822c5fb14fc390ce22bab36e": "1.0.5"
     }
    },
    "moddb_downloads": 142,
