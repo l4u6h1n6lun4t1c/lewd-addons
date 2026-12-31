@@ -399,19 +399,19 @@
    "version": "2026.12.31",
    "mod_name": "LEWD_HowaType64",
    "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-20/lewd.type64-2026.12.31.zip",
-   "sha256": "c23e8d688afdbe7a5d4caf235d4aafedd09d992dd849189936e7f67a98f2b134",
-   "size": 22171397,
+   "sha256": "ea7241b3a66442e576de45c5128de55b4461b2241e7089e996b7e32d8bf586f0",
+   "size": 23834787,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_howatype64_lewd.ltx",
-    "sha256": "f44a6d97310659f71ecd66d097beceba03c69442f1e96f715b3fe74448592d3c",
+    "sha256": "6033a2c0475f477982d144f24aabf272e5db7127506bbd30e56e5348879114cd",
     "known": {
      "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0": "2023.10.31",
      "f6bf5bc78019e03de1e48916f11ebe73ba3548cbc4e5c680e9f3dbd2b0067b91": "2026.12.24",
-     "9545e4690a39b27c241aaa449b0dc235da78db34423b119656caa98abde499c3": "2026.12.31"
+     "9d6829fa9f34d93fef19f8e635e5c102194c7337f2420ce10945628a48a28d11": "2026.12.31"
     }
    },
    "moddb_downloads": 4914,
-   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Japanese Howa Type 64 battle rifle in 7.62x51 with iron sights and an optional M84 scope. Smoother hands and reloads, sharp icons, real size in the world, and proper hearing distances for its sounds.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes.\nThe gun has no technician upgrades any more. Upgrades on a Type 64 in your save stay.\n\nCredits: gun model and textures by NotoMuteki, textures optimized by LUN4T1C. M84 scope by Stefan Engdahl, https://www.cubebrush.co/stefanengdahl/products/hwbrsa/m1-garand-attachments.\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ. Scripts by Utjan. Weapon Cover Tilt values by Larrylangosta.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Japanese Howa Type 64 battle rifle in 7.62x51 with iron sights and an optional M84 scope. The M84 is a real 3D scope now. Smoother hands and reloads, sharp icons, real size in the world, and proper hearing distances for its sounds.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes. The 3D scope needs Shader 3D Scopes, which GAMMA already has; without it take the 2D scope in the installer.\nThe gun has no technician upgrades any more. Upgrades on a Type 64 in your save stay.\n\nCredits: gun model and textures by NotoMuteki, textures optimized by LUN4T1C. M84 scope by Stefan Engdahl, https://www.cubebrush.co/stefanengdahl/products/hwbrsa/m1-garand-attachments.\n3D lens and reticle by LUN4T1C, for Shader 3D Scopes by Party_50 and Redotix99 (not included).\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ. Scripts by Utjan. Weapon Cover Tilt values by Larrylangosta.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
   },
   {
    "id": "lewd.stg44",
