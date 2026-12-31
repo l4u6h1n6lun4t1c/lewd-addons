@@ -375,18 +375,18 @@
    "id": "lewd.fara83",
    "name": "LEWD FARA83",
    "pack": "LEWD weapons",
-   "version": "2026.12.30",
+   "version": "2026.12.31",
    "mod_name": "LEWD FARA83",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-19/lewd.fara83-2026.12.30.zip",
-   "sha256": "dbab9e2ac42b7f8d941c6a07a03b6c98f63a09a9dd83cd35814f2b60977650b3",
-   "size": 56457139,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-19/lewd.fara83-2026.12.31.zip",
+   "sha256": "c4ef475281f2ba08d8aed59ea8e0a4f892a1fb1079d73a8351b29755213ee0d7",
+   "size": 56459133,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
-    "sha256": "c6920e4a143b9804ec3e0e747598c5f04c09f4d0e7c69a509e2fadee4785c813",
+    "sha256": "e6349e8348128f684f790e9db01cdd09fc637a7146cfc8a805c19977426b6a9f",
     "known": {
      "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22",
      "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902": "2026.12.24",
-     "b36372f53ec2f564afe7e05bf55945fc02eb1f0d701679783a5534ef65b32df9": "2026.12.30"
+     "2b621d0b9dc44ba276180b7de1906914df37fa589264ec306fb872d9d14b21a3": "2026.12.31"
     }
    },
    "moddb_downloads": 5331,
