@@ -205,19 +205,21 @@
    "id": "lewd.ammo50",
    "name": "LEWD 50 BMG ammo",
    "pack": "LEWD weapons",
-   "version": "2026.12.29",
+   "version": "2027.1.1",
    "mod_name": "LEWD 50 BMG ammo",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-13/lewd.ammo50-2026.12.29.zip",
-   "sha256": "1786491f050c982a9406d931bc756a2bf7d22e12050f36cff8a9a5c5104e45d9",
-   "size": 8198982,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.ammo50-2027.1.1.zip",
+   "sha256": "ebc9cc515f59a99edb73fbac68bc7b4c65a6488289db9a6a127fee244f66485b",
+   "size": 8199531,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_ammo_50bmg.ltx",
-    "sha256": "11220463c08e30d7175d66be2b8a4261fb384ebe7d3d114c3e19555a19a59073",
+    "sha256": "d00a211800b118123c1ae18c009633db49be8e17fc91ccc77e2650454dbf13b9",
     "known": {
      "5315b98919bb8cf2934f95f504d7b81cf204708f099245c08107833282c7d8a6": "2025.6.16",
      "658afca41fff1147b16c5e286eef6a414947cf28179523e0bfde650c32cfa17b": "2026.12.24",
      "25ef94582c8af15357937f03da81820b756b3f69746eff8eb83af2361c035b76": "2026.12.24.1",
-     "deabfc3b1eb05b0f24b6f1350d5865d9889d8275047394c8139db6c90d3768f0": "2026.12.29"
+     "deabfc3b1eb05b0f24b6f1350d5865d9889d8275047394c8139db6c90d3768f0": "2026.12.29",
+     "11220463c08e30d7175d66be2b8a4261fb384ebe7d3d114c3e19555a19a59073": "2026.12.29",
+     "540fbb7cbd574b19fba58deb387d40df85a01b96d12daccdc0de465ffe0503df": "2027.1.1"
     }
    },
    "requires": [
@@ -251,18 +253,19 @@
    "id": "lewd.fad",
    "name": "LEWD FAD",
    "pack": "LEWD weapons",
-   "version": "2026.12.30",
+   "version": "2027.1.1",
    "mod_name": "LEWD FAD",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-18/lewd.fad-2026.12.30.zip",
-   "sha256": "7983e502386a0679618962a6728e59caae8c40c40b56be345d915fe2711524b3",
-   "size": 110551422,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.fad-2027.1.1.zip",
+   "sha256": "5921ec3d680a1ee32a1022a5594c48756b86a35d940894e575c9396c02c35299",
+   "size": 110552071,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "d5ca4ccd1e6aebb4144b664dc9fca9a0b0fc8144aaffdee910835f6bc4ea6c67",
+    "sha256": "0c1383e1f8bf25202ceabeb549711af855bf88f4e9b892f64d1cd61a4f23c9c8",
     "known": {
      "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22",
      "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24",
-     "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e": "2026.12.25"
+     "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e": "2026.12.25",
+     "d5ca4ccd1e6aebb4144b664dc9fca9a0b0fc8144aaffdee910835f6bc4ea6c67": "2026.12.30"
     }
    },
    "moddb_downloads": 5363,
@@ -313,18 +316,20 @@
    "id": "lewd.saf",
    "name": "LEWD FAMAE SAF",
    "pack": "LEWD weapons",
-   "version": "2026.12.30",
+   "version": "2027.1.1",
    "mod_name": "LEWD FAMAE SAF",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-16/lewd.saf-2026.12.30.zip",
-   "sha256": "1255dcb5a1d1585e2eda44002808cbc2451feb2d248734675965ebe2f1ff6bef",
-   "size": 174521461,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.saf-2027.1.1.zip",
+   "sha256": "ababacb516d019c34f93c003e5a87ddaa3e09ada42b5f35f429adcc5dd95b4b6",
+   "size": 174522133,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
-    "sha256": "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d",
+    "sha256": "7a7a5c00e481df6f6fe7e46c0c643609964302d057878b424c5e24d5de54f689",
     "known": {
      "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8",
      "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab": "2026.12.24",
-     "cdc5fa4ff85b9549f97d4a79c26751817a89545a10684e5c2d095ed9f4cbf06f": "2026.12.30"
+     "cdc5fa4ff85b9549f97d4a79c26751817a89545a10684e5c2d095ed9f4cbf06f": "2026.12.30",
+     "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d": "2026.12.30",
+     "92508ee96b3dc67594ded246f7bbbab138e1583fc441960dcdd6c1a0f6ff6019": "2027.1.1"
     }
    },
    "moddb_downloads": 6322,
@@ -375,18 +380,20 @@
    "id": "lewd.fara83",
    "name": "LEWD FARA83",
    "pack": "LEWD weapons",
-   "version": "2026.12.31",
+   "version": "2027.1.1",
    "mod_name": "LEWD FARA83",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-19/lewd.fara83-2026.12.31.zip",
-   "sha256": "c4ef475281f2ba08d8aed59ea8e0a4f892a1fb1079d73a8351b29755213ee0d7",
-   "size": 56459133,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.fara83-2027.1.1.zip",
+   "sha256": "8d157fc861aae02726602b285a6e7b7133251a2152770c89c1face0bc7e001d0",
+   "size": 56459756,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
-    "sha256": "e6349e8348128f684f790e9db01cdd09fc637a7146cfc8a805c19977426b6a9f",
+    "sha256": "e55839225787bb6f379491e8e4f2f12f2c0d4cfbb86d99d1c025a2f60c97ceb4",
     "known": {
      "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22",
      "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902": "2026.12.24",
-     "2b621d0b9dc44ba276180b7de1906914df37fa589264ec306fb872d9d14b21a3": "2026.12.31"
+     "2b621d0b9dc44ba276180b7de1906914df37fa589264ec306fb872d9d14b21a3": "2026.12.31",
+     "e6349e8348128f684f790e9db01cdd09fc637a7146cfc8a805c19977426b6a9f": "2026.12.31",
+     "b5f65eb630748086b8e238bdd4e1d037ecd50858f2d18c22aae17870b82da1ac": "2027.1.1"
     }
    },
    "moddb_downloads": 5331,
@@ -396,35 +403,40 @@
    "id": "lewd.type64",
    "name": "LEWD Howa Type 64",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.31",
    "mod_name": "LEWD_HowaType64",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.type64-2026.12.24.zip",
-   "sha256": "cf3d727d120312f542f6cb6301951904965434d5bbecdcc1f85384df6fe5b9b9",
-   "size": 22218050,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-20/lewd.type64-2026.12.31.zip",
+   "sha256": "ea7241b3a66442e576de45c5128de55b4461b2241e7089e996b7e32d8bf586f0",
+   "size": 23834787,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_howatype64_lewd.ltx",
-    "sha256": "f6bf5bc78019e03de1e48916f11ebe73ba3548cbc4e5c680e9f3dbd2b0067b91",
+    "sha256": "6033a2c0475f477982d144f24aabf272e5db7127506bbd30e56e5348879114cd",
     "known": {
-     "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0": "2023.10.31"
+     "aa762ab8c54aa3a748064da4df2f5b23d95db9418e14c4600e08c8c6d824d8b0": "2023.10.31",
+     "f6bf5bc78019e03de1e48916f11ebe73ba3548cbc4e5c680e9f3dbd2b0067b91": "2026.12.24",
+     "9d6829fa9f34d93fef19f8e635e5c102194c7337f2420ce10945628a48a28d11": "2026.12.31"
     }
    },
-   "moddb_downloads": 4914
+   "moddb_downloads": 4914,
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Japanese Howa Type 64 battle rifle in 7.62x51 with iron sights and an optional M84 scope. The M84 is a real 3D scope now. Smoother hands and reloads, sharp icons, real size in the world, and proper hearing distances for its sounds.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes. The 3D scope needs Shader 3D Scopes, which GAMMA already has; without it take the 2D scope in the installer.\nThe gun has no technician upgrades any more. Upgrades on a Type 64 in your save stay.\n\nCredits: gun model and textures by NotoMuteki, textures optimized by LUN4T1C. M84 scope by Stefan Engdahl, https://www.cubebrush.co/stefanengdahl/products/hwbrsa/m1-garand-attachments.\n3D lens and reticle by LUN4T1C, for Shader 3D Scopes by Party_50 and Redotix99 (not included).\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ. Scripts by Utjan. Weapon Cover Tilt values by Larrylangosta.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
   },
   {
    "id": "lewd.stg44",
    "name": "LEWD StG44",
    "pack": "LEWD weapons",
-   "version": "2026.12.30",
+   "version": "2027.1.1",
    "mod_name": "LEWD StG44",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-18/lewd.stg44-2026.12.30.zip",
-   "sha256": "496801d973bdcd53d9e4e45210c198c8da2155ebb676f1d79ad3baf5a9d93cc1",
-   "size": 97738166,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.stg44-2027.1.1.zip",
+   "sha256": "ef58fa69354c533861d05261ad76236be61da921972a97c9d148eb594641561c",
+   "size": 97738878,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_stg44.ltx",
-    "sha256": "9a07a5e6d569d8bbfa4643a535b7f49c4b92e9fb7582ac5b8166ce350b8392e1",
+    "sha256": "d83308b9122264222ba5f92d80dd01b8f72f70651fd5792a08bb862d5ca199ac",
     "known": {
      "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c": "2025.2.24",
-     "1f161eeeea4ff0165beebe2336fa65d339bee07a88dd13700f6717317eb8aba5": "2026.12.29"
+     "1f161eeeea4ff0165beebe2336fa65d339bee07a88dd13700f6717317eb8aba5": "2026.12.29",
+     "9a07a5e6d569d8bbfa4643a535b7f49c4b92e9fb7582ac5b8166ce350b8392e1": "2026.12.30",
+     "58eb12d406f9a4c8474484f69a1534a27a51075dece7e1af5f28525e2e903e06": "2027.1.1"
     }
    },
    "moddb_downloads": 6971,
