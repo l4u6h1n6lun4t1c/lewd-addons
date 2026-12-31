@@ -375,19 +375,22 @@
    "id": "lewd.fara83",
    "name": "LEWD FARA83",
    "pack": "LEWD weapons",
-   "version": "2026.12.24",
+   "version": "2026.12.31",
    "mod_name": "LEWD FARA83",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-8/lewd.fara83-2026.12.24.zip",
-   "sha256": "e350fe393ad8adf7afa9e59540b09cda5c02fa68ac21a4b0894fd386fe1dc17d",
-   "size": 43875920,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-19/lewd.fara83-2026.12.31.zip",
+   "sha256": "c4ef475281f2ba08d8aed59ea8e0a4f892a1fb1079d73a8351b29755213ee0d7",
+   "size": 56459133,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
-    "sha256": "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902",
+    "sha256": "e6349e8348128f684f790e9db01cdd09fc637a7146cfc8a805c19977426b6a9f",
     "known": {
-     "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22"
+     "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22",
+     "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902": "2026.12.24",
+     "2b621d0b9dc44ba276180b7de1906914df37fa589264ec306fb872d9d14b21a3": "2026.12.31"
     }
    },
-   "moddb_downloads": 5331
+   "moddb_downloads": 5331,
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Argentine FARA 83 in 5.56x45 with iron sights, with new hands and reloads, a sharp icon, and NPCs that really carry it.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes.\nThe gun has no technician upgrades any more. Upgrades on a FARA in your save stay.\n\nCredits: gun model by Frezzy. Textures by LUN4T1C. 5.56 cartridge model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ. Russian text by Stalker_Boss, with a fix by Phen0m.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
   },
   {
    "id": "lewd.type64",
