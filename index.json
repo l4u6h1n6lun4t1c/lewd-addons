@@ -159,18 +159,20 @@
    "id": "lewd.deagle50",
    "name": "LEWD 50BMG Deagle",
    "pack": "LEWD weapons",
-   "version": "2026.12.30",
+   "version": "2027.1.1",
    "mod_name": "LEWD 50BMG Deagle",
    "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. Two guns: the Desert Eagle in 50 BMG and the tactical one with a 20-round drum. Long rail with five Anomaly sights included.\nHas its own installer: when it asks, choose Replace, not Merge. The sights need the Modded Exes 2025.03.07 or newer.\nUpdating from an older version: update the gun first, load and save once, then change your sight packs.\n\nCredits: gun model \"Dessert Eagle .50BMG\" by Aleksandr Kryuchek (artkryuchek), https://sketchfab.com/3d-models/dessert-eagle-50bmg-7e069b6aa0d8475381fd0826a6fb8291, based on \"Desert Eagle\" by Max Ilin (ELIZION), https://sketchfab.com/3d-models/desert-eagle-cabde59f5cf24effaf80536e35d04e95. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed by LUN4T1C: converted for Anomaly, textures reworked, parts added.\nAnimations by Jadey M. (ShAK-12 from \"AShey n' ShAKy\"), edited by LUN4T1C. Sounds by TheDJ. First Russian translation by Stalker_Boss.\nAdded parts (front grips, drum magazine, suppressor, laser): models probably from Call of Duty (Activision), textures by LUN4T1C.\nLaser shader (Anomaly only) by the Boomsticks and Sharpsticks (BaS) team.\nACOG TA31 model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nThe other sights' authors are listed in the credits file.",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-18/lewd.deagle50-2026.12.30.zip",
-   "sha256": "e0adfc4ce3d253b9e6a098fbee2471dd1f29aa2bf924953600e637cedb3a6741",
-   "size": 153082994,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-24/lewd.deagle50-2027.1.1.zip",
+   "sha256": "56bf7e99ed6bc2344ccc8484a067e97d0788c9028aa859d0068eb25c2d074455",
+   "size": 153083304,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_50bmg_deagle.ltx",
-    "sha256": "8bf6c3b7e9351a83185adcae7633d70a6f055281e9c08dd6b682ccfcd9846d85",
+    "sha256": "b1b4b09f27cfee096e7f60bab213bafe1328a40c2827d5d42a0577eaa448f26d",
     "known": {
      "8edc52671bdf68165440aa9b99e0496e1be1acdbf1367bb084ae95047c5aaad5": "2025.7.8",
-     "1dcd65ffae37d83ab536e0606147e9fe600fc8f18e8ab4575b5ce3d63d846ede": "2026.12.29"
+     "1dcd65ffae37d83ab536e0606147e9fe600fc8f18e8ab4575b5ce3d63d846ede": "2026.12.29",
+     "8bf6c3b7e9351a83185adcae7633d70a6f055281e9c08dd6b682ccfcd9846d85": "2026.12.30",
+     "c3bc3b4e8bee0641ba916ea670d40a27caf1415026bc002511858f0e5ea31860": "2027.1.1"
     }
    },
    "moddb_downloads": 1022,
@@ -253,19 +255,20 @@
    "id": "lewd.fad",
    "name": "LEWD FAD",
    "pack": "LEWD weapons",
-   "version": "2027.1.1",
+   "version": "2027.1.2",
    "mod_name": "LEWD FAD",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.fad-2027.1.1.zip",
-   "sha256": "5921ec3d680a1ee32a1022a5594c48756b86a35d940894e575c9396c02c35299",
-   "size": 110552071,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-24/lewd.fad-2027.1.2.zip",
+   "sha256": "1f30e9cf70e11b505e3fcf6e06eede0137e399344a6d4f3f9627cfd1247facac",
+   "size": 110553038,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_fad.ltx",
-    "sha256": "0c1383e1f8bf25202ceabeb549711af855bf88f4e9b892f64d1cd61a4f23c9c8",
+    "sha256": "9f9a474adb8fe2afa7e9b36e9c5c2193ada47bbc24e0f73cf45bb1f7190ce7b2",
     "known": {
      "1642c070c85bbfac0760f45436006727796cfc84202b270df919f70a80a42a2b": "2024.3.22",
      "59cc2affb5e4ef9ed64689d40e1e1d3ab5fd798008bc943fead30adc8adca898": "2026.12.24",
      "d94563cebdbb36fb68fdff9437524a10ebbaf6526d2b352cb3f765325d50892e": "2026.12.25",
-     "d5ca4ccd1e6aebb4144b664dc9fca9a0b0fc8144aaffdee910835f6bc4ea6c67": "2026.12.30"
+     "d5ca4ccd1e6aebb4144b664dc9fca9a0b0fc8144aaffdee910835f6bc4ea6c67": "2026.12.30",
+     "0c1383e1f8bf25202ceabeb549711af855bf88f4e9b892f64d1cd61a4f23c9c8": "2027.1.1"
     }
    },
    "moddb_downloads": 5363,
@@ -316,20 +319,22 @@
    "id": "lewd.saf",
    "name": "LEWD FAMAE SAF",
    "pack": "LEWD weapons",
-   "version": "2027.1.1",
+   "version": "2027.1.2",
    "mod_name": "LEWD FAMAE SAF",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.saf-2027.1.1.zip",
-   "sha256": "ababacb516d019c34f93c003e5a87ddaa3e09ada42b5f35f429adcc5dd95b4b6",
-   "size": 174522133,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-24/lewd.saf-2027.1.2.zip",
+   "sha256": "bbb7cc9191ac369caa1e9f161cb2a1f7d75a7a56781e54e48ac2747219972885",
+   "size": 174524589,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_saf.ltx",
-    "sha256": "7a7a5c00e481df6f6fe7e46c0c643609964302d057878b424c5e24d5de54f689",
+    "sha256": "c65d0a2f5170718d2c51b4e05e4fa3d84619efbe5f64b53848bcbe38917c8500",
     "known": {
      "29951681e982744de8d7e2b4fd09b2f28ee5606b19a44f34f7061458e483d9cd": "2024.3.8",
      "5ede97d008b9fe1e3914c4eb229afe88ec00c903e46596dcd460d7fbc28689ab": "2026.12.24",
      "cdc5fa4ff85b9549f97d4a79c26751817a89545a10684e5c2d095ed9f4cbf06f": "2026.12.30",
      "d4e10299f47708242a00424be4783d05828e739f38d2404527c51ccad7ca665d": "2026.12.30",
-     "92508ee96b3dc67594ded246f7bbbab138e1583fc441960dcdd6c1a0f6ff6019": "2027.1.1"
+     "92508ee96b3dc67594ded246f7bbbab138e1583fc441960dcdd6c1a0f6ff6019": "2027.1.1",
+     "7a7a5c00e481df6f6fe7e46c0c643609964302d057878b424c5e24d5de54f689": "2027.1.1",
+     "8beffb0d9513fe981c18b4840ae9bf76fb75ec20b94417bf8d2bca25390e7a53": "2027.1.2"
     }
    },
    "moddb_downloads": 6322,
@@ -426,19 +431,21 @@
    "id": "lewd.stg44",
    "name": "LEWD StG44",
    "pack": "LEWD weapons",
-   "version": "2027.1.1",
+   "version": "2027.1.2",
    "mod_name": "LEWD StG44",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.stg44-2027.1.1.zip",
-   "sha256": "ef58fa69354c533861d05261ad76236be61da921972a97c9d148eb594641561c",
-   "size": 97738878,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-24/lewd.stg44-2027.1.2.zip",
+   "sha256": "dc3ba9dab6fc18e23dac038d8ea0178211812df98121b4c9769ab35b0cf47324",
+   "size": 97739213,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_lewd_stg44.ltx",
-    "sha256": "d83308b9122264222ba5f92d80dd01b8f72f70651fd5792a08bb862d5ca199ac",
+    "sha256": "d90ddc5ba41e77d96cf903cecacd4c21ba66f3a3f634ab57e3d0074943a71577",
     "known": {
      "ab6986fb46e4ccf595eaf3f2db360813c4f9abe9852fe5c05eacaf0d9ee99f1c": "2025.2.24",
      "1f161eeeea4ff0165beebe2336fa65d339bee07a88dd13700f6717317eb8aba5": "2026.12.29",
      "9a07a5e6d569d8bbfa4643a535b7f49c4b92e9fb7582ac5b8166ce350b8392e1": "2026.12.30",
-     "58eb12d406f9a4c8474484f69a1534a27a51075dece7e1af5f28525e2e903e06": "2027.1.1"
+     "58eb12d406f9a4c8474484f69a1534a27a51075dece7e1af5f28525e2e903e06": "2027.1.1",
+     "d83308b9122264222ba5f92d80dd01b8f72f70651fd5792a08bb862d5ca199ac": "2027.1.1",
+     "603f4d435fa777e2e2c0d8be3521da15cc58b90486784fad9fe72bc0e51146f2": "2027.1.2"
     }
    },
    "moddb_downloads": 6971,
