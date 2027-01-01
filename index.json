@@ -553,21 +553,23 @@
    "id": "lewd.ufamas",
    "name": "LEWD UFAMAS",
    "pack": "LEWDicrous mods",
-   "version": "2027.1.1",
+   "version": "2027.1.2",
    "mod_name": "LEWD UFAMAS",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-23/lewd.ufamas-2027.1.1.zip",
-   "sha256": "af6607a01d2f7b8f3d19b39f2ae4ab20c4d4a4f0192f9caf66ae6c5ee5ce7462",
-   "size": 131511195,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-25/lewd.ufamas-2027.1.2.zip",
+   "sha256": "d26ed286e678962e05651d7af24df53b1e2572db417431f96a3df707d3ee0420",
+   "size": 131535439,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_ufamas.ltx",
-    "sha256": "838fc3917369fc7fd1e7782986fc4571f1affc856f07a0e49f3b402a07615fa9",
+    "sha256": "fbab940306d2c08ff565b31eee2f4e5ef99504d1bfcacd80b17284b65c471bbe",
     "known": {
      "9a66ce7b5bb89f25e09c72a6c67f0cfcdaf61656c9974439725e88f9b90a92b1": "2025.4.1",
-     "c5fad02b4037d7e34656acf270c4ba606bf8ac0f16457761daafa47045afac88": "2027.1.1"
+     "838fc3917369fc7fd1e7782986fc4571f1affc856f07a0e49f3b402a07615fa9": "2027.1.1",
+     "c5fad02b4037d7e34656acf270c4ba606bf8ac0f16457761daafa47045afac88": "2027.1.1",
+     "6731ae6c4182c37632959548f62eb07610233b682f538746f8818abcb0f8544f": "2027.1.2"
     }
    },
-   "moddb_downloads": 544,
-   "description": "Fixed and repacked, for GAMMA and plain Anomaly 1.5.3. The \"unbullpupped\" FAMAS in 5.56x45 with laser, suppressor and the OS4x scope. It no longer closes the game without a sight pack, the night trader really sells it now, and a dropped one stays on the ground. Five Anomaly sights are included as an option, sight packs still work.\nHas its own installer: when it asks, choose Replace, not Merge. Update the rifle first, load and save once, then change your sight packs. Needs the Modded Exes 2025.03.07 or newer. The OS4x and the ACOG need Shader 3D Scopes, which GAMMA already has.\nThe rifle has no technician upgrades any more. Upgrades on one in your save stay.\n\nCredits: rifle shared for this mod by Ed Zukan, https://www.artstation.com/edzukan. Accessories by EvTital. OS4x scope by 3D Gunsmith, https://sketchfab.com/3d-models/161011784712489ab3ddb949ea06ea98. 5.56 cartridge by PsyTi.\nOriginal animations and handling sounds by Pillii (UDP-9), https://www.moddb.com/mods/stalker-anomaly/addons/pilliis-udp-9-carbine, reworked by LUN4T1C. Sounds by TheDJ.\nModular sights based on the Modular Attachment System idea by Party_50, modular attachments in the Modded Exes by damoldavskiy. Laser shader for plain Anomaly by Mich and the Boomsticks and Sharpsticks team. HD icon convention by demonized."
+   "moddb_downloads": 551,
+   "description": "New hand animations: both hands hold the rifle and the magazine properly, and it no longer slips in the hand. In GAMMA it now plays its own sprint animation. The \"unbullpupped\" FAMAS in 5.56x45 with laser, suppressor and the OS4x scope, for GAMMA and plain Anomaly 1.5.3. Works without a sight pack, five Anomaly sights are included as an option.\nHas its own installer: when it asks, choose Replace, not Merge. Update the rifle first, load and save once, then change your sight packs. Needs the Modded Exes 2025.03.07 or newer. The OS4x and the ACOG need Shader 3D Scopes, which GAMMA already has.\nThe rifle has no technician upgrades any more. Upgrades on one in your save stay.\n\nCredits: rifle shared for this mod by Ed Zukan, https://www.artstation.com/edzukan. Accessories by EvTital. OS4x scope by 3D Gunsmith, https://sketchfab.com/3d-models/161011784712489ab3ddb949ea06ea98. 5.56 cartridge by PsyTi.\nOriginal animations and handling sounds by Pillii (UDP-9), https://www.moddb.com/mods/stalker-anomaly/addons/pilliis-udp-9-carbine, reworked by LUN4T1C. Sounds by TheDJ.\nModular sights based on the Modular Attachment System idea by Party_50, modular attachments in the Modded Exes by damoldavskiy. Laser shader for plain Anomaly by Mich and the Boomsticks and Sharpsticks team. HD icon convention by demonized."
   }
  ],
  "plugin": {
