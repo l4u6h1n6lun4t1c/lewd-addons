@@ -380,24 +380,26 @@
    "id": "lewd.fara83",
    "name": "LEWD FARA83",
    "pack": "LEWD weapons",
-   "version": "2027.1.1",
+   "version": "2027.1.2",
    "mod_name": "LEWD FARA83",
-   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-21/lewd.fara83-2027.1.1.zip",
-   "sha256": "8d157fc861aae02726602b285a6e7b7133251a2152770c89c1face0bc7e001d0",
-   "size": 56459756,
+   "url": "https://github.com/l4u6h1n6lun4t1c/lewd-addons/releases/download/mods-22/lewd.fara83-2027.1.2.zip",
+   "sha256": "c296f85b98fbed874eab5572ab7efd9a8635466411f0e7e0935736c5df5ac907",
+   "size": 104967369,
    "detect": {
     "file": "gamedata/configs/items/weapons/w_fara83.ltx",
-    "sha256": "e55839225787bb6f379491e8e4f2f12f2c0d4cfbb86d99d1c025a2f60c97ceb4",
+    "sha256": "08f75a297d29f048477c85e735969e7d9d8da97e74048bd7d6f50f4ed533b462",
     "known": {
      "46e1abf1bffb447fa778f392a467bcf15ca57efebd34b63be32c2d3fb8e83a59": "2024.1.22",
      "623ef136ab74a9f72d38fced9a75407b9d8bee918291d4410a888aadf6897902": "2026.12.24",
      "2b621d0b9dc44ba276180b7de1906914df37fa589264ec306fb872d9d14b21a3": "2026.12.31",
      "e6349e8348128f684f790e9db01cdd09fc637a7146cfc8a805c19977426b6a9f": "2026.12.31",
-     "b5f65eb630748086b8e238bdd4e1d037ecd50858f2d18c22aae17870b82da1ac": "2027.1.1"
+     "b5f65eb630748086b8e238bdd4e1d037ecd50858f2d18c22aae17870b82da1ac": "2027.1.1",
+     "e55839225787bb6f379491e8e4f2f12f2c0d4cfbb86d99d1c025a2f60c97ceb4": "2027.1.1",
+     "ff0a87875cfe6f016a405f82d2e72b51619064ecf8d7ab794d3adf83b55f62c3": "2027.1.2"
     }
    },
    "moddb_downloads": 5331,
-   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Argentine FARA 83 in 5.56x45 with iron sights, with new hands and reloads, a sharp icon, and NPCs that really carry it.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes.\nThe gun has no technician upgrades any more. Upgrades on a FARA in your save stay.\n\nCredits: gun model by Frezzy. Textures by LUN4T1C. 5.56 cartridge model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ. Russian text by Stalker_Boss, with a fix by Phen0m.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
+   "description": "Reworked, for GAMMA and plain Anomaly 1.5.3. The Argentine FARA 83 in 5.56x45 with iron sights and a scope mount with a rail, with new hands and reloads, a sharp icon, and NPCs that really carry it.\nHas its own installer: when it asks, choose Replace, not Merge. Needs the Modded Exes, for sights on the rail version 2025.03.07 or newer.\nFive plain Anomaly sights are included: Barska, Kobra, C-More, EOTech 552 and ACOG TA31. The ACOG also needs Shader 3D Scopes. Before you go back to an older version, take the sights off your FARAs and save.\nThe gun has no technician upgrades any more. Upgrades on a FARA in your save stay.\n\nCredits: gun model by Frezzy. Textures by LUN4T1C. Scope mount from Call of Duty: Black Ops Cold War (Treyarch, Raven Software, Activision), fitted to the gun by LEWD. 5.56 cartridge model by ParallaxGameStudios, https://www.cgtrader.com/designers/parallaxgamestudios.\nAnimations are edited versions of the AK animations by Mich and the Boomsticks and Sharpsticks (BaS) team. Sounds by TheDJ, with some handling sounds from Call of Duty: Black Ops Cold War. Russian text by Stalker_Boss, with a fix by Phen0m.\nModular sights based on the Modular Attachment System idea by Party_50, modular attachments in the Modded Exes by damoldavskiy. The authors of the five sights are listed in the zip.\nHD icon convention by demonized. Trader script based on trader_autoinject.script by its original author, get_real_community by HarukaSai."
   },
   {
    "id": "lewd.type64",
